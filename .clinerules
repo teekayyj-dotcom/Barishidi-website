@@ -145,3 +145,32 @@ After inspection, create these files in `docs/research/`:
 3. `LAYOUT_ARCHITECTURE.md` — Page layouts, grid system, responsive behavior
 4. `INTERACTION_PATTERNS.md` — Animations, transitions, hover states
 5. `TECH_STACK_ANALYSIS.md` — What the site uses and our chosen equivalents
+
+
+# Project Constitution
+
+This project uses the following technology stack and architecture constraints:
+
+## Backend
+- **Core CMS:** WordPress
+- **E-commerce:** WooCommerce for managing products and orders
+- **API Layer:** WPGraphQL plugin (to avoid overfetching)
+- **Security & Connectivity:** WP CORS plugin (to grant permission for the frontend to call the API)
+
+## Frontend
+- **Framework:** Next.js (using Static HTML Export (SSG) feature to generate static files)
+- **Styling:** Tailwind CSS (configured with color palette)
+- **Motion & Animation:** GSAP, for complex object animations while remaining smooth
+
+## Infrastructure & Architecture
+- **Environment:** Hostinger Shared Hosting
+- **Architecture:** Static Deployment. The frontend code after build (`out` or `dist`) will be uploaded directly to the `public_html` directory
+- **Database:** MySQL (included by default with the hosting to run WordPress)
+
+## Important Notes & Constraints
+- **.htaccess Routing:** The `.htaccess` file must be created and configured in the `public_html` directory to route all incoming requests to `index.html`. If forgotten, React/Next.js routes will return 404 on page refresh.
+- **Base Path Configuration:** Before running the build, ensure the static asset path is configured correctly in Next.js (or Vite) (such as `base: "./"`) to avoid white screens caused by the browser not finding CSS/JS files.
+- **Image Optimization (Backend):** A mechanism must be set up to automatically convert images to WebP format in WordPress before returning them through the API.
+- **Environment Variables:** When fetching data from the WordPress API, NEVER hardcode API URLs directly into component files. Use environment variables.
+- **Frontend Optimization:** Always implement image display optimization (Lazy loading & skeleton loaders).
+- **Shopping Cart State:** Because the frontend and backend are separated, WordPress will NOT automatically remember the user's shopping cart session using cookies. The shopping cart MUST be managed on the React side (e.g., using React Context) and stored in the browser's `localStorage`. Upon checkout, React will gather the data, package it into a JSON object, and `POST` it to the WooCommerce API to create the order.
