@@ -5,58 +5,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeftIcon, ChevronRightIcon } from "@/components/common/icons";
 import { Product, ProductCard } from "@/components/product/ProductCard";
-const PRODUCTS: Product[] = [
-  {
-    name: "Makore Slim Andy Compact Wallet",
-    material: "Venezia Calf Leather",
-    price: "₫ 37,708,700",
-    image: "/images/product-wallet.png",
-    href: "#",
-    color: "Cacao Intenso",
-  },
-  {
-    name: "Andy Crossbody Messenger",
-    material: "Venezia Calf Leather",
-    price: "₫ 162,234,700",
-    image: "/images/product-messenger.png",
-    href: "#",
-    color: "Cacao Intenso",
-  },
-  {
-    name: "Imbuia Andy Card Holder",
-    material: "Venezia Calf Leather",
-    price: "₫ 30,254,600",
-    image: "/images/product-cardholder.png",
-    href: "#",
-    color: "Cacao Intenso",
-  },
-  {
-    name: "Andy Messenger Briefcase",
-    material: "Venezia Calf Leather",
-    price: "₫ 181,966,000",
-    image: "/images/product-briefcase.png",
-    href: "#",
-    color: "Cacao Intenso",
-  },
-  {
-    name: "Espace Andy Long Wallet",
-    material: "Venezia Calf Leather",
-    price: "₫ 52,616,700",
-    image: "/images/product-wallet.png",
-    href: "#",
-    color: "Cacao Intenso",
-  },
-  {
-    name: "Andy Flap Pouch",
-    material: "Venezia Calf Leather",
-    price: "₫ 85,940,600",
-    image: "/images/product-messenger.png",
-    href: "#",
-    color: "Cacao Intenso",
-  },
-];
 
-export function ProductCarousel() {
+interface ProductCarouselProps {
+  products: Product[];
+}
+
+export function ProductCarousel({ products }: ProductCarouselProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const scroll = (direction: "left" | "right") => {
@@ -108,9 +62,9 @@ export function ProductCarousel() {
           className="flex gap-4 md:gap-6 overflow-x-auto scrollbar-hide px-6 md:px-12 lg:px-20 snap-x snap-mandatory"
           style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
         >
-          {PRODUCTS.map((product) => (
+          {products.map((product, index) => (
             <ProductCard 
-              key={product.name} 
+              key={product.id || `${product.name}-${index}`} 
               product={product} 
               className="flex-shrink-0 w-[280px] md:w-[300px] snap-start" 
             />

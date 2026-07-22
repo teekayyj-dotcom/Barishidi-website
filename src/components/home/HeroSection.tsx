@@ -1,16 +1,30 @@
 import Image from "next/image";
 import Link from "next/link";
+import { getAllCategories } from "@/lib/api";
 
-export function HeroSection() {
+export async function HeroSection() {
+  const categories = await getAllCategories();
+
+  // Ưu tiên tìm category có slug dành riêng cho hero banner, nếu không có thì lấy category đầu tiên có ảnh
+  let heroCategory = categories.find(c =>
+    c.slug === 'hero-banner' ||
+    c.slug === 'bo-suu-tap-moi'
+  );
+
+  if (!heroCategory) {
+    heroCategory = categories.find(c => c.imageUrl !== null);
+  }
+
+  const bgImage = heroCategory?.imageUrl || "/images/hero-banner.png";
+  const title = heroCategory?.name || "Bộ sưu tập Xuân - Hè 2026";
+  const href = heroCategory ? `/collections/${heroCategory.slug}` : "#";
+
   return (
     <section id="hero-section" className="relative w-full h-screen overflow-hidden snap-start">
-      <Image
-        src="/images/hero-banner.png"
-        alt="Berluti Fall Winter Collection — Leather jacket editorial"
-        fill
-        className="object-cover object-center"
-        priority
-        sizes="100vw"
+      <img
+        src={bgImage}
+        alt={title}
+        className="absolute inset-0 w-full h-full object-cover object-center"
       />
 
       {/* Dark overlay gradient from bottom */}
@@ -19,10 +33,10 @@ export function HeroSection() {
       {/* Hero Content */}
       <div className="absolute inset-0 flex flex-col items-start justify-end pb-16 md:pb-24 px-4 md:px-8 lg:px-12 text-left text-white">
         <h1 className="font-serif text-xl md:text-3xl lg:text-4xl font-normal tracking-normal mb-4">
-          Bộ sưu tập Xuân - Hè 2026
+          {title}
         </h1>
         <Link
-          href="#"
+          href={href}
           id="hero-cta"
           className="berluti-link text-white font-serif text-[18px] md:text-[22px] border-b border-white/80 hover:border-white pb-1 no-underline transition-all duration-300 inline-block w-fit"
         >

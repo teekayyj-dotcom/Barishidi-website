@@ -1,16 +1,13 @@
 import { ProductGallery } from "@/components/product/ProductGallery";
 import { ProductInfo } from "@/components/product/ProductInfo";
 import { ProductCarousel } from "@/components/home/ProductCarousel";
-import { Header } from "@/components/layout/Header";
+import { getAllProductIds, getProductById, getProducts } from "@/lib/api";
+import { notFound } from "next/navigation";
 
 // Next.js static export requires generateStaticParams for dynamic routes
 export async function generateStaticParams() {
-  return [
-    { id: "1" },
-    { id: "2" },
-    { id: "3" },
-    { id: "4" }
-  ];
+  const ids = await getAllProductIds();
+  return ids.map((id) => ({ id }));
 }
 
 // Note: Ensure page component signature works with Next.js App Router for dynamic params
@@ -18,40 +15,37 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
   // Await the params object before accessing its properties (Next.js 15+ requirement)
   const resolvedParams = await params;
   
-  // Hardcoded mock data based on existing public images
-  const mockProduct = {
-    title: "Makore Slim Andy Compact Wallet",
-    price: "15,500,000 VND",
-    description: "Chiếc ví nhỏ gọn Makore Slim Andy được chế tác từ dòng da Venezia trứ danh, mang đến vẻ đẹp cổ điển và sang trọng vượt thời gian. Thiết kế thông minh tối giản nhưng vẫn đáp ứng đủ nhu cầu lưu trữ thẻ và tiền mặt hằng ngày của các quý ông hiện đại.",
-    images: [
-      "/images/product-briefcase.png",
-      "/images/product-wallet.png",
-      "/images/product-messenger.png",
-      "/images/product-cardholder.png",
-    ]
-  };
+  // Lấy chi tiết sản phẩm từ API
+  const product = await getProductById(resolvedParams.id);
+  
+  if (!product) {
+    notFound(); // Trả về trang 404 nếu không tìm thấy
+  }
+
+  // Lấy danh sách sản phẩm liên quan
+  const allProducts = await getProducts();
+  const relatedProducts = allProducts.filter(p => p.id !== resolvedParams.id).slice(0, 8);
 
   return (
-    <main className="min-h-screen bg-white pt-[120px]">
-      <Header transparentOnTop={false} />
+    <main className="min-h-screen bg-white pt-8">
       
       {/* Product Main Section */}
       <div className="max-w-[1600px] mx-auto w-full grid grid-cols-1 md:grid-cols-2">
-        <ProductGallery images={mockProduct.images} />
+        <ProductGallery images={product.gallery} />
         <ProductInfo 
-          title={mockProduct.title}
-          price={mockProduct.price}
-          description={mockProduct.description}
+          title={product.name}
+          price={product.price}
+          description={product.description}
         />
       </div>
 
       {/* Related Products Section */}
       <section className="py-20 bg-[#F9F9F7] mt-10">
         <div className="text-center mb-12">
-          <h2 className="text-3xl font-serif text-gray-900 tracking-wide mb-4">Gợi ý cho bạn</h2>
-          <p className="text-gray-500 uppercase tracking-widest text-sm">You may also like</p>
+          <h2 className="text-2xl font-serif text-gray-900 tracking-wide uppercase">CÓ THỂ BẠN SẼ THÍCH</h2>
+          <div className="w-12 h-[1px] bg-gray-300 mx-auto mt-6"></div>
         </div>
-        <ProductCarousel />
+        {relatedProducts.length > 0 && <ProductCarousel products={relatedProducts} />}
       </section>
     </main>
   );

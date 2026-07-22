@@ -1,78 +1,14 @@
-import { Header } from "@/components/layout/Header";
 import { ProductCard, Product } from "@/components/product/ProductCard";
+import { getProducts } from "@/lib/api";
+import Link from "next/link";
 
-// Mock data (we can extract this to a shared constant later)
-const MOCK_PRODUCTS: Product[] = [
-  {
-    name: "Makore Slim Andy Compact Wallet",
-    material: "Venezia Calf Leather",
-    price: "₫ 37,708,700",
-    image: "/images/product-wallet.png",
-    href: "/product/1",
-    color: "Cacao Intenso",
-  },
-  {
-    name: "Andy Crossbody Messenger",
-    material: "Venezia Calf Leather",
-    price: "₫ 162,234,700",
-    image: "/images/product-messenger.png",
-    href: "/product/2",
-    color: "Cacao Intenso",
-  },
-  {
-    name: "Imbuia Andy Card Holder",
-    material: "Venezia Calf Leather",
-    price: "₫ 30,254,600",
-    image: "/images/product-cardholder.png",
-    href: "/product/3",
-    color: "Cacao Intenso",
-  },
-  {
-    name: "Andy Messenger Briefcase",
-    material: "Venezia Calf Leather",
-    price: "₫ 181,966,000",
-    image: "/images/product-briefcase.png",
-    href: "/product/4",
-    color: "Cacao Intenso",
-  },
-  {
-    name: "Espace Andy Long Wallet",
-    material: "Venezia Calf Leather",
-    price: "₫ 52,616,700",
-    image: "/images/product-wallet.png",
-    href: "/product/5",
-    color: "Cacao Intenso",
-  },
-  {
-    name: "Andy Flap Pouch",
-    material: "Venezia Calf Leather",
-    price: "₫ 85,940,600",
-    image: "/images/product-messenger.png",
-    href: "/product/6",
-    color: "Cacao Intenso",
-  },
-  {
-    name: "Tote Bag in Canvas and Leather",
-    material: "Signature Canvas & Leather",
-    price: "₫ 72,500,000",
-    image: "/images/category-bags.png",
-    href: "/product/7",
-    color: "Navy Blue",
-  },
-  {
-    name: "Classic Leather Oxford",
-    material: "Premium Calf Leather",
-    price: "₫ 65,000,000",
-    image: "/images/category-shoes.png",
-    href: "/product/8",
-    color: "Black",
-  }
-];
+export default async function CollectionsPage() {
+  // Fetch real products from WordPress API
+  const apiProducts = await getProducts();
+  
 
-export default function CollectionsPage() {
   return (
-    <main className="min-h-screen bg-white pt-[120px]">
-      <Header transparentOnTop={false} />
+    <main className="min-h-screen bg-white pt-8">
 
       <div className="max-w-[1600px] mx-auto w-full px-6 md:px-12 lg:px-20">
         
@@ -103,7 +39,7 @@ export default function CollectionsPage() {
               </svg>
               Bộ Lọc
             </button>
-            <span className="text-gray-400 text-sm hidden md:inline">{MOCK_PRODUCTS.length} sản phẩm</span>
+            <span className="text-gray-400 text-sm hidden md:inline">{apiProducts.length} sản phẩm</span>
           </div>
           
           <button className="text-[13px] uppercase tracking-widest font-medium text-gray-900 hover:text-gray-500 transition-colors flex items-center gap-2">
@@ -114,12 +50,25 @@ export default function CollectionsPage() {
           </button>
         </div>
 
-        {/* Product Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 md:gap-x-6 gap-y-12 pb-24">
-          {MOCK_PRODUCTS.map((product, index) => (
-            <ProductCard key={`${product.name}-${index}`} product={product} />
-          ))}
-        </div>
+        {/* Product Grid or Empty State */}
+        {apiProducts.length > 0 ? (
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 md:gap-x-6 gap-y-12 pb-24">
+            {apiProducts.map((product, index) => (
+              <ProductCard key={`${product.id || product.name}-${index}`} product={product} />
+            ))}
+          </div>
+        ) : (
+          <div className="py-24 text-center pb-32">
+            <h3 className="text-xl font-serif text-gray-900 mb-4">Hiện tại chưa có sản phẩm nào trong danh mục này.</h3>
+            <p className="text-gray-500 mb-8">Vui lòng quay lại sau hoặc liên hệ với chúng tôi để biết thêm chi tiết.</p>
+            <Link 
+              href="/"
+              className="inline-block border border-gray-900 text-gray-900 px-8 py-3 text-[13px] uppercase tracking-widest hover:bg-gray-900 hover:text-white transition-colors"
+            >
+              Quay lại trang chủ
+            </Link>
+          </div>
+        )}
 
       </div>
     </main>

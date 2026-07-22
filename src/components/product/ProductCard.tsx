@@ -5,12 +5,12 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 export interface Product {
+  id?: string;
   name: string;
   material: string;
   price: string;
   image: string;
   href: string;
-  color: string;
 }
 
 interface ProductCardProps {
@@ -66,13 +66,6 @@ export function ProductCard({ product, className }: ProductCardProps) {
         <p className="text-[13px] font-normal tracking-[0.02em]">
           {product.price}
         </p>
-        {/* Color Swatch */}
-        <div className="flex items-center gap-2 pt-1">
-          <span className="w-3 h-3 rounded-full bg-[#5c3a1e] border border-[#e5e5e5]" />
-          <span className="text-[10px] text-[#999] tracking-[0.05em]">
-            {product.color}
-          </span>
-        </div>
       </div>
     </Link>
   );

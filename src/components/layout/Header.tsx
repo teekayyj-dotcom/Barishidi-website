@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import {
@@ -14,29 +15,37 @@ import { MobileMenu } from "@/components/layout/MobileMenu";
 import { MegaMenu } from "@/components/layout/MegaMenu";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+import { CategoryData } from "@/lib/api";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(useGSAP);
 }
 
 const NAVIGATION_LINKS = [
-  "Sản phẩm mới",
-  "Đồ may sẵn",
-  "Giày",
-  "Đồ da",
-  "Phụ kiện",
-  "Quà tặng",
-  "Dịch vụ",
-  "Khám phá",
+  { label: "Sản phẩm mới", href: "/collections", slug: "san-pham-moi" },
+  { label: "Đồ may sẵn", href: "/collections/do-may-san", slug: "do-may-san" },
+  { label: "Giày", href: "/collections/giay", slug: "giay" },
+  { label: "Đồ da", href: "/collections/do-da", slug: "do-da" },
+  { label: "Phụ kiện", href: "/collections/phu-kien", slug: "phu-kien" },
+  { label: "Quà tặng", href: "/collections/qua-tang", slug: "qua-tang" },
+  { label: "Dịch vụ", href: "/dich-vu", slug: "dich-vu" },
+  { label: "Khám phá", href: "/kham-pha", slug: "kham-pha" },
 ];
+
 interface HeaderProps {
   transparentOnTop?: boolean;
+  categories?: CategoryData[];
 }
 
-export function Header({ transparentOnTop = true }: HeaderProps) {
+export function Header({ transparentOnTop = true, categories = [] }: HeaderProps) {
+  const pathname = usePathname();
+  const isHomePage = pathname === '/';
+  const isCategoryPage = pathname.startsWith('/collections/') && pathname !== '/collections';
+  const isTransparentRoute = isHomePage || isCategoryPage;
+  
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isHeaderHovered, setIsHeaderHovered] = useState(false);
-  const [hoveredMenu, setHoveredMenu] = useState<string | null>(null);
+  const [hoveredMenu, setHoveredMenu] = useState<{ label: string, slug: string } | null>(null);
   const [headerState, setHeaderState] = useState<'top' | 'hidden-instant' | 'hidden-animated' | 'visible'>('top');
   const hoverTimeout = useRef<NodeJS.Timeout | null>(null);
   const lastScrollY = useRef(0);
@@ -62,12 +71,13 @@ export function Header({ transparentOnTop = true }: HeaderProps) {
     }
   }, [headerState]);
 
-  const handleMouseEnter = (link: string) => {
-    if (hoverTimeout.current) clearTimeout(hoverTimeout.current);
+  const handleMouseEnter = (link: { label: string, slug: string }) => {
+    if (hoverTimeout.current) {
+      clearTimeout(hoverTimeout.current);
+    }
     setHoveredMenu(link);
-  };
-
-  const handleMouseLeave = () => {
+    setIsHeaderHovered(true);
+  }; const handleMouseLeave = () => {
     if (hoverTimeout.current) clearTimeout(hoverTimeout.current);
     hoverTimeout.current = setTimeout(() => {
       setHoveredMenu(null);
@@ -82,7 +92,7 @@ export function Header({ transparentOnTop = true }: HeaderProps) {
         window.requestAnimationFrame(() => {
           const currentScrollY = window.scrollY;
 
-          if (currentScrollY <= 5) {
+          if (currentScrollY <= 0) {
             setHeaderState('top');
             lastScrollY.current = currentScrollY;
           } else if (Math.abs(currentScrollY - lastScrollY.current) > 5) {
@@ -128,11 +138,22 @@ export function Header({ transparentOnTop = true }: HeaderProps) {
     };
   }, [isMenuOpen]);
 
-  const isTransparent = transparentOnTop && headerState === 'top' && !isHeaderHovered && hoveredMenu === null && !isMenuOpen;
-  const positionClass = headerState === 'top' ? 'absolute' : 'fixed';
+  // Trạng thái về bố cục (layout): khi ở trên cùng thì là trạng thái mặc định (để tính toán độ trong suốt)
+  const isTopState = headerState === 'top' && !isHeaderHovered && hoveredMenu === null && !isMenuOpen;
+  
+  // Ẩn menu điều hướng ở vị trí mặc định (Top)
+  const isNavHidden = isTopState;
+  
+  // Trạng thái về màu sắc (color): chỉ trong suốt ở trang chủ và trang chi tiết danh mục
+  const isTransparent = isTransparentRoute && transparentOnTop && isTopState;
+  
+  const positionClass = headerState === 'top' && isTransparentRoute ? 'absolute' : 'fixed';
 
   return (
     <>
+      {/* Spacer cho các trang không phải trang chủ để Header không đè lên nội dung */}
+      {!isTransparentRoute && <div className="h-[110px] md:h-[120px] w-full" />}
+      
       {/* Main Header */}
       <header
         id="main-header"
@@ -156,7 +177,7 @@ export function Header({ transparentOnTop = true }: HeaderProps) {
         {/* Gradient Background Layer */}
         <div 
           className={cn(
-            "absolute inset-0 w-full h-full bg-gradient-to-b from-black/60 to-transparent transition-opacity duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] -z-10",
+            "absolute top-0 left-0 w-full h-[150%] md:h-[200%] bg-gradient-to-b from-black/60 via-black/20 to-transparent transition-opacity duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] -z-10 pointer-events-none",
             isTransparent ? "opacity-100" : "opacity-0"
           )} 
         />
@@ -179,15 +200,13 @@ export function Header({ transparentOnTop = true }: HeaderProps) {
             href="/"
             id="barishidi-logo"
             className={cn(
-              "absolute top-1/2 -translate-y-1/2 transition-[left,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] z-10",
-              isTransparent 
-                ? "left-1/2 -translate-x-1/2 md:left-8 lg:left-12 md:translate-x-0" 
-                : "left-1/2 -translate-x-1/2"
+              "absolute top-1/2 -translate-y-1/2 transition-[left,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] z-10 left-1/2 -translate-x-1/2"
             )}
           >
             <span className={cn(
-              "font-serif text-[28px] md:text-[36px] tracking-[0.1em] font-medium transition-colors duration-150",
-              isTransparent ? "text-white" : "text-[var(--barishidi-header-fg)]"
+              "block font-serif text-[28px] md:text-[36px] tracking-[0.1em] font-medium transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] origin-center",
+              isTransparent ? "text-white" : "text-[var(--barishidi-header-fg)]",
+              isNavHidden ? "scale-[1.15] md:scale-[1.2] translate-y-2" : "scale-100 translate-y-0"
             )}>
               Barishidi
             </span>
@@ -228,53 +247,31 @@ export function Header({ transparentOnTop = true }: HeaderProps) {
             </Link>
           </div>
 
-          {/* Navigation Links (Visible when transparent) */}
-          <div className={cn(
-            "hidden md:flex items-center justify-center gap-8 absolute left-1/2 -translate-x-1/2 transition-all duration-500",
-            isTransparent ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none translate-y-2"
-          )}>
-            {NAVIGATION_LINKS.map((link) => (
-              <Link
-                key={link}
-                href="#"
-                onMouseEnter={() => handleMouseEnter(link)}
-                onMouseLeave={handleMouseLeave}
-                className={cn(
-                  "text-[13px] tracking-widest font-sans transition-colors duration-150 pb-3 border-b-2",
-                  hoveredMenu === link
-                    ? "text-white border-white"
-                    : "text-white/80 border-transparent hover:text-white"
-                )}
-              >
-                {link}
-              </Link>
-            ))}
-          </div>
         </div>
 
-        {/* Bottom Row: Navigation (Desktop only, visible when NOT transparent) */}
+        {/* Bottom Row: Navigation */}
         <div className={cn(
           "hidden md:flex items-center justify-center gap-8 relative transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] overflow-hidden",
-          isTransparent ? "h-0 opacity-0 pb-0" : "h-[40px] opacity-100 pb-3"
+          isNavHidden ? "h-0 opacity-0 pb-0" : "h-[40px] opacity-100 pb-3"
         )}>
           {NAVIGATION_LINKS.map((link) => (
             <Link
-              key={link}
-              href="#"
+              key={link.label}
+              href={link.href}
               onMouseEnter={() => handleMouseEnter(link)}
               onMouseLeave={handleMouseLeave}
               className={cn(
-                "text-[13px] tracking-widest font-sans transition-colors duration-150 pb-3 border-b-2",
+                "text-[13px] tracking-widest font-sans transition-colors duration-700 hover:duration-150 pb-3 border-b-2",
                 isTransparent
-                  ? hoveredMenu === link
+                  ? hoveredMenu?.label === link.label
                     ? "text-white border-white"
                     : "text-white/80 border-transparent hover:text-white"
-                  : hoveredMenu === link 
+                  : hoveredMenu?.label === link.label 
                     ? "text-[var(--barishidi-header-fg)] border-[var(--barishidi-header-fg)]"
                     : "text-[var(--barishidi-text-secondary)] border-transparent hover:text-[var(--barishidi-header-fg)]"
               )}
             >
-              {link}
+              {link.label}
             </Link>
           ))}
         </div>
@@ -284,8 +281,10 @@ export function Header({ transparentOnTop = true }: HeaderProps) {
           isOpen={hoveredMenu !== null} 
           onMouseEnter={() => {
             if (hoverTimeout.current) clearTimeout(hoverTimeout.current);
-          }} 
-          onMouseLeave={handleMouseLeave} 
+          }}
+          onMouseLeave={handleMouseLeave}
+          categories={categories}
+          hoveredSlug={hoveredMenu?.slug}
         />
       </header>
 

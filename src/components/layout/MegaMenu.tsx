@@ -1,13 +1,40 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { CategoryData } from "@/lib/api";
+import { useState, useEffect } from "react";
 
 interface MegaMenuProps {
   isOpen: boolean;
   onMouseEnter: () => void;
   onMouseLeave: () => void;
+  categories?: CategoryData[];
+  hoveredSlug?: string;
 }
 
-export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave }: MegaMenuProps) {
+export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], hoveredSlug }: MegaMenuProps) {
+  const [hoveredSubSlug, setHoveredSubSlug] = useState<string | null>(null);
+
+  // Reset hoveredSubSlug when menu closes
+  useEffect(() => {
+    if (!isOpen) {
+      setHoveredSubSlug(null);
+    }
+  }, [isOpen]);
+
+  // Lọc lấy các danh mục con của mục đang được hover
+  const subCategories = categories.filter(c => c.parentSlug === hoveredSlug);
+  
+  // Có hiển thị phần "Khám phá theo danh mục" hay không?
+  const hasSubCategories = subCategories.length > 0;
+
+  // Xác định danh mục đang được active để hiển thị ảnh bên phải
+  const activeCategory = hoveredSubSlug 
+    ? categories.find(c => c.slug === hoveredSubSlug) 
+    : categories.find(c => c.slug === hoveredSlug);
+
+  const displayImage = activeCategory?.imageUrl || "https://images.unsplash.com/photo-1594938298596-8809ff8f9a94?q=80&w=600&h=800&auto=format&fit=crop";
+  const displayName = activeCategory?.name || "Khám phá";
+
   return (
     <div
       onMouseEnter={onMouseEnter}
@@ -28,19 +55,19 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave }: MegaMenuProps) 
             Khám phá theo danh mục
           </h3>
           <ul className="space-y-4">
-            {[
-              "Xem tất cả",
-              "Áo khoác & Áo choàng",
-              "Áo dệt kim",
-              "Âu phục",
-              "Áo sơ mi",
-              "Quần tây",
-              "Quần Jeans",
-              "Áo Polo & T-shirts"
-            ].map(item => (
-              <li key={item}>
-                <Link href="#" className="text-[14px] font-sans text-[var(--barishidi-text-secondary)] hover:text-[var(--barishidi-header-fg)] transition-colors">
-                  {item}
+            <li>
+              <Link href={`/collections/${hoveredSlug}`} className="text-[14px] font-sans text-[var(--barishidi-text-secondary)] hover:text-[var(--barishidi-header-fg)] transition-colors">
+                Xem tất cả
+              </Link>
+            </li>
+            {subCategories.map(category => (
+              <li 
+                key={category.id}
+                onMouseEnter={() => setHoveredSubSlug(category.slug)}
+                onMouseLeave={() => setHoveredSubSlug(null)}
+              >
+                <Link href={`/collections/${category.slug}`} className="text-[14px] font-sans text-[var(--barishidi-text-secondary)] hover:text-[var(--barishidi-header-fg)] transition-colors">
+                  {category.name}
                 </Link>
               </li>
             ))}
@@ -53,14 +80,21 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave }: MegaMenuProps) 
             Khám phá theo dòng
           </h3>
           <ul className="space-y-4 mb-10">
-            {[
-              "Luxury Leisurewear",
-              "The Tailoring Edit",
-              "Master's Of Travels"
-            ].map(item => (
-              <li key={item}>
-                <Link href="#" className="text-[14px] font-sans text-[var(--barishidi-text-secondary)] hover:text-[var(--barishidi-header-fg)] transition-colors">
-                  {item}
+            {(categories.filter(c => c.parentSlug === 'kham-pha-theo-dong').length > 0 
+              ? categories.filter(c => c.parentSlug === 'kham-pha-theo-dong').map(c => ({ label: c.name, href: `/collections/${c.slug}`, slug: c.slug }))
+              : [
+                  { label: "Luxury Leisurewear", href: "/collections/luxury-leisurewear", slug: "luxury-leisurewear" },
+                  { label: "The Tailoring Edit", href: "/collections/the-tailoring-edit", slug: "the-tailoring-edit" },
+                  { label: "Master's Of Travels", href: "/collections/masters-of-travels", slug: "masters-of-travels" }
+                ]
+            ).map(item => (
+              <li 
+                key={item.label}
+                onMouseEnter={() => setHoveredSubSlug(item.slug)}
+                onMouseLeave={() => setHoveredSubSlug(null)}
+              >
+                <Link href={item.href} className="text-[14px] font-sans text-[var(--barishidi-text-secondary)] hover:text-[var(--barishidi-header-fg)] transition-colors">
+                  {item.label}
                 </Link>
               </li>
             ))}
@@ -70,13 +104,20 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave }: MegaMenuProps) 
             Chất liệu cao cấp
           </h3>
           <ul className="space-y-4">
-            {[
-              "Vellus Aureum",
-              "Câu chuyện chất liệu"
-            ].map(item => (
-              <li key={item}>
-                <Link href="#" className="text-[14px] font-sans text-[var(--barishidi-text-secondary)] hover:text-[var(--barishidi-header-fg)] transition-colors">
-                  {item}
+            {(categories.filter(c => c.parentSlug === 'chat-lieu-cao-cap').length > 0 
+              ? categories.filter(c => c.parentSlug === 'chat-lieu-cao-cap').map(c => ({ label: c.name, href: `/collections/${c.slug}`, slug: c.slug }))
+              : [
+                  { label: "Vellus Aureum", href: "/collections/vellus-aureum", slug: "vellus-aureum" },
+                  { label: "Câu chuyện chất liệu", href: "/kham-pha/cau-chuyen-chat-lieu", slug: "cau-chuyen-chat-lieu" }
+                ]
+            ).map(item => (
+              <li 
+                key={item.label}
+                onMouseEnter={() => setHoveredSubSlug(item.slug)}
+                onMouseLeave={() => setHoveredSubSlug(null)}
+              >
+                <Link href={item.href} className="text-[14px] font-sans text-[var(--barishidi-text-secondary)] hover:text-[var(--barishidi-header-fg)] transition-colors">
+                  {item.label}
                 </Link>
               </li>
             ))}
@@ -96,7 +137,7 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave }: MegaMenuProps) 
               </div>
               <div className="flex flex-col justify-center">
                 <span className="text-[14px] font-sans text-[var(--barishidi-header-fg)] mb-2">Áo len Cashmere<br/>Mélange</span>
-                <Link href="#" className="text-[11px] font-sans text-[var(--barishidi-text-secondary)] uppercase tracking-wider border-b border-[#e5e5e5] hover:border-[var(--barishidi-header-fg)] hover:text-[var(--barishidi-header-fg)] transition-all inline-block w-fit pb-0.5">
+                <Link href="/collections" className="text-[11px] font-sans text-[var(--barishidi-text-secondary)] uppercase tracking-wider border-b border-[#e5e5e5] hover:border-[var(--barishidi-header-fg)] hover:text-[var(--barishidi-header-fg)] transition-all inline-block w-fit pb-0.5">
                   Khám phá thêm
                 </Link>
               </div>
@@ -109,7 +150,7 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave }: MegaMenuProps) 
               </div>
               <div className="flex flex-col justify-center">
                 <span className="text-[14px] font-sans text-[var(--barishidi-header-fg)] mb-2">Áo sơ mi lụa<br/>họa tiết</span>
-                <Link href="#" className="text-[11px] font-sans text-[var(--barishidi-text-secondary)] uppercase tracking-wider border-b border-[#e5e5e5] hover:border-[var(--barishidi-header-fg)] hover:text-[var(--barishidi-header-fg)] transition-all inline-block w-fit pb-0.5">
+                <Link href="/collections" className="text-[11px] font-sans text-[var(--barishidi-text-secondary)] uppercase tracking-wider border-b border-[#e5e5e5] hover:border-[var(--barishidi-header-fg)] hover:text-[var(--barishidi-header-fg)] transition-all inline-block w-fit pb-0.5">
                   Khám phá thêm
                 </Link>
               </div>
@@ -119,11 +160,20 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave }: MegaMenuProps) 
 
         {/* Column 4 */}
         <div className="relative h-full min-h-[350px] bg-gray-200 group overflow-hidden cursor-pointer">
-          <img src="https://images.unsplash.com/photo-1594938298596-8809ff8f9a94?q=80&w=600&h=800&auto=format&fit=crop" alt="Sắc thái mùa hè" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          <img 
+            key={displayImage} // Force re-render for smooth transition if needed, or rely on src change
+            src={displayImage} 
+            alt={displayName} 
+            className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
+          />
           <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors duration-500"></div>
           <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-white">
-            <h2 className="font-serif text-[26px] md:text-[30px] lg:text-[34px] tracking-[0.05em] uppercase mb-6 drop-shadow-md leading-tight">Sắc thái<br/>mùa hè</h2>
-            <Link href="#" className="text-[11px] font-sans uppercase tracking-[0.15em] border border-white/80 px-6 py-3 hover:bg-white hover:text-black transition-colors duration-300">
+            <h2 className="font-serif text-[26px] md:text-[30px] lg:text-[34px] tracking-[0.05em] uppercase mb-6 drop-shadow-md leading-tight">
+              {displayName.split(' ').map((word, i, arr) => 
+                i === Math.floor(arr.length / 2) ? <span key={i}><br/>{word} </span> : <span key={i}>{word} </span>
+              )}
+            </h2>
+            <Link href={activeCategory ? `/collections/${activeCategory.slug}` : "/collections"} className="text-[11px] font-sans uppercase tracking-[0.15em] border border-white/80 px-6 py-3 hover:bg-white hover:text-black transition-colors duration-300">
               Khám phá ngay
             </Link>
           </div>
