@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { searchProducts } from '@/lib/api';
+import { searchProductsAction } from '@/lib/actions';
 import { Product } from '@/components/product/ProductCard';
 
 export function useSearch(debounceMs = 300) {
@@ -26,7 +26,7 @@ export function useSearch(debounceMs = 300) {
 
     timeoutRef.current = setTimeout(async () => {
       try {
-        const data = await searchProducts(query);
+        const data = await searchProductsAction(query);
         setResults(data);
         setIsOpen(true);
       } catch (error) {
