@@ -47,3 +47,32 @@ next-env.d.ts
 
 # Local temp files
 temp/
+
+# AI and Template Cloner Files
+.agents/
+.specify/
+specs/
+docs/
+scripts/
+cloudflared-darwin-amd64
+refactor.js
+scratch2.js
+AGENTS.md
+GEMINI.md
+
+.amazonq/
+.augment/
+.claude/
+.clinerules
+.codex/
+.continue/
+.cursor/
+.gemini/
+.github/copilot-instructions.md
+.github/copilot-setup-steps.yml
+.github/skills/
+.opencode/
+.windsurf/
+.windsurfrules
+CLAUDE.md
+scratch.js

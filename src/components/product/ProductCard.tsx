@@ -17,42 +17,66 @@ interface ProductCardProps {
   product: Product;
   className?: string; // Optional className to allow overriding styles from parent (like Carousel or Grid)
 }
+import { useWishlist } from "@/context/WishlistContext";
+import { useCart } from "@/context/CartContext";
 
 export function ProductCard({ product, className }: ProductCardProps) {
+  const { toggleWishlist, isInWishlist } = useWishlist();
+  const { addToCart } = useCart();
+  const isWishlisted = isInWishlist(product.id || product.name);
+
   return (
     <Link
       href={product.href}
       className={cn("group flex flex-col", className)}
     >
       {/* Product Image */}
-      <div className="relative aspect-square bg-white mb-4 overflow-hidden">
+      <div className="relative aspect-square bg-[#f8f8f8] mb-4 overflow-hidden">
         <Image
           src={product.image}
           alt={product.name}
           fill
-          className="object-contain p-4 transition-transform duration-500 group-hover:scale-105"
+          className="object-cover p-0 transition-transform duration-500 group-hover:scale-105"
           sizes="(max-width: 768px) 100vw, 300px"
         />
         {/* Wishlist Icon */}
         <button
-          className="absolute top-3 right-3 p-1.5 opacity-0 group-hover:opacity-100 transition-opacity"
+          className={cn(
+            "absolute top-3 right-3 p-2 bg-white/80 rounded-full transition-all",
+            isWishlisted ? "opacity-100 text-red-500" : "opacity-0 group-hover:opacity-100 text-gray-500 hover:text-red-500"
+          )}
           aria-label={`Add ${product.name} to wishlist`}
           onClick={(e) => {
             e.preventDefault();
-            // Handle wishlist logic
+            e.stopPropagation();
+            toggleWishlist(product);
           }}
         >
           <svg
-            width="18"
-            height="18"
+            width="16"
+            height="16"
             viewBox="0 0 24 24"
-            fill="none"
+            fill={isWishlisted ? "currentColor" : "none"}
             stroke="currentColor"
             strokeWidth="1.5"
           >
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
           </svg>
         </button>
+
+        {/* Add to Cart Button (Hover) */}
+        <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300">
+          <button
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              addToCart(product);
+            }}
+            className="w-full bg-black text-white text-[11px] uppercase tracking-widest py-3 font-medium hover:bg-[#5c3a1e] transition-colors shadow-lg"
+          >
+            Thêm vào giỏ
+          </button>
+        </div>
       </div>
 
       {/* Product Info */}

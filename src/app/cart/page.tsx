@@ -1,0 +1,149 @@
+"use client";
+
+import React, { useEffect, useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { useCart } from "@/context/CartContext";
+
+export default function CartPage() {
+  const { cart, cartTotal, removeFromCart, updateQuantity } = useCart();
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+  if (!isClient) return null;
+
+  const formatPrice = (price: number) => {
+    return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(price);
+  };
+
+  return (
+    <main className="min-h-screen bg-white pt-32 pb-24">
+      <div className="max-w-[1200px] mx-auto px-6 md:px-12 lg:px-20">
+        <h1 className="text-3xl md:text-4xl font-serif text-gray-900 mb-2 border-b border-[#e5e5e5] pb-6">Giỏ hàng của bạn</h1>
+
+        {cart.length === 0 ? (
+          <div className="py-24 text-center max-w-lg mx-auto">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" className="mx-auto mb-6 text-gray-300">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            <h2 className="text-xl font-serif text-gray-900 mb-4">Giỏ hàng đang trống</h2>
+            <p className="text-gray-500 mb-8">Bạn chưa thêm sản phẩm nào vào giỏ hàng. Hãy tiếp tục mua sắm nhé.</p>
+            <Link 
+              href="/"
+              className="inline-block bg-black text-white px-8 py-3 text-[13px] uppercase tracking-widest font-medium hover:bg-[#5c3a1e] transition-colors"
+            >
+              Tiếp tục mua sắm
+            </Link>
+          </div>
+        ) : (
+          <div className="flex flex-col lg:flex-row gap-12 mt-8">
+            {/* Cart Items List */}
+            <div className="w-full lg:w-2/3">
+              <div className="hidden md:grid grid-cols-12 gap-4 border-b border-gray-200 pb-4 text-xs font-medium uppercase tracking-widest text-gray-500">
+                <div className="col-span-6">Sản phẩm</div>
+                <div className="col-span-3 text-center">Số lượng</div>
+                <div className="col-span-3 text-right">Tổng</div>
+              </div>
+
+              <div className="space-y-8 mt-8">
+                {cart.map((item) => (
+                  <div key={item.cartItemId} className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                    <div className="col-span-1 md:col-span-6 flex gap-4 md:gap-6">
+                      <Link href={item.href || '#'} className="w-24 md:w-32 aspect-[3/4] relative bg-[#f8f8f8] flex-shrink-0">
+                        <Image 
+                          src={item.image} 
+                          alt={item.name}
+                          fill
+                          className="object-cover"
+                        />
+                      </Link>
+                      <div className="flex flex-col justify-center">
+                        <Link href={item.href || '#'}>
+                          <h3 className="text-sm md:text-base font-medium text-gray-900 hover:text-[#5c3a1e] transition-colors">{item.name}</h3>
+                        </Link>
+                        <p className="text-[12px] md:text-sm text-gray-500 mt-2">{item.price}</p>
+                        <p className="text-[12px] md:text-sm text-gray-500 mt-1">{item.material}</p>
+                        {item.color && <p className="text-[12px] md:text-sm text-gray-500 mt-1">Màu: {item.color}</p>}
+                        
+                        <button 
+                          onClick={() => removeFromCart(item.cartItemId)}
+                          className="text-[12px] uppercase tracking-widest text-gray-400 hover:text-red-500 transition-colors mt-4 self-start"
+                        >
+                          Xóa
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Quantity Control for mobile and desktop */}
+                    <div className="col-span-1 md:col-span-3 flex justify-between md:justify-center items-center">
+                      <span className="md:hidden text-xs uppercase tracking-widest text-gray-500">Số lượng:</span>
+                      <div className="flex items-center border border-gray-200">
+                        <button 
+                          className="px-3 py-1.5 text-gray-500 hover:bg-gray-50 transition-colors"
+                          onClick={() => updateQuantity(item.cartItemId, item.quantity - 1)}
+                        >
+                          -
+                        </button>
+                        <span className="w-10 text-center text-sm">{item.quantity}</span>
+                        <button 
+                          className="px-3 py-1.5 text-gray-500 hover:bg-gray-50 transition-colors"
+                          onClick={() => updateQuantity(item.cartItemId, item.quantity + 1)}
+                        >
+                          +
+                        </button>
+                      </div>
+                    </div>
+
+                    <div className="col-span-1 md:col-span-3 flex justify-between md:justify-end items-center">
+                      <span className="md:hidden text-xs uppercase tracking-widest text-gray-500">Tổng:</span>
+                      <span className="text-sm md:text-base font-medium text-[#5c3a1e]">
+                        {/* If we strictly parsed price earlier we can multiply, otherwise just use price x qty logic. 
+                        Reusing logic from CartContext for formatPrice */
+                        formatPrice(item.quantity * (parseInt(item.price.replace(/[^0-9]/g, "")) || 0))}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Order Summary */}
+            <div className="w-full lg:w-1/3">
+              <div className="bg-[#f9f9f9] p-8">
+                <h2 className="text-xl font-serif text-gray-900 mb-6">Tóm tắt đơn hàng</h2>
+                
+                <div className="space-y-4 text-sm text-gray-600 mb-6">
+                  <div className="flex justify-between">
+                    <span>Tạm tính</span>
+                    <span>{formatPrice(cartTotal)}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Phí vận chuyển</span>
+                    <span>Tính khi thanh toán</span>
+                  </div>
+                </div>
+
+                <div className="border-t border-gray-200 pt-4 mb-8 flex justify-between items-end">
+                  <span className="text-sm font-medium text-gray-900">Tổng cộng</span>
+                  <span className="text-2xl font-serif text-[#5c3a1e]">{formatPrice(cartTotal)}</span>
+                </div>
+
+                <Link 
+                  href="/checkout"
+                  className="block w-full text-center bg-black text-white py-4 text-[13px] uppercase tracking-widest font-medium hover:bg-[#5c3a1e] transition-colors"
+                >
+                  Tiến hành thanh toán
+                </Link>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    </main>
+  );
+}

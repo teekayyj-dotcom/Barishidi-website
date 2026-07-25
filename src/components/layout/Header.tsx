@@ -16,6 +16,10 @@ import { MegaMenu } from "@/components/layout/MegaMenu";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { CategoryData } from "@/lib/api";
+import { useCart } from "@/context/CartContext";
+import { useWishlist } from "@/context/WishlistContext";
+import { CartDrawer } from "@/components/cart/CartDrawer";
+import { SearchBar } from "@/components/SearchBar";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(useGSAP);
@@ -43,7 +47,11 @@ export function Header({ transparentOnTop = true, categories = [] }: HeaderProps
   const isCategoryPage = pathname.startsWith('/collections/') && pathname !== '/collections';
   const isTransparentRoute = isHomePage || isCategoryPage;
   
+  const { cartCount } = useCart();
+  const { wishlistCount } = useWishlist();
+  
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isHeaderHovered, setIsHeaderHovered] = useState(false);
   const [hoveredMenu, setHoveredMenu] = useState<{ label: string, slug: string } | null>(null);
   const [headerState, setHeaderState] = useState<'top' | 'hidden-instant' | 'hidden-animated' | 'visible'>('top');
@@ -139,7 +147,7 @@ export function Header({ transparentOnTop = true, categories = [] }: HeaderProps
   }, [isMenuOpen]);
 
   // Trạng thái về bố cục (layout): khi ở trên cùng thì là trạng thái mặc định (để tính toán độ trong suốt)
-  const isTopState = headerState === 'top' && !isHeaderHovered && hoveredMenu === null && !isMenuOpen;
+  const isTopState = headerState === 'top' && !isHeaderHovered && hoveredMenu === null && !isMenuOpen && !isSearchOpen;
   
   // Ẩn menu điều hướng ở vị trí mặc định (Top)
   const isNavHidden = isTopState;
@@ -216,18 +224,24 @@ export function Header({ transparentOnTop = true, categories = [] }: HeaderProps
           <div className="flex items-center justify-end gap-3 md:gap-5 absolute right-4 md:right-8 lg:right-12 top-1/2 -translate-y-1/2 z-10">
             <button
               id="search-toggle"
+              onClick={() => setIsSearchOpen(true)}
               className="p-1 hover:opacity-60 transition-opacity"
               aria-label="Search"
             >
               <SearchIcon className="w-5 h-5 md:w-[18px] md:h-[18px]" />
             </button>
             <Link
-              href="#"
+              href="/wishlist"
               id="wishlist-link"
-              className="p-1 hover:opacity-60 transition-opacity hidden sm:block"
+              className="p-1 hover:opacity-60 transition-opacity hidden sm:block relative"
               aria-label="Wishlist"
             >
               <HeartIcon className="w-5 h-5 md:w-[18px] md:h-[18px]" />
+              {wishlistCount > 0 && (
+                <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full">
+                  {wishlistCount}
+                </span>
+              )}
             </Link>
             <Link
               href="#"
@@ -238,15 +252,19 @@ export function Header({ transparentOnTop = true, categories = [] }: HeaderProps
               <UserIcon className="w-5 h-5 md:w-[18px] md:h-[18px]" />
             </Link>
             <Link
-              href="#"
+              href="/cart"
               id="cart-link"
-              className="p-1 hover:opacity-60 transition-opacity"
+              className="p-1 hover:opacity-60 transition-opacity relative"
               aria-label="Shopping bag"
             >
               <ShoppingBagIcon className="w-5 h-5 md:w-[18px] md:h-[18px]" />
+              {cartCount > 0 && (
+                <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full">
+                  {cartCount}
+                </span>
+              )}
             </Link>
           </div>
-
         </div>
 
         {/* Bottom Row: Navigation */}
@@ -290,6 +308,13 @@ export function Header({ transparentOnTop = true, categories = [] }: HeaderProps
 
       {/* Mobile Menu Overlay */}
       <MobileMenu isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
+
+      {/* Search Drawer Overlay */}
+      <SearchBar 
+        isOpen={isSearchOpen} 
+        onClose={() => setIsSearchOpen(false)} 
+        isTransparent={isTransparent}
+      />
     </>
   );
 }

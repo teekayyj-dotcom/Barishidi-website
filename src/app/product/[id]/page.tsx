@@ -33,6 +33,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
       <div className="max-w-[1600px] mx-auto w-full grid grid-cols-1 md:grid-cols-2">
         <ProductGallery images={product.gallery} />
         <ProductInfo 
+          product={product}
           title={product.name}
           price={product.price}
           description={product.description}

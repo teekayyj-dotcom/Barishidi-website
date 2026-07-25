@@ -4,6 +4,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { getAllCategories } from "@/lib/api";
+import { AppProviders } from "@/components/providers/AppProviders";
 
 export const metadata: Metadata = {
   title: "Barishidi Paris",
@@ -33,11 +34,13 @@ export default async function RootLayout({
       className="antialiased font-sans"
     >
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
-        <SmoothScroll>
-          <Header categories={categories} />
-          <main className="flex-1">{children}</main>
-          <Footer />
-        </SmoothScroll>
+        <AppProviders>
+          <SmoothScroll>
+            <Header categories={categories} />
+            <main className="flex-1">{children}</main>
+            <Footer />
+          </SmoothScroll>
+        </AppProviders>
       </body>
     </html>
   );

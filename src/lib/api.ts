@@ -3,15 +3,38 @@ import { Product } from "@/components/product/ProductCard";
 export async function fetchGraphQL(query: string, variables = {}) {
   const WP_URL = process.env.NEXT_PUBLIC_WORDPRESS_API_URL || "http://barishidilocal.local/graphql";
   
+  let fetchUrl = WP_URL;
+  const headers: HeadersInit = { "Content-Type": "application/json" };
+
   try {
-    const res = await fetch(WP_URL, {
+    const urlObj = new URL(WP_URL);
+    if (urlObj.username && urlObj.password) {
+      headers["Authorization"] = "Basic " + Buffer.from(`${urlObj.username}:${urlObj.password}`).toString("base64");
+      // Xoá thông tin đăng nhập khỏi URL vì fetch() không hỗ trợ URL chứa credentials
+      urlObj.username = '';
+      urlObj.password = '';
+      fetchUrl = urlObj.toString();
+    }
+  } catch (e) {
+    // Nếu URL parse lỗi, giữ nguyên WP_URL
+  }
+  
+  try {
+    const res = await fetch(fetchUrl, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers,
       body: JSON.stringify({ query, variables }),
-      cache: 'no-store',
     });
 
-    const json = await res.json();
+    const jsonString = await res.text();
+    // Thay thế toàn bộ link ảnh local (kể cả có escape hay không) thành link Ngrok HTTPS
+    const replacedJsonString = jsonString
+      .replace(/https?:\\?\/\\?\/barishidilocal\.local(:10003)?/g, '')
+      .replace(/https?:\\?\/\\?\/barishidi\.local(:10003)?/g, '')
+      .replace(/https?:\\?\/\\?\/grey-mystery\.localsite\.io/g, '')
+      .replace(/https?:\\?\/\\?\/gluten-pope-cucumber\.ngrok-free\.dev/g, '');
+      
+    const json = JSON.parse(replacedJsonString);
     if (json.errors) {
       console.error("GraphQL Errors:", json.errors);
       return null;
@@ -106,6 +129,61 @@ export async function getAllProductIds(): Promise<string[]> {
   const data = await fetchGraphQL(GET_ALL_PRODUCT_IDS);
   if (!data?.products?.nodes) return [];
   return data.products.nodes.map((node: any) => node.databaseId?.toString()).filter(Boolean);
+}
+
+// 2.5. Lấy sản phẩm nổi bật (Featured/Starred)
+const GET_FEATURED_PRODUCTS_QUERY = `
+  query GetFeaturedProducts {
+    products(where: { featured: true }, first: 2) {
+      nodes {
+        databaseId
+        name
+        slug
+        image {
+          sourceUrl
+        }
+        ... on SimpleProduct {
+          price
+        }
+        ... on VariableProduct {
+          price
+        }
+        ... on ProductWithAttributes {
+          attributes {
+            nodes {
+              name
+              ... on GlobalProductAttribute {
+                terms {
+                  nodes {
+                    name
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
+export async function getFeaturedProducts(): Promise<Product[]> {
+  const data = await fetchGraphQL(GET_FEATURED_PRODUCTS_QUERY);
+  if (!data?.products?.nodes) return [];
+
+  return data.products.nodes.map((node: any) => {
+    const rawPrice = node.price ? node.price.replace(/&nbsp;/g, ' ') : "Liên hệ";
+    const material = extractAttributeTerms(node, ['pa_chat-lieu', 'chat-lieu', 'pa_material', 'material']) || "Premium Material";
+    
+    return {
+      id: node.databaseId?.toString(),
+      name: node.name,
+      material: material,
+      price: rawPrice,
+      image: node.image?.sourceUrl || "/images/hero-banner.png", 
+      href: `/product/${node.databaseId || node.slug}`,
+    };
+  });
 }
 
 // 3. Lấy chi tiết 1 sản phẩm
@@ -302,4 +380,91 @@ export async function getAllCategories(): Promise<CategoryData[]> {
     parentSlug: node.parent?.node?.slug || null,
     imageUrl: node.image?.sourceUrl || null,
   }));
+}
+
+// 6.5 Lấy Top 5 Categories (dành cho Search Suggestions)
+const GET_TOP_CATEGORIES = `
+  query GetTopCategories {
+    productCategories(first: 5, where: { hideEmpty: true, orderby: COUNT, order: DESC }) {
+      nodes {
+        name
+        slug
+      }
+    }
+  }
+`;
+
+export async function getTopCategories(): Promise<{ label: string, href: string }[]> {
+  const data = await fetchGraphQL(GET_TOP_CATEGORIES);
+  if (!data?.productCategories?.nodes) return [];
+  
+  // Lọc bỏ danh mục mặc định "Uncategorized"
+  const validCategories = data.productCategories.nodes.filter(
+    (node: any) => node.slug !== 'uncategorized'
+  );
+  
+  return validCategories.map((node: any) => ({
+    label: node.name,
+    href: `/collections/${node.slug}`,
+  }));
+}
+
+// 7. Tìm kiếm sản phẩm theo từ khóa
+const SEARCH_PRODUCTS_QUERY = `
+  query SearchProducts($search: String!) {
+    products(where: { search: $search }, first: 5) {
+      nodes {
+        databaseId
+        name
+        slug
+        image {
+          sourceUrl
+        }
+        ... on SimpleProduct {
+          price
+        }
+        ... on VariableProduct {
+          price
+        }
+        ... on ProductWithAttributes {
+          attributes {
+            nodes {
+              name
+              ... on GlobalProductAttribute {
+                terms {
+                  nodes {
+                    name
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
+export async function searchProducts(search: string): Promise<Product[]> {
+  if (!search) return [];
+  
+  const data = await fetchGraphQL(SEARCH_PRODUCTS_QUERY, { search });
+  
+  if (!data?.products?.nodes) {
+    return [];
+  }
+
+  return data.products.nodes.map((node: any) => {
+    const rawPrice = node.price ? node.price.replace(/&nbsp;/g, ' ') : "Liên hệ";
+    const material = extractAttributeTerms(node, ['pa_chat-lieu', 'chat-lieu', 'pa_material', 'material']) || "Premium Material";
+    
+    return {
+      id: node.databaseId?.toString(),
+      name: node.name,
+      material: material,
+      price: rawPrice,
+      image: node.image?.sourceUrl || "/images/hero-banner.png", 
+      href: `/product/${node.databaseId || node.slug}`,
+    };
+  });
 }

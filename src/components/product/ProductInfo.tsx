@@ -39,13 +39,23 @@ function AccordionItem({ title, children, defaultOpen = false }: AccordionItemPr
   );
 }
 
+import { Product } from "@/components/product/ProductCard";
+import { useCart } from "@/context/CartContext";
+import { useWishlist } from "@/context/WishlistContext";
+import { HeartIcon } from "@/components/common/icons";
+
 interface ProductInfoProps {
+  product: Product;
   title: string;
   price: string;
   description: string;
 }
 
-export function ProductInfo({ title, price, description }: ProductInfoProps) {
+export function ProductInfo({ product, title, price, description }: ProductInfoProps) {
+  const { addToCart, openCart } = useCart();
+  const { toggleWishlist, isInWishlist } = useWishlist();
+  const isWishlisted = isInWishlist(product.id || product.name);
+
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
   const [selectedColor, setSelectedColor] = useState<string | null>("Black");
 
@@ -110,12 +120,25 @@ export function ProductInfo({ title, price, description }: ProductInfoProps) {
           </div>
         </div>
 
-        {/* Add to Cart */}
-        <Button 
-          className="w-full h-14 bg-gray-900 text-white uppercase tracking-widest font-medium text-[13px] hover:bg-gray-800 transition-colors rounded-none mb-12"
-        >
-          Thêm vào giỏ hàng
-        </Button>
+        {/* Add to Cart & Wishlist */}
+        <div className="flex gap-4 mb-12">
+          <Button 
+            onClick={() => addToCart(product)}
+            className="flex-1 h-14 bg-gray-900 text-white uppercase tracking-widest font-medium text-[13px] hover:bg-gray-800 transition-colors rounded-none"
+          >
+            Thêm vào giỏ hàng
+          </Button>
+          <button
+            onClick={() => toggleWishlist(product)}
+            className={cn(
+              "w-14 h-14 flex items-center justify-center border transition-colors",
+              isWishlisted ? "border-red-500 text-red-500 bg-red-50" : "border-gray-300 text-gray-500 hover:border-gray-900 hover:text-gray-900"
+            )}
+            aria-label="Toggle Wishlist"
+          >
+            <HeartIcon className="w-5 h-5" />
+          </button>
+        </div>
 
         {/* Accordions */}
         <div className="border-t border-[#e5e5e5]">
