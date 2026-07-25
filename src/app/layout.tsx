@@ -6,6 +6,8 @@ import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { getAllCategories } from "@/lib/api";
 import { AppProviders } from "@/components/providers/AppProviders";
 
+export const revalidate = 0;
+
 export const metadata: Metadata = {
   title: "Barishidi Paris",
   description:

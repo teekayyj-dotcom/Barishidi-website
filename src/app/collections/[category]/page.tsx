@@ -2,12 +2,7 @@ import { ProductCard, Product } from "@/components/product/ProductCard";
 import { getCategorySlugs, getProductsByCategory, getAllCategories } from "@/lib/api";
 import Link from "next/link";
 
-export async function generateStaticParams() {
-  const slugs = await getCategorySlugs();
-  return slugs.map((slug) => ({
-    category: slug,
-  }));
-}
+// Next.js SSR real-time rendering
 
 export default async function CategoryPage({ params }: { params: Promise<{ category: string }> }) {
   const resolvedParams = await params;

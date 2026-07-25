@@ -4,11 +4,7 @@ import { ProductCarousel } from "@/components/home/ProductCarousel";
 import { getAllProductIds, getProductById, getProducts } from "@/lib/api";
 import { notFound } from "next/navigation";
 
-// Next.js static export requires generateStaticParams for dynamic routes
-export async function generateStaticParams() {
-  const ids = await getAllProductIds();
-  return ids.map((id) => ({ id }));
-}
+// Next.js SSR real-time rendering
 
 // Note: Ensure page component signature works with Next.js App Router for dynamic params
 export default async function ProductPage({ params }: { params: Promise<{ id: string }> }) {
