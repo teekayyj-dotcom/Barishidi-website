@@ -30,12 +30,11 @@ export async function fetchGraphQL(query: string, variables = {}) {
     });
 
     const jsonString = await res.text();
-    // Thay thế toàn bộ link ảnh local thành link API Proxy của Next.js để bypass Ngrok warning screen
-    const proxyUrl = "/api/image-proxy?url=";
+    // Đưa link ảnh về dạng relative (/wp-content/...) để Netlify Edge Function xử lý bypass Ngrok
     const replacedJsonString = jsonString
-      .replace(/https?:\\?\/\\?\/barishidilocal\.local(:10003)?/g, proxyUrl)
-      .replace(/https?:\\?\/\\?\/barishidi\.local(:10003)?/g, proxyUrl)
-      .replace(/https?:\\?\/\\?\/grey-mystery\.localsite\.io/g, proxyUrl);
+      .replace(/https?:\\?\/\\?\/barishidilocal\.local(:10003)?/g, '')
+      .replace(/https?:\\?\/\\?\/barishidi\.local(:10003)?/g, '')
+      .replace(/https?:\\?\/\\?\/grey-mystery\.localsite\.io/g, '');
       
     const json = JSON.parse(replacedJsonString);
     if (json.errors) {
