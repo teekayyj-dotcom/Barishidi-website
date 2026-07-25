@@ -34,7 +34,8 @@ export async function fetchGraphQL(query: string, variables = {}) {
     const replacedJsonString = jsonString
       .replace(/https?:\\?\/\\?\/barishidilocal\.local(:10003)?/g, '')
       .replace(/https?:\\?\/\\?\/barishidi\.local(:10003)?/g, '')
-      .replace(/https?:\\?\/\\?\/grey-mystery\.localsite\.io/g, '');
+      .replace(/https?:\\?\/\\?\/grey-mystery\.localsite\.io/g, '')
+      .replace(/https?:\\?\/\\?\/gluten-pope-cucumber\.ngrok-free\.dev/g, '');
       
     const json = JSON.parse(replacedJsonString);
     if (json.errors) {
