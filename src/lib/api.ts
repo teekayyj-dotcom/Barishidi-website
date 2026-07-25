@@ -1,10 +1,13 @@
 import { Product } from "@/components/product/ProductCard";
 
 export async function fetchGraphQL(query: string, variables = {}) {
-  const WP_URL = process.env.NEXT_PUBLIC_WORDPRESS_API_URL || "http://barishidilocal.local/graphql";
+  const WP_URL = process.env.NEXT_PUBLIC_WORDPRESS_API_URL || "https://gluten-pope-cucumber.ngrok-free.dev/graphql";
   
   let fetchUrl = WP_URL;
-  const headers: HeadersInit = { "Content-Type": "application/json" };
+  const headers: HeadersInit = { 
+    "Content-Type": "application/json",
+    "ngrok-skip-browser-warning": "true" 
+  };
 
   try {
     const urlObj = new URL(WP_URL);
