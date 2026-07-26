@@ -275,13 +275,13 @@ function extractProductAttributes(node: any) {
       const name = attr.name?.toLowerCase();
       if (!name) return;
 
-      if (['size', 'kích thước', 'kich thuoc'].includes(name)) {
+      if (['size', 'kích thước', 'kich thuoc', 'pa_size', 'pa_kich-thuoc'].includes(name)) {
         if (attr.terms?.nodes) {
           sizes = attr.terms.nodes.map((t: any) => t.name);
         }
       }
 
-      if (['màu sắc', 'mau sac', 'màu', 'color'].includes(name)) {
+      if (['màu sắc', 'mau sac', 'màu', 'color', 'pa_color', 'pa_mau-sac', 'pa_mau-sach', 'pa_màu-sắc'].includes(name)) {
         if (attr.terms?.nodes) {
           colors = attr.terms.nodes.map((t: any) => {
             let code = "#000000"; // Default
