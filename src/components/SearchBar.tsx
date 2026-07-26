@@ -176,7 +176,7 @@ export function SearchBar({ isOpen, onClose }: SearchBarProps) {
                         className={`flex gap-5 group p-2 -mx-2 rounded-lg transition-colors ${index === activeIndex ? 'bg-slate-100' : 'hover:bg-slate-50'}`}
                         onMouseEnter={() => setActiveIndex(index)}
                       >
-                        <div className="w-[72px] h-[90px] bg-muted relative overflow-hidden flex-shrink-0">
+                        <div className="w-[72px] h-[90px] bg-[#EAE8E4] relative overflow-hidden flex-shrink-0">
                           <Image 
                             src={product.image} 
                             alt={product.name} 
@@ -215,7 +215,7 @@ export function SearchBar({ isOpen, onClose }: SearchBarProps) {
               <div className="grid grid-cols-2 gap-x-4 gap-y-8">
                 {featuredProducts.map((product) => (
                   <Link key={product.id} href={product.href} onClick={onClose} className="flex flex-col group cursor-pointer">
-                    <div className="bg-muted relative aspect-[4/5] overflow-hidden mb-4 flex items-center justify-center">
+                    <div className="bg-[#EBEBEB] relative aspect-[4/5] overflow-hidden mb-4 flex items-center justify-center">
                       <Image 
                         src={product.image} 
                         alt={product.name}

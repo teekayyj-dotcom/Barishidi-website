@@ -26,7 +26,7 @@ export function ProductCarousel({ products }: ProductCarouselProps) {
   return (
     <section
       id="product-carousel"
-      className="berluti-section-spacing bg-muted"
+      className="berluti-section-spacing bg-background"
     >
       {/* Section Header */}
       <div className="px-6 md:px-12 lg:px-20 mb-10">
