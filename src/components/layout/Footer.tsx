@@ -52,7 +52,7 @@ export function Footer() {
   const [expandedColumn, setExpandedColumn] = useState<number | null>(null);
 
   return (
-    <footer id="footercontent" className="bg-[#171717] text-[#fffaf2] border-t border-[#333]">
+    <footer id="footercontent" className="bg-[#101826] text-[#fffaf2] border-t border-[#333]">
       {/* Contact Row */}
       <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-12 py-8 px-6 border-b border-[#333]">
         <Link
