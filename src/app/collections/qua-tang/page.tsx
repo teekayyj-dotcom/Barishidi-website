@@ -1,17 +1,20 @@
 import { ProductCard } from "@/components/product/ProductCard";
-import { getProductsByCategory } from "@/lib/api";
+import { getProductsByCategory, getAllCategories } from "@/lib/api";
 import Link from "next/link";
 import Image from "next/image";
 
 export default async function GiftsPage() {
   const products = await getProductsByCategory("qua-tang");
+  const categories = await getAllCategories();
+  const giftCategory = categories.find(c => c.slug === "qua-tang");
+  const heroImage = giftCategory?.imageUrl || "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?q=80&w=2000&auto=format&fit=crop";
 
   return (
     <main className="min-h-screen bg-background pb-20">
       {/* Hero Banner for Gifts */}
       <section className="relative w-full h-[70vh] min-h-[500px] flex items-center justify-center overflow-hidden">
         <Image
-          src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?q=80&w=2000&auto=format&fit=crop"
+          src={heroImage}
           alt="Barishidi Gifts"
           fill
           className="object-cover object-center"
