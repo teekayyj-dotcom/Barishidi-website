@@ -53,11 +53,11 @@
 
 :root {
   /* Barishidi Color Palette — updated brand colors */
-  --background: #fffaf2;
+  --background: #ffffff;
   --foreground: #171717;
-  --card: #fffaf2;
+  --card: #ffffff;
   --card-foreground: #171717;
-  --popover: #fffaf2;
+  --popover: #ffffff;
   --popover-foreground: #171717;
   --primary: #171717;
   --primary-foreground: #fffaf2;
@@ -87,7 +87,7 @@
   --sidebar-ring: #9B7A3D;
 
   /* Barishidi-specific custom properties */
-  --barishidi-header-bg: #fffaf2;
+  --barishidi-header-bg: #ffffff;
   --barishidi-header-fg: #171717;
   --barishidi-header-height: 120px;
   --barishidi-text-secondary: #6F6A64;
