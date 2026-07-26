@@ -19,11 +19,16 @@ export default async function Home() {
     }));
 
   return (
-    <>
-      <HeroSection />
-      {sliderCollections.length > 0 && <CollectionSlider collections={sliderCollections} />}
-      {products.length > 0 && <ProductCarousel products={products} />}
-      <ServicesSection />
-    </>
+    <main className="relative w-full">
+      <div className="sticky top-0 h-screen w-full z-0">
+        <HeroSection />
+      </div>
+      
+      <div className="relative z-10 bg-white">
+        {sliderCollections.length > 0 && <CollectionSlider collections={sliderCollections} />}
+        {products.length > 0 && <ProductCarousel products={products} />}
+        <ServicesSection />
+      </div>
+    </main>
   );
 }
