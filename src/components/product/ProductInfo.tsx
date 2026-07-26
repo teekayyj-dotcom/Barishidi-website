@@ -1,16 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { cn } from "@/lib/utils";
-import { PlusIcon, MinusIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
-
-
-
+import { PlusIcon, Share2Icon, PackageIcon } from "lucide-react";
 import { ProductDetail } from "@/lib/api";
 import { useCart } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext";
-import { HeartIcon } from "@/components/common/icons";
+import { HeartIcon, ChevronRightIcon, MapPinIcon, MailIcon } from "@/components/common/icons";
 
 interface ProductInfoProps {
   product: ProductDetail;
@@ -20,7 +17,7 @@ interface ProductInfoProps {
 }
 
 export function ProductInfo({ product, title, price, description }: ProductInfoProps) {
-  const { addToCart, openCart } = useCart();
+  const { addToCart } = useCart();
   const { toggleWishlist, isInWishlist } = useWishlist();
   const isWishlisted = isInWishlist(product.id || product.name);
 
@@ -30,86 +27,106 @@ export function ProductInfo({ product, title, price, description }: ProductInfoP
 
   const [selectedSize, setSelectedSize] = useState<string | null>(sizes.length === 1 ? sizes[0] : null);
   const [selectedColor, setSelectedColor] = useState<string | null>(colors.length > 0 ? colors[0].name : null);
+  const defaultImage = product.gallery && product.gallery.length > 0 ? product.gallery[0] : "/images/placeholder.png";
 
   return (
     <div className="flex flex-col h-full px-4 md:px-8 lg:px-12 py-8 md:py-12">
-      {/* Sticky container */}
-      <div className="md:sticky md:top-[120px] pb-12">
-        <h1 className="text-3xl md:text-4xl font-serif font-medium text-gray-900 mb-3">{title}</h1>
-        <p className="text-xl text-gray-600 mb-8">{price}</p>
-
-        {/* Color Selection */}
-        {colors.length > 0 && (
-          <div className="mb-8">
-            <p className="text-[12px] font-medium uppercase tracking-widest mb-4">
-              Màu sắc: <span className="text-gray-500 ml-1">{selectedColor}</span>
-            </p>
-            <div className="flex gap-4 flex-wrap">
-              {colors.map((color) => (
-                <button
-                  key={color.name}
-                  onClick={() => setSelectedColor(color.name)}
-                  className={cn(
-                    "w-8 h-8 rounded-full border border-gray-200 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ring-offset-4",
-                    selectedColor === color.name ? "ring-1 ring-gray-900 scale-110" : "hover:scale-110"
-                  )}
-                  style={{ backgroundColor: color.code }}
-                  aria-label={`Select ${color.name}`}
-                  title={color.name}
-                />
-              ))}
-            </div>
+      <div className="md:sticky md:top-[120px] pb-12 w-full max-w-lg">
+        
+        {/* Top Header: SKU & Actions */}
+        <div className="flex items-center justify-between mb-6 text-gray-500">
+          <span className="text-[12px] uppercase tracking-widest font-normal">
+            SKU: {product.sku || "262M038PF3010"}
+          </span>
+          <div className="flex items-center gap-4">
+            <button className="hover:text-gray-900 transition-colors" aria-label="Share">
+              <Share2Icon className="w-5 h-5" strokeWidth={1.5} />
+            </button>
+            <button 
+              onClick={() => toggleWishlist(product)}
+              className={cn("transition-colors", isWishlisted ? "text-red-500" : "hover:text-gray-900")}
+              aria-label="Wishlist"
+            >
+              <HeartIcon className="w-6 h-6" />
+            </button>
           </div>
-        )}
-
-        {/* Size Selection */}
-        {sizes.length > 0 && sizes[0] !== "Free size" && (
-          <div className="mb-10">
-            <div className="flex justify-between items-center mb-4">
-              <p className="text-[12px] font-medium uppercase tracking-widest">Kích thước</p>
-              <button className="text-[12px] underline text-gray-500 hover:text-gray-900 transition-colors">
-                Hướng dẫn chọn size
-              </button>
-            </div>
-            <div className="grid grid-cols-5 gap-2">
-              {sizes.map((size) => (
-                <button
-                  key={size}
-                  onClick={() => setSelectedSize(size)}
-                  className={cn(
-                    "py-3 text-[13px] border transition-colors duration-300",
-                    selectedSize === size
-                      ? "border-gray-900 bg-gray-900 text-white"
-                      : "border-gray-300 hover:border-gray-900 text-gray-900 bg-white"
-                  )}
-                >
-                  {size}
-                </button>
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Add to Cart & Wishlist */}
-        <div className="flex gap-4 mb-12">
-          <Button 
-            onClick={() => addToCart(product)}
-            className="flex-1 h-14 bg-gray-900 text-white uppercase tracking-widest font-medium text-[13px] hover:bg-gray-800 transition-colors rounded-none"
-          >
-            Thêm vào giỏ hàng
-          </Button>
-          <button
-            onClick={() => toggleWishlist(product)}
-            className={cn(
-              "w-14 h-14 flex items-center justify-center border transition-colors",
-              isWishlisted ? "border-red-500 text-red-500 bg-red-50" : "border-gray-300 text-gray-500 hover:border-gray-900 hover:text-gray-900"
-            )}
-            aria-label="Toggle Wishlist"
-          >
-            <HeartIcon className="w-5 h-5" />
-          </button>
         </div>
 
+        {/* Title & Price */}
+        <h1 className="text-2xl md:text-[28px] font-sans font-medium text-gray-900 mb-6 leading-snug">
+          {title}
+        </h1>
+        <p className="text-xl md:text-[22px] text-gray-600 mb-8 font-medium">
+          {price}
+        </p>
+
+        <hr className="border-t border-gray-200 mb-8" />
+
+        {/* Color Section */}
+        {colors.length > 0 && (
+          <div className="mb-8 flex items-start gap-12">
+            <span className="text-[12px] font-medium uppercase tracking-[0.2em] mt-10">Color</span>
+            <div className="flex flex-col items-center">
+              <div className="border-2 border-gray-900 p-0.5 mb-3">
+                <div className="relative w-[70px] h-[90px] bg-[#f5f5f5] overflow-hidden cursor-pointer">
+                  <Image 
+                    src={defaultImage} 
+                    alt={selectedColor || "Color"} 
+                    fill 
+                    className="object-contain p-1" 
+                    sizes="70px" 
+                  />
+                </div>
+              </div>
+              <span className="text-[13px] font-medium text-gray-900 tracking-wide">{selectedColor}</span>
+            </div>
+          </div>
+        )}
+
+        <hr className="border-t border-gray-200 mb-0" />
+
+        {/* Size Selection */}
+        <button className="w-full flex items-center justify-between py-7 group">
+           <span className="text-[13px] font-medium uppercase tracking-[0.2em] text-gray-900">Select your size</span>
+           <ChevronRightIcon className="w-6 h-6 text-gray-500 group-hover:text-gray-900 transition-colors" />
+        </button>
+
+        <hr className="border-t border-gray-200 mb-8" />
+
+        {/* View Details */}
+        <button className="flex items-center gap-3 text-[12px] font-medium uppercase tracking-[0.15em] mb-10 group">
+          <PlusIcon className="w-4 h-4 text-gray-900" strokeWidth={2} />
+          <span className="border-b-[1.5px] border-gray-900 pb-0.5 group-hover:border-transparent transition-colors">View details</span>
+        </button>
+
+        {/* Add to Cart */}
+        <button 
+          onClick={() => addToCart(product)}
+          className="w-full h-16 bg-[#222] text-white uppercase tracking-[0.2em] font-medium text-[13px] hover:bg-black transition-colors mb-5"
+        >
+          Add to Cart
+        </button>
+
+        {/* Shipping info */}
+        <div className="flex items-center gap-3 text-[13px] font-medium text-gray-900 mb-12">
+          <PackageIcon className="w-5 h-5" strokeWidth={1.5} />
+          <span>*Free shipping and 30 days to return</span>
+        </div>
+
+        {/* Footer Actions */}
+        <div className="flex items-center justify-start gap-8">
+          <button className="flex items-center gap-2 text-[12px] font-medium uppercase tracking-widest group">
+            <MapPinIcon className="w-4 h-4 text-gray-600" />
+            <span className="border-b border-gray-900 pb-0.5 group-hover:border-transparent transition-colors text-gray-600">Find in boutique</span>
+          </button>
+          
+          <div className="w-px h-4 bg-gray-300" />
+
+          <button className="flex items-center gap-2 text-[12px] font-medium uppercase tracking-widest group">
+            <MailIcon className="w-4 h-4 text-gray-600" />
+            <span className="border-b border-gray-900 pb-0.5 group-hover:border-transparent transition-colors text-gray-600">May we help you?</span>
+          </button>
+        </div>
 
       </div>
     </div>

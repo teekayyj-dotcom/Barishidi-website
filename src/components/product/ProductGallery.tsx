@@ -14,7 +14,7 @@ export function ProductGallery({ images }: ProductGalleryProps) {
   if (!images || images.length === 0) return null;
 
   return (
-    <div className="flex flex-col-reverse md:flex-row gap-4 md:gap-6">
+    <div className="flex flex-col-reverse md:flex-row gap-4 md:gap-8 pl-4 md:pl-8 lg:pl-12 py-8 md:py-12">
       {/* Thumbnails */}
       <div className="flex flex-row md:flex-col gap-3 overflow-x-auto md:w-[80px] shrink-0 no-scrollbar pb-2 md:pb-0">
         {images.map((img, idx) => (
@@ -22,7 +22,7 @@ export function ProductGallery({ images }: ProductGalleryProps) {
             key={idx}
             onClick={() => setSelectedIndex(idx)}
             className={cn(
-              "relative w-[70px] md:w-full aspect-[4/5] bg-[#f5f5f5] shrink-0 overflow-hidden border transition-all duration-300",
+              "relative w-[70px] md:w-full aspect-[2/3] bg-[#f5f5f5] shrink-0 overflow-hidden border transition-all duration-300",
               selectedIndex === idx ? "border-[#171717] opacity-100" : "border-transparent opacity-60 hover:opacity-100"
             )}
           >
@@ -38,7 +38,7 @@ export function ProductGallery({ images }: ProductGalleryProps) {
       </div>
 
       {/* Main Image */}
-      <div className="relative w-full aspect-[4/5] md:aspect-auto md:min-h-[600px] bg-[#f5f5f5] flex-grow">
+      <div className="relative w-full aspect-[2/3] bg-[#f5f5f5] flex-grow">
         <Image
           src={images[selectedIndex]}
           alt={`Product image ${selectedIndex + 1}`}
