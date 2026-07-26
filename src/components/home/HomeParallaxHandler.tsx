@@ -7,24 +7,30 @@ export function HomeParallaxHandler() {
     let isAnimating = false;
     let touchStartY = 0;
 
-    const handleScrollIntent = (direction: 1 | -1) => {
-      if (isAnimating) return;
-      if (direction === 1 && window.scrollY < 50) {
-        // Scrolling down from top - immediately jump to next section
-        isAnimating = true;
-        window.scrollTo({ top: window.innerHeight, behavior: "smooth" });
-        
-        // Prevent multiple triggers while smooth scrolling
-        setTimeout(() => { 
-          isAnimating = false; 
-        }, 1200);
+    const handleWheel = (e: WheelEvent) => {
+      if (isAnimating) {
+        e.preventDefault();
+        return;
+      }
+
+      // At top, scroll down
+      if (window.scrollY < 10 && e.deltaY > 5) {
+        e.preventDefault();
+        snapTo(window.innerHeight);
+      }
+      // At CollectionSlider, scroll up
+      else if (window.scrollY >= window.innerHeight - 5 && window.scrollY <= window.innerHeight + 5 && e.deltaY < -5) {
+        e.preventDefault();
+        snapTo(0);
       }
     };
 
-    const handleWheel = (e: WheelEvent) => {
-      if (window.scrollY < 50 && e.deltaY > 5) {
-        handleScrollIntent(1);
-      }
+    const snapTo = (targetY: number) => {
+      isAnimating = true;
+      window.scrollTo({ top: targetY, behavior: "smooth" });
+      setTimeout(() => {
+        isAnimating = false;
+      }, 1000);
     };
 
     const handleTouchStart = (e: TouchEvent) => {
@@ -32,17 +38,29 @@ export function HomeParallaxHandler() {
     };
 
     const handleTouchMove = (e: TouchEvent) => {
-      if (window.scrollY < 50) {
-        const deltaY = touchStartY - e.touches[0].clientY;
-        if (deltaY > 10) {
-          handleScrollIntent(1);
-        }
+      if (isAnimating) {
+        e.preventDefault();
+        return;
+      }
+
+      const deltaY = touchStartY - e.touches[0].clientY;
+      
+      // At top, scroll down
+      if (window.scrollY < 10 && deltaY > 10) {
+        e.preventDefault();
+        snapTo(window.innerHeight);
+      }
+      // At CollectionSlider, scroll up
+      else if (window.scrollY >= window.innerHeight - 5 && window.scrollY <= window.innerHeight + 5 && deltaY < -10) {
+        e.preventDefault();
+        snapTo(0);
       }
     };
 
-    window.addEventListener("wheel", handleWheel, { passive: true });
-    window.addEventListener("touchstart", handleTouchStart, { passive: true });
-    window.addEventListener("touchmove", handleTouchMove, { passive: true });
+    // Need non-passive to allow preventDefault
+    window.addEventListener("wheel", handleWheel, { passive: false });
+    window.addEventListener("touchstart", handleTouchStart, { passive: false });
+    window.addEventListener("touchmove", handleTouchMove, { passive: false });
 
     return () => {
       window.removeEventListener("wheel", handleWheel);
