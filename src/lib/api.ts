@@ -219,6 +219,8 @@ const GET_PRODUCT_BY_ID = `
               terms {
                 nodes {
                   name
+                  slug
+                  description
                 }
               }
             }
@@ -229,9 +231,54 @@ const GET_PRODUCT_BY_ID = `
   }
 `;
 
+export interface ProductColor {
+  name: string;
+  code: string;
+}
+
 export interface ProductDetail extends Product {
   description: string;
   gallery: string[];
+  sizes: string[];
+  colors: ProductColor[];
+}
+
+// Hàm hỗ trợ trích xuất thuộc tính (Màu sắc và Kích thước)
+function extractProductAttributes(node: any) {
+  let sizes: string[] = [];
+  let colors: ProductColor[] = [];
+
+  if (node.attributes?.nodes) {
+    node.attributes.nodes.forEach((attr: any) => {
+      const name = attr.name?.toLowerCase();
+      if (!name) return;
+
+      if (['size', 'kích thước', 'kich thuoc'].includes(name)) {
+        if (attr.terms?.nodes) {
+          sizes = attr.terms.nodes.map((t: any) => t.name);
+        }
+      }
+
+      if (['màu sắc', 'mau sac', 'màu', 'color'].includes(name)) {
+        if (attr.terms?.nodes) {
+          colors = attr.terms.nodes.map((t: any) => {
+            let code = "#000000"; // Default
+            // Parse Hex code from description (e.g. "#FF0000") or slug (e.g. "red-ff0000")
+            if (t.description && /^#([0-9A-Fa-f]{3}){1,2}$/.test(t.description.trim())) {
+              code = t.description.trim();
+            } else if (t.slug) {
+              const hexMatch = t.slug.match(/-([0-9a-f]{6})$/i);
+              if (hexMatch) {
+                code = `#${hexMatch[1]}`;
+              }
+            }
+            return { name: t.name, code };
+          });
+        }
+      }
+    });
+  }
+  return { sizes, colors };
 }
 
 export async function getProductById(id: string): Promise<ProductDetail | null> {
@@ -247,6 +294,8 @@ export async function getProductById(id: string): Promise<ProductDetail | null> 
   const gallery = node.galleryImages?.nodes?.map((img: any) => img.sourceUrl) || [];
   const mainImage = node.image?.sourceUrl || "/images/hero-banner.png";
 
+  const { sizes, colors } = extractProductAttributes(node);
+
   return {
     id: node.databaseId?.toString(),
     name: node.name,
@@ -256,6 +305,8 @@ export async function getProductById(id: string): Promise<ProductDetail | null> 
     href: `/product/${node.databaseId || node.slug}`,
     description: node.description || "Chưa có mô tả cho sản phẩm này.",
     gallery: [mainImage, ...gallery], 
+    sizes,
+    colors,
   };
 }
 

@@ -39,13 +39,13 @@ function AccordionItem({ title, children, defaultOpen = false }: AccordionItemPr
   );
 }
 
-import { Product } from "@/components/product/ProductCard";
+import { ProductDetail } from "@/lib/api";
 import { useCart } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext";
 import { HeartIcon } from "@/components/common/icons";
 
 interface ProductInfoProps {
-  product: Product;
+  product: ProductDetail;
   title: string;
   price: string;
   description: string;
@@ -56,15 +56,12 @@ export function ProductInfo({ product, title, price, description }: ProductInfoP
   const { toggleWishlist, isInWishlist } = useWishlist();
   const isWishlisted = isInWishlist(product.id || product.name);
 
-  const [selectedSize, setSelectedSize] = useState<string | null>(null);
-  const [selectedColor, setSelectedColor] = useState<string | null>("Black");
+  // Parse colors & sizes from product if available
+  const sizes = product.sizes && product.sizes.length > 0 ? product.sizes : ["Free size"];
+  const colors = product.colors && product.colors.length > 0 ? product.colors : [];
 
-  const sizes = ["40", "41", "42", "43", "44"];
-  const colors = [
-    { name: "Black", code: "#000000" },
-    { name: "Brown", code: "#5C4033" },
-    { name: "Navy", code: "#000080" },
-  ];
+  const [selectedSize, setSelectedSize] = useState<string | null>(sizes.length === 1 ? sizes[0] : null);
+  const [selectedColor, setSelectedColor] = useState<string | null>(colors.length > 0 ? colors[0].name : null);
 
   return (
     <div className="flex flex-col h-full px-4 md:px-8 lg:px-12 py-8 md:py-12">
@@ -74,51 +71,56 @@ export function ProductInfo({ product, title, price, description }: ProductInfoP
         <p className="text-xl text-gray-600 mb-8">{price}</p>
 
         {/* Color Selection */}
-        <div className="mb-8">
-          <p className="text-[12px] font-medium uppercase tracking-widest mb-4">
-            Màu sắc: <span className="text-gray-500 ml-1">{selectedColor}</span>
-          </p>
-          <div className="flex gap-4">
-            {colors.map((color) => (
-              <button
-                key={color.name}
-                onClick={() => setSelectedColor(color.name)}
-                className={cn(
-                  "w-8 h-8 rounded-full border border-gray-200 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ring-offset-4",
-                  selectedColor === color.name ? "ring-1 ring-gray-900 scale-110" : "hover:scale-110"
-                )}
-                style={{ backgroundColor: color.code }}
-                aria-label={`Select ${color.name}`}
-              />
-            ))}
+        {colors.length > 0 && (
+          <div className="mb-8">
+            <p className="text-[12px] font-medium uppercase tracking-widest mb-4">
+              Màu sắc: <span className="text-gray-500 ml-1">{selectedColor}</span>
+            </p>
+            <div className="flex gap-4 flex-wrap">
+              {colors.map((color) => (
+                <button
+                  key={color.name}
+                  onClick={() => setSelectedColor(color.name)}
+                  className={cn(
+                    "w-8 h-8 rounded-full border border-gray-200 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ring-offset-4",
+                    selectedColor === color.name ? "ring-1 ring-gray-900 scale-110" : "hover:scale-110"
+                  )}
+                  style={{ backgroundColor: color.code }}
+                  aria-label={`Select ${color.name}`}
+                  title={color.name}
+                />
+              ))}
+            </div>
           </div>
-        </div>
+        )}
 
         {/* Size Selection */}
-        <div className="mb-10">
-          <div className="flex justify-between items-center mb-4">
-            <p className="text-[12px] font-medium uppercase tracking-widest">Kích thước</p>
-            <button className="text-[12px] underline text-gray-500 hover:text-gray-900 transition-colors">
-              Hướng dẫn chọn size
-            </button>
-          </div>
-          <div className="grid grid-cols-5 gap-2">
-            {sizes.map((size) => (
-              <button
-                key={size}
-                onClick={() => setSelectedSize(size)}
-                className={cn(
-                  "py-3 text-[13px] border transition-colors duration-300",
-                  selectedSize === size
-                    ? "border-gray-900 bg-gray-900 text-white"
-                    : "border-gray-300 hover:border-gray-900 text-gray-900 bg-white"
-                )}
-              >
-                {size}
+        {sizes.length > 0 && sizes[0] !== "Free size" && (
+          <div className="mb-10">
+            <div className="flex justify-between items-center mb-4">
+              <p className="text-[12px] font-medium uppercase tracking-widest">Kích thước</p>
+              <button className="text-[12px] underline text-gray-500 hover:text-gray-900 transition-colors">
+                Hướng dẫn chọn size
               </button>
-            ))}
+            </div>
+            <div className="grid grid-cols-5 gap-2">
+              {sizes.map((size) => (
+                <button
+                  key={size}
+                  onClick={() => setSelectedSize(size)}
+                  className={cn(
+                    "py-3 text-[13px] border transition-colors duration-300",
+                    selectedSize === size
+                      ? "border-gray-900 bg-gray-900 text-white"
+                      : "border-gray-300 hover:border-gray-900 text-gray-900 bg-white"
+                  )}
+                >
+                  {size}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
+        )}
 
         {/* Add to Cart & Wishlist */}
         <div className="flex gap-4 mb-12">
