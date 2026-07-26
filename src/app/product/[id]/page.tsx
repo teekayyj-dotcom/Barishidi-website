@@ -27,7 +27,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
     <main className="min-h-screen bg-background pt-8">
       
       {/* Product Main Section */}
-      <div className="max-w-[1600px] mx-auto w-full flex flex-col lg:flex-row justify-center items-start gap-8 lg:gap-16 xl:gap-24 px-4 md:px-8 lg:px-0">
+      <div className="max-w-[1600px] mx-auto w-full flex flex-col lg:flex-row justify-between items-start gap-8 lg:gap-16 xl:gap-24 px-4 md:px-8 lg:px-12 xl:px-24">
         <ProductGallery images={product.gallery} />
         <ProductInfo 
           product={product}
@@ -46,7 +46,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
           <h2 className="text-2xl font-serif text-gray-900 tracking-wide uppercase">CÓ THỂ BẠN SẼ THÍCH</h2>
           <div className="w-12 h-[1px] bg-gray-300 mx-auto mt-6"></div>
         </div>
-        {relatedProducts.length > 0 && <ProductCarousel products={relatedProducts} />}
+        {relatedProducts.length > 0 && <ProductCarousel products={relatedProducts} hideDescription={true} />}
       </section>
     </main>
   );

@@ -8,9 +8,10 @@ import { Product, ProductCard } from "@/components/product/ProductCard";
 
 interface ProductCarouselProps {
   products: Product[];
+  hideDescription?: boolean;
 }
 
-export function ProductCarousel({ products }: ProductCarouselProps) {
+export function ProductCarousel({ products, hideDescription = false }: ProductCarouselProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const scroll = (direction: "left" | "right") => {
@@ -29,12 +30,14 @@ export function ProductCarousel({ products }: ProductCarouselProps) {
       className="berluti-section-spacing bg-background"
     >
       {/* Section Header */}
-      <div className="px-6 md:px-12 lg:px-20 mb-10">
-        <p className="font-serif text-xl md:text-2xl lg:text-3xl font-light tracking-[0.02em] text-center max-w-2xl mx-auto leading-relaxed">
-          A selection of Barishidi&apos;s finest pieces, exclusively tailored for
-          your wardrobe.
-        </p>
-      </div>
+      {!hideDescription && (
+        <div className="px-6 md:px-12 lg:px-20 mb-10">
+          <p className="font-serif text-xl md:text-2xl lg:text-3xl font-light tracking-[0.02em] text-center max-w-2xl mx-auto leading-relaxed">
+            A selection of Barishidi&apos;s finest pieces, exclusively tailored for
+            your wardrobe.
+          </p>
+        </div>
+      )}
 
       {/* Carousel */}
       <div className="relative">
