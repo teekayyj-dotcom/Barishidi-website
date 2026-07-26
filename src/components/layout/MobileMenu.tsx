@@ -88,7 +88,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
       <nav
         id="mobile-menu"
         className={cn(
-          "fixed top-0 left-0 h-full w-full max-w-[420px] bg-white z-[70] transform transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] overflow-y-auto",
+          "fixed top-0 left-0 h-full w-full max-w-[420px] bg-[#171717] text-[#fffaf2] z-[70] transform transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] overflow-y-auto",
           isOpen ? "translate-x-0" : "-translate-x-full"
         )}
         aria-label="Main navigation"
@@ -108,7 +108,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
           </button>
         </div>
 
-        <div className="border-t border-[#e5e5e5]" />
+        <div className="border-t border-[#333]" />
 
         {/* Category List */}
         <ul className="py-4">
@@ -119,7 +119,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                   <button
                     id={`nav-${category.title.toLowerCase().replace(/\s+/g, "-")}`}
                     onClick={() => toggleExpand(index)}
-                    className="flex items-center justify-between w-full px-6 py-3.5 text-left"
+                    className="flex items-center justify-between w-full px-6 py-3.5 text-left text-[#fffaf2]"
                   >
                     <span className="text-[13px] tracking-[0.12em] uppercase font-normal">
                       {category.title}
@@ -143,7 +143,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                       <li key={sub.title}>
                         <Link
                           href={sub.href}
-                          className="block px-10 py-2.5 text-[12px] tracking-[0.08em] text-[#666] hover:text-black transition-colors"
+                          className="block px-10 py-2.5 text-[12px] tracking-[0.08em] text-[#a3a3a3] hover:text-white transition-colors"
                           onClick={onClose}
                         >
                           {sub.title}
@@ -155,7 +155,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
               ) : (
                 <Link
                   href={category.href}
-                  className="block px-6 py-3.5 text-[13px] tracking-[0.12em] uppercase font-normal hover:opacity-60 transition-opacity"
+                  className="block px-6 py-3.5 text-[13px] tracking-[0.12em] uppercase font-normal hover:opacity-60 transition-opacity text-[#fffaf2]"
                   onClick={onClose}
                 >
                   {category.title}
@@ -165,31 +165,31 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
           ))}
         </ul>
 
-        <div className="border-t border-[#e5e5e5] mx-6" />
+        <div className="border-t border-[#333] mx-6" />
 
         {/* Secondary Links */}
         <div className="px-6 py-6 space-y-4">
           <Link
             href="#"
-            className="block text-[12px] tracking-[0.1em] uppercase text-[#666] hover:text-black transition-colors"
+            className="block text-[12px] tracking-[0.1em] uppercase text-[#a3a3a3] hover:text-white transition-colors"
           >
             Sign in / Register
           </Link>
           <Link
             href="#"
-            className="block text-[12px] tracking-[0.1em] uppercase text-[#666] hover:text-black transition-colors"
+            className="block text-[12px] tracking-[0.1em] uppercase text-[#a3a3a3] hover:text-white transition-colors"
           >
             Wish List (0)
           </Link>
           <Link
             href="#"
-            className="block text-[12px] tracking-[0.1em] uppercase text-[#666] hover:text-black transition-colors"
+            className="block text-[12px] tracking-[0.1em] uppercase text-[#a3a3a3] hover:text-white transition-colors"
           >
             Contact Us
           </Link>
           <Link
             href="#"
-            className="block text-[12px] tracking-[0.1em] uppercase text-[#666] hover:text-black transition-colors"
+            className="block text-[12px] tracking-[0.1em] uppercase text-[#a3a3a3] hover:text-white transition-colors"
           >
             Find a Store
           </Link>
