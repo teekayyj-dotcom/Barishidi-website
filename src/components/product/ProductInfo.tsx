@@ -30,7 +30,7 @@ export function ProductInfo({ product, title, price, description }: ProductInfoP
   const defaultImage = product.gallery && product.gallery.length > 0 ? product.gallery[0] : "/images/placeholder.png";
 
   return (
-    <div className="flex flex-col h-full px-4 md:px-0 py-8 md:py-12 w-full lg:w-[450px] xl:w-[500px] shrink-0">
+    <div className="flex flex-col h-full px-4 md:px-0 py-8 md:py-12 w-full lg:w-[500px] xl:w-[600px] shrink-0">
       <div className="md:sticky md:top-[120px] pb-12 w-full">
         
         {/* Top Header: SKU & Actions */}
