@@ -87,8 +87,8 @@
   --sidebar-ring: #9B7A3D;
 
   /* Barishidi-specific custom properties */
-  --barishidi-header-bg: #ffffff;
-  --barishidi-header-fg: #171717;
+  --barishidi-header-bg: #171717;
+  --barishidi-header-fg: #fffaf2;
   --barishidi-header-height: 120px;
   --barishidi-text-secondary: #6F6A64;
   --barishidi-text-tertiary: #D8D2C8;
