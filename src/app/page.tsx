@@ -2,6 +2,7 @@ import { HeroSection } from "@/components/home/HeroSection";
 import { CollectionSlider } from "@/components/home/CollectionSlider";
 import { ProductCarousel } from "@/components/home/ProductCarousel";
 import { ServicesSection } from "@/components/home/ServicesSection";
+import { HomeParallaxHandler } from "@/components/home/HomeParallaxHandler";
 import { getProducts, getAllCategories } from "@/lib/api";
 
 export default async function Home() {
@@ -20,6 +21,7 @@ export default async function Home() {
 
   return (
     <main className="relative w-full">
+      <HomeParallaxHandler />
       <div className="sticky top-0 h-screen w-full z-0">
         <HeroSection />
       </div>
