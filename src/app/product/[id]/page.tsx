@@ -1,5 +1,6 @@
 import { ProductGallery } from "@/components/product/ProductGallery";
 import { ProductInfo } from "@/components/product/ProductInfo";
+import { ProductDetailsSection } from "@/components/product/ProductDetailsSection";
 import { ProductCarousel } from "@/components/home/ProductCarousel";
 import { getAllProductIds, getProductById, getProducts } from "@/lib/api";
 import { notFound } from "next/navigation";
@@ -35,6 +36,9 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
           description={product.description}
         />
       </div>
+      
+      {/* Detailed Accordion Section */}
+      <ProductDetailsSection description={product.description} />
 
       {/* Related Products Section */}
       <section className="py-20 bg-background mt-10">

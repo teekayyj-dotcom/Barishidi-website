@@ -1,24 +1,53 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
+import { cn } from "@/lib/utils";
 
 interface ProductGalleryProps {
   images: string[];
 }
 
 export function ProductGallery({ images }: ProductGalleryProps) {
+  const [selectedIndex, setSelectedIndex] = useState(0);
+
+  if (!images || images.length === 0) return null;
+
   return (
-    <div className="flex flex-col gap-1 md:gap-2">
-      {images.map((img, idx) => (
-        <div key={idx} className="relative w-full aspect-[4/5] bg-[#f5f5f5]">
-          <Image
-            src={img}
-            alt={`Product image ${idx + 1}`}
-            fill
-            className="object-cover"
-            sizes="(max-width: 768px) 100vw, 50vw"
-            priority={idx === 0}
-          />
-        </div>
-      ))}
+    <div className="flex flex-col-reverse md:flex-row gap-4 md:gap-6">
+      {/* Thumbnails */}
+      <div className="flex flex-row md:flex-col gap-3 overflow-x-auto md:w-[80px] shrink-0 no-scrollbar pb-2 md:pb-0">
+        {images.map((img, idx) => (
+          <button
+            key={idx}
+            onClick={() => setSelectedIndex(idx)}
+            className={cn(
+              "relative w-[70px] md:w-full aspect-[4/5] bg-[#f5f5f5] shrink-0 overflow-hidden border transition-all duration-300",
+              selectedIndex === idx ? "border-[#171717] opacity-100" : "border-transparent opacity-60 hover:opacity-100"
+            )}
+          >
+            <Image
+              src={img}
+              alt={`Thumbnail ${idx + 1}`}
+              fill
+              className="object-cover"
+              sizes="80px"
+            />
+          </button>
+        ))}
+      </div>
+
+      {/* Main Image */}
+      <div className="relative w-full aspect-[4/5] md:aspect-auto md:min-h-[600px] bg-[#f5f5f5] flex-grow">
+        <Image
+          src={images[selectedIndex]}
+          alt={`Product image ${selectedIndex + 1}`}
+          fill
+          className="object-cover md:object-contain"
+          sizes="(max-width: 768px) 100vw, 50vw"
+          priority
+        />
+      </div>
     </div>
   );
 }

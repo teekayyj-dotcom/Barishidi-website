@@ -61,7 +61,6 @@ const NAV_CATEGORIES: NavCategory[] = [
       { title: "Kính mắt", href: "/collections/kinh-mat" },
     ],
   },
-  { title: "Quà tặng", href: "/collections/qua-tang" },
   { title: "Dịch vụ", href: "/dich-vu" },
   { title: "Khám phá", href: "/kham-pha" },
 ];

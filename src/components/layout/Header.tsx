@@ -31,7 +31,6 @@ const NAVIGATION_LINKS = [
   { label: "Giày", href: "/collections/giay", slug: "giay" },
   { label: "Đồ da", href: "/collections/do-da", slug: "do-da" },
   { label: "Phụ kiện", href: "/collections/phu-kien", slug: "phu-kien" },
-  { label: "Quà tặng", href: "/collections/qua-tang", slug: "qua-tang" },
   { label: "Dịch vụ", href: "/dich-vu", slug: "dich-vu" },
   { label: "Khám phá", href: "/kham-pha", slug: "kham-pha" },
 ];

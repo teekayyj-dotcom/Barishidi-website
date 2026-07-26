@@ -5,39 +5,7 @@ import { cn } from "@/lib/utils";
 import { PlusIcon, MinusIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-interface AccordionItemProps {
-  title: string;
-  children: React.ReactNode;
-  defaultOpen?: boolean;
-}
 
-function AccordionItem({ title, children, defaultOpen = false }: AccordionItemProps) {
-  const [isOpen, setIsOpen] = useState(defaultOpen);
-
-  return (
-    <div className="border-b border-[#e5e5e5] py-4">
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="flex w-full items-center justify-between text-left text-[13px] font-medium uppercase tracking-widest"
-      >
-        {title}
-        <span className="ml-4 flex-shrink-0 text-gray-500">
-          {isOpen ? <MinusIcon className="w-4 h-4" /> : <PlusIcon className="w-4 h-4" />}
-        </span>
-      </button>
-      <div
-        className={cn(
-          "overflow-hidden transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
-          isOpen ? "max-h-[500px] opacity-100 mt-4" : "max-h-0 opacity-0"
-        )}
-      >
-        <div className="text-[14px] text-gray-600 leading-relaxed pb-2">
-          {children}
-        </div>
-      </div>
-    </div>
-  );
-}
 
 import { ProductDetail } from "@/lib/api";
 import { useCart } from "@/context/CartContext";
@@ -142,29 +110,7 @@ export function ProductInfo({ product, title, price, description }: ProductInfoP
           </button>
         </div>
 
-        {/* Accordions */}
-        <div className="border-t border-[#e5e5e5]">
-          <AccordionItem title="Chi tiết sản phẩm" defaultOpen={true}>
-            <p>{description}</p>
-          </AccordionItem>
-          <AccordionItem title="Chất liệu & Bảo quản">
-            <ul className="list-disc pl-4 space-y-2">
-              <li>100% Da nguyên bản cao cấp</li>
-              <li>Chế tác thủ công bởi nghệ nhân</li>
-              <li>Sử dụng vải mềm để lau chùi bụi bẩn</li>
-              <li>Tránh tiếp xúc trực tiếp với nước và nhiệt độ cao</li>
-              <li>Bảo quản trong túi vải đi kèm khi không sử dụng</li>
-            </ul>
-          </AccordionItem>
-          <AccordionItem title="Giao hàng & Đổi trả">
-            <p className="mb-3">
-              <strong>Giao hàng:</strong> Miễn phí vận chuyển hỏa tốc toàn quốc cho mọi đơn hàng. Thời gian nhận hàng dự kiến từ 2-4 ngày làm việc.
-            </p>
-            <p>
-              <strong>Đổi trả:</strong> Hỗ trợ đổi trả trong vòng 14 ngày kể từ ngày nhận hàng với điều kiện sản phẩm còn nguyên tem mác và chưa qua sử dụng. Vui lòng liên hệ dịch vụ chăm sóc khách hàng để được hỗ trợ chi tiết.
-            </p>
-          </AccordionItem>
-        </div>
+
       </div>
     </div>
   );
