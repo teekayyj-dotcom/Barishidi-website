@@ -27,7 +27,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
     <main className="min-h-screen bg-background pt-8">
       
       {/* Product Main Section */}
-      <div className="max-w-[1600px] mx-auto w-full grid grid-cols-1 md:grid-cols-2">
+      <div className="max-w-[1600px] mx-auto w-full flex flex-col lg:flex-row justify-center items-start gap-8 lg:gap-16 xl:gap-24 px-4 md:px-8 lg:px-0">
         <ProductGallery images={product.gallery} />
         <ProductInfo 
           product={product}

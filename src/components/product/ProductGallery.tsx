@@ -14,7 +14,7 @@ export function ProductGallery({ images }: ProductGalleryProps) {
   if (!images || images.length === 0) return null;
 
   return (
-    <div className="flex flex-col-reverse md:flex-row gap-4 md:gap-8 pl-4 md:pl-8 lg:pl-12 py-8 md:py-12">
+    <div className="flex flex-col-reverse md:flex-row justify-center gap-4 md:gap-8 py-8 md:py-12">
       {/* Thumbnails */}
       <div className="flex flex-row md:flex-col gap-3 overflow-x-auto md:overflow-y-auto md:h-[70vh] md:w-[80px] shrink-0 no-scrollbar pb-2 md:pb-0">
         {images.map((img, idx) => (
@@ -37,7 +37,7 @@ export function ProductGallery({ images }: ProductGalleryProps) {
         ))}
       </div>
 
-      <div className="relative w-full h-[70vh] bg-[#f5f5f5] flex-grow">
+      <div className="relative w-full md:w-auto h-[70vh] md:aspect-[2/3] bg-[#f5f5f5] shrink-0">
         <Image
           src={images[selectedIndex]}
           alt={`Product image ${selectedIndex + 1}`}
