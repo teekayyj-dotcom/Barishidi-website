@@ -155,7 +155,7 @@ export function CollectionSlider({ collections }: CollectionSliderProps) {
               {collection.title}
             </h2>
             <Link
-              href="#"
+              href={collection.href}
               className="slide-content berluti-link text-white font-serif text-[18px] md:text-[22px] border-b border-white/80 hover:border-white pb-1 no-underline transition-all duration-300 inline-block w-fit pointer-events-auto"
             >
               Khám phá thêm
