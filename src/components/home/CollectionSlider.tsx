@@ -8,18 +8,18 @@ import { useGSAP } from "@gsap/react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const COLLECTIONS = [
-  { id: "new", title: "Sản phẩm mới", image: "/images/category-shoes.png" },
-  { id: "rtw", title: "Đồ may sẵn", image: "/images/category-readytowear.png" },
-  { id: "shoes", title: "Giày", image: "/images/category-shoes.png" },
-  { id: "leather", title: "Đồ da", image: "/images/category-bags.png" },
-  { id: "accessories", title: "Phụ kiện", image: "/images/category-leather-goods.png" },
-  { id: "gifts", title: "Quà tặng", image: "/images/category-gifts.png" },
-  { id: "services", title: "Dịch vụ", image: "/images/category-readytowear.png" },
-  { id: "explore", title: "Khám phá", image: "/images/category-shoes.png" },
-];
+export interface SliderCollection {
+  id: string;
+  title: string;
+  image: string;
+  href: string;
+}
 
-export function CollectionSlider() {
+interface CollectionSliderProps {
+  collections: SliderCollection[];
+}
+
+export function CollectionSlider({ collections }: CollectionSliderProps) {
   const container = useRef<HTMLElement>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
@@ -42,8 +42,8 @@ export function CollectionSlider() {
 
     // Determine direction
     let direction = newIndex > currentIndex ? 1 : -1;
-    if (currentIndex === COLLECTIONS.length - 1 && newIndex === 0) direction = 1;
-    if (currentIndex === 0 && newIndex === COLLECTIONS.length - 1) direction = -1;
+    if (currentIndex === collections.length - 1 && newIndex === 0) direction = 1;
+    if (currentIndex === 0 && newIndex === collections.length - 1) direction = -1;
 
     gsap.set(nextSlide, { 
       xPercent: 100 * direction, 
@@ -75,12 +75,12 @@ export function CollectionSlider() {
 
   const nextSlide = useCallback(() => {
     if (timerRef.current) clearTimeout(timerRef.current);
-    goToSlide((currentIndex + 1) % COLLECTIONS.length);
+    goToSlide((currentIndex + 1) % collections.length);
   }, [currentIndex, goToSlide]);
 
   const prevSlide = useCallback(() => {
     if (timerRef.current) clearTimeout(timerRef.current);
-    goToSlide((currentIndex - 1 + COLLECTIONS.length) % COLLECTIONS.length);
+    goToSlide((currentIndex - 1 + collections.length) % collections.length);
   }, [currentIndex, goToSlide]);
 
   // Drag Handlers
@@ -131,7 +131,7 @@ export function CollectionSlider() {
       onDragStart={(e) => e.preventDefault()}
     >
       {/* Slides */}
-      {COLLECTIONS.map((collection, index) => (
+      {collections.map((collection, index) => (
         <div
           key={collection.id}
           className={cn(
@@ -185,7 +185,7 @@ export function CollectionSlider() {
 
       {/* Bottom Center Dashed Indicators */}
       <div className="absolute bottom-10 md:bottom-16 left-1/2 -translate-x-1/2 z-40 flex gap-3 md:gap-4 pointer-events-none">
-        {COLLECTIONS.map((col, idx) => (
+        {collections.map((col, idx) => (
           <button
             key={col.id}
             onClick={(e) => {
