@@ -42,7 +42,7 @@ export function ProductGallery({ images }: ProductGalleryProps) {
           src={images[selectedIndex]}
           alt={`Product image ${selectedIndex + 1}`}
           fill
-          className="object-cover md:object-contain"
+          className="object-cover"
           sizes="(max-width: 768px) 100vw, 50vw"
           priority
         />

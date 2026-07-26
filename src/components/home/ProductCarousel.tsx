@@ -27,7 +27,7 @@ export function ProductCarousel({ products, hideDescription = false }: ProductCa
   return (
     <section
       id="product-carousel"
-      className="berluti-section-spacing bg-background"
+      className={hideDescription ? "pt-2 pb-12 bg-background" : "berluti-section-spacing bg-background"}
     >
       {/* Section Header */}
       {!hideDescription && (
