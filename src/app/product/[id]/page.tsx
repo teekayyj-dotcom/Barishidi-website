@@ -38,7 +38,12 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
       </div>
       
       {/* Detailed Accordion Section */}
-      <ProductDetailsSection description={product.description} />
+      <ProductDetailsSection 
+        description={product.productDetailInfo || product.description}
+        material={product.productMaterial}
+        care={product.productCare}
+        shipping={product.productReturn}
+      />
 
       {/* Related Products Section */}
       <section className="py-20 bg-background mt-10">

@@ -1,0 +1,2 @@
+2026-07-26T07:22:33+00:00 INFO Email "admin_payment_gateway_enabled" sent CONTEXT: {"email_type":"admin_payment_gateway_enabled","status":"sent","recipient":"barishidi-admin","WC_Gateway_BACS":null}
+2026-07-26T07:22:37+00:00 INFO Email "admin_payment_gateway_enabled" sent CONTEXT: {"email_type":"admin_payment_gateway_enabled","status":"sent","recipient":"barishidi-admin","WC_Gateway_COD":null}

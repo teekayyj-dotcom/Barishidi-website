@@ -227,6 +227,12 @@ const GET_PRODUCT_BY_ID = `
           }
         }
       }
+      productExtraInfo {
+        productMaterial
+        productCare
+        productReturn
+        productDetail
+      }
     }
   }
 `;
@@ -241,6 +247,10 @@ export interface ProductDetail extends Product {
   gallery: string[];
   sizes: string[];
   colors: ProductColor[];
+  productMaterial?: string;
+  productCare?: string;
+  productReturn?: string;
+  productDetailInfo?: string;
 }
 
 // Hàm hỗ trợ trích xuất thuộc tính (Màu sắc và Kích thước)
@@ -307,6 +317,10 @@ export async function getProductById(id: string): Promise<ProductDetail | null> 
     gallery: [mainImage, ...gallery], 
     sizes,
     colors,
+    productMaterial: node.productExtraInfo?.productMaterial,
+    productCare: node.productExtraInfo?.productCare,
+    productReturn: node.productExtraInfo?.productReturn,
+    productDetailInfo: node.productExtraInfo?.productDetail,
   };
 }
 
