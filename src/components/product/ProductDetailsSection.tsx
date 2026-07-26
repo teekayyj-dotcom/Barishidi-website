@@ -55,7 +55,7 @@ export function ProductDetailsSection({ description, material, care, shipping }:
             {description ? (
               <div dangerouslySetInnerHTML={{ __html: description }} className="prose prose-sm max-w-none text-gray-600 prose-p:leading-relaxed" />
             ) : (
-              <p>Chưa có mô tả chi tiết sản phẩm.</p>
+              <p>Chưa có thông tin cho chi tiết sản phẩm.</p>
             )}
           </AccordionItem>
           
@@ -63,10 +63,7 @@ export function ProductDetailsSection({ description, material, care, shipping }:
             {material ? (
               <div dangerouslySetInnerHTML={{ __html: material }} className="prose prose-sm max-w-none text-gray-600 prose-ul:list-disc prose-ul:pl-4 prose-li:mb-2" />
             ) : (
-             <ul className="list-disc pl-4 space-y-2">
-              <li>100% Da nguyên bản cao cấp</li>
-              <li>Chế tác thủ công bởi nghệ nhân</li>
-            </ul>
+             <p>Chưa có thông tin cho chất liệu.</p>
             )}
           </AccordionItem>
         </div>
@@ -77,16 +74,7 @@ export function ProductDetailsSection({ description, material, care, shipping }:
             {shipping ? (
               <div dangerouslySetInnerHTML={{ __html: shipping }} className="prose prose-sm max-w-none text-gray-600" />
             ) : (
-             <>
-               <div className="mb-4">
-                  <h4 className="font-medium mb-2">Thời gian và chi phí giao hàng</h4>
-                  <p>Miễn phí vận chuyển hỏa tốc toàn quốc cho mọi đơn hàng. Thời gian nhận hàng dự kiến từ 2-4 ngày làm việc.</p>
-               </div>
-               <div>
-                  <h4 className="font-medium mb-2">Phương thức đổi trả</h4>
-                  <p>Hỗ trợ đổi trả trong vòng 14 ngày kể từ ngày nhận hàng với điều kiện sản phẩm còn nguyên tem mác và chưa qua sử dụng. Vui lòng liên hệ dịch vụ chăm sóc khách hàng để được hỗ trợ chi tiết.</p>
-               </div>
-             </>
+             <p>Chưa có thông tin cho giao hàng và đổi trả.</p>
             )}
           </AccordionItem>
 
@@ -94,11 +82,7 @@ export function ProductDetailsSection({ description, material, care, shipping }:
             {care ? (
               <div dangerouslySetInnerHTML={{ __html: care }} className="prose prose-sm max-w-none text-gray-600 prose-ul:list-disc prose-ul:pl-4 prose-li:mb-2" />
             ) : (
-             <ul className="list-disc pl-4 space-y-2">
-              <li>Sử dụng vải mềm để lau chùi bụi bẩn</li>
-              <li>Tránh tiếp xúc trực tiếp với nước và nhiệt độ cao</li>
-              <li>Bảo quản trong túi vải đi kèm khi không sử dụng</li>
-            </ul>
+             <p>Chưa có thông tin cho bảo quản.</p>
             )}
           </AccordionItem>
         </div>
