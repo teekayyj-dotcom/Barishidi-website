@@ -68,7 +68,7 @@ export default function CartPage() {
                         </Link>
                         <p className="text-[12px] md:text-sm text-gray-500 mt-2">{item.price}</p>
                         <p className="text-[12px] md:text-sm text-gray-500 mt-1">{item.material}</p>
-                        {item.color && <p className="text-[12px] md:text-sm text-gray-500 mt-1">Màu: {item.color}</p>}
+                        {item.colors && item.colors.length > 0 && <p className="text-[12px] md:text-sm text-gray-500 mt-1">Màu: {item.colors[0].name}</p>}
                         
                         <button 
                           onClick={() => removeFromCart(item.cartItemId)}

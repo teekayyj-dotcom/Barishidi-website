@@ -74,6 +74,8 @@ const GET_PRODUCTS_QUERY = `
                 terms {
                   nodes {
                     name
+                    slug
+                    description
                   }
                 }
               }
@@ -106,6 +108,8 @@ export async function getProducts(): Promise<Product[]> {
     
     const material = extractAttributeTerms(node, ['pa_chat-lieu', 'chat-lieu', 'pa_material', 'material']) || "Premium Material";
     
+    const { colors } = extractProductAttributes(node);
+
     return {
       id: node.databaseId?.toString(),
       name: node.name,
@@ -113,6 +117,7 @@ export async function getProducts(): Promise<Product[]> {
       price: rawPrice,
       image: node.image?.sourceUrl || "/images/hero-banner.png", 
       href: `/product/${node.databaseId || node.slug}`,
+      colors,
     };
   });
 }
@@ -159,6 +164,8 @@ const GET_FEATURED_PRODUCTS_QUERY = `
                 terms {
                   nodes {
                     name
+                    slug
+                    description
                   }
                 }
               }
@@ -178,6 +185,8 @@ export async function getFeaturedProducts(): Promise<Product[]> {
     const rawPrice = node.price ? node.price.replace(/&nbsp;/g, ' ') : "Liên hệ";
     const material = extractAttributeTerms(node, ['pa_chat-lieu', 'chat-lieu', 'pa_material', 'material']) || "Premium Material";
     
+    const { colors } = extractProductAttributes(node);
+
     return {
       id: node.databaseId?.toString(),
       name: node.name,
@@ -185,6 +194,7 @@ export async function getFeaturedProducts(): Promise<Product[]> {
       price: rawPrice,
       image: node.image?.sourceUrl || "/images/hero-banner.png", 
       href: `/product/${node.databaseId || node.slug}`,
+      colors,
     };
   });
 }
@@ -195,6 +205,7 @@ const GET_PRODUCT_BY_ID = `
     product(id: $id, idType: DATABASE_ID) {
       databaseId
       name
+      sku
       slug
       description
       image {
@@ -251,6 +262,7 @@ export interface ProductDetail extends Product {
   productCare?: string;
   productReturn?: string;
   productDetailInfo?: string;
+  sku?: string;
 }
 
 // Hàm hỗ trợ trích xuất thuộc tính (Màu sắc và Kích thước)
@@ -321,6 +333,7 @@ export async function getProductById(id: string): Promise<ProductDetail | null> 
     productCare: node.productExtraInfo?.productCare,
     productReturn: node.productExtraInfo?.productReturn,
     productDetailInfo: node.productExtraInfo?.productDetail,
+    sku: node.sku,
   };
 }
 
@@ -366,6 +379,8 @@ const GET_PRODUCTS_BY_CATEGORY = `
                 terms {
                   nodes {
                     name
+                    slug
+                    description
                   }
                 }
               }
@@ -389,6 +404,8 @@ export async function getProductsByCategory(categorySlug: string): Promise<Produ
     
     const material = extractAttributeTerms(node, ['pa_chat-lieu', 'chat-lieu', 'pa_material', 'material']) || "Premium Material";
     
+    const { colors } = extractProductAttributes(node);
+
     return {
       id: node.databaseId?.toString(),
       name: node.name,
@@ -396,6 +413,7 @@ export async function getProductsByCategory(categorySlug: string): Promise<Produ
       price: rawPrice,
       image: node.image?.sourceUrl || "/images/hero-banner.png", 
       href: `/product/${node.databaseId || node.slug}`,
+      colors,
     };
   });
 }

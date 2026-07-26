@@ -18,7 +18,7 @@ import { useGSAP } from "@gsap/react";
 import { CategoryData } from "@/lib/api";
 import { useCart } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext";
-import { CartDrawer } from "@/components/cart/CartDrawer";
+
 import { SearchBar } from "@/components/SearchBar";
 
 if (typeof window !== "undefined") {
@@ -280,10 +280,10 @@ export function Header({ transparentOnTop = true, categories = [] }: HeaderProps
               className={cn(
                 "text-[13px] tracking-widest font-sans transition-colors duration-700 hover:duration-150 pb-3 border-b-2",
                 isTransparent
-                  ? hoveredMenu?.label === link.label
+                  ? (hoveredMenu as any)?.label === link.label
                     ? "text-white border-white"
                     : "text-white/80 border-transparent hover:text-white"
-                  : hoveredMenu?.label === link.label 
+                  : (hoveredMenu as any)?.label === link.label 
                     ? "text-[var(--barishidi-header-fg)] border-[var(--barishidi-header-fg)]"
                     : "text-[var(--barishidi-text-secondary)] border-transparent hover:text-[var(--barishidi-header-fg)]"
               )}

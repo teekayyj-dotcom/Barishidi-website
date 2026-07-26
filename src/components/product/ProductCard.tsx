@@ -4,6 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
+export interface ProductColor {
+  name: string;
+  code: string;
+}
+
 export interface Product {
   id?: string;
   name: string;
@@ -11,6 +16,7 @@ export interface Product {
   price: string;
   image: string;
   href: string;
+  colors?: ProductColor[];
 }
 
 interface ProductCardProps {
@@ -87,9 +93,28 @@ export function ProductCard({ product, className }: ProductCardProps) {
         <p className="text-[11px] text-[#666] tracking-[0.05em]">
           {product.material}
         </p>
-        <p className="text-[13px] font-normal tracking-[0.02em]">
-          {product.price}
-        </p>
+        <div className="flex items-center justify-between mt-1">
+          <p className="text-[13px] font-normal tracking-[0.02em]">
+            {product.price}
+          </p>
+          
+          {/* Swatches (Max 3 colors + remainder count) */}
+          {product.colors && product.colors.length > 0 && (
+            <div className="flex items-center gap-1">
+              {product.colors.slice(0, 3).map((color, idx) => (
+                <span
+                  key={idx}
+                  className="w-3 h-3 rounded-full border border-gray-300 shadow-sm inline-block"
+                  style={{ backgroundColor: color.code }}
+                  title={color.name}
+                />
+              ))}
+              {product.colors.length > 3 && (
+                <span className="text-[10px] text-gray-400 ml-0.5">+{product.colors.length - 3}</span>
+              )}
+            </div>
+          )}
+        </div>
       </div>
     </Link>
   );
