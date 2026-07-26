@@ -37,7 +37,7 @@ export function ProductGallery({ images }: ProductGalleryProps) {
         ))}
       </div>
 
-      <div className="relative w-full md:w-auto h-[85vh] md:aspect-[2/3] bg-[#f5f5f5] shrink-0">
+      <div className="relative w-full md:w-auto h-[90vh] md:aspect-[1/1] bg-[#f5f5f5] shrink-0">
         <Image
           src={images[selectedIndex]}
           alt={`Product image ${selectedIndex + 1}`}
