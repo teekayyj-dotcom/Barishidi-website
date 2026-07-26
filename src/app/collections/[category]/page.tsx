@@ -20,7 +20,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
   const catDesc = currentCategory?.description || `Khám phá bộ sưu tập ${catName} đẳng cấp từ Barishidi Paris, được chế tác thủ công bằng kỹ thuật truyền thống kết hợp cùng thiết kế hiện đại.`;
 
   return (
-    <main className="min-h-screen bg-white pb-20">
+    <main className="min-h-screen bg-background pb-20">
       
       {/* Category Hero Banner */}
       <section className="relative w-full h-[60vh] md:h-[70vh] min-h-[400px] overflow-hidden">

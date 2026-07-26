@@ -23,7 +23,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
   const relatedProducts = allProducts.filter(p => p.id !== resolvedParams.id).slice(0, 8);
 
   return (
-    <main className="min-h-screen bg-white pt-8">
+    <main className="min-h-screen bg-background pt-8">
       
       {/* Product Main Section */}
       <div className="max-w-[1600px] mx-auto w-full grid grid-cols-1 md:grid-cols-2">
@@ -37,7 +37,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
       </div>
 
       {/* Related Products Section */}
-      <section className="py-20 bg-[#F9F9F7] mt-10">
+      <section className="py-20 bg-background mt-10">
         <div className="text-center mb-12">
           <h2 className="text-2xl font-serif text-gray-900 tracking-wide uppercase">CÓ THỂ BẠN SẼ THÍCH</h2>
           <div className="w-12 h-[1px] bg-gray-300 mx-auto mt-6"></div>
