@@ -35,13 +35,10 @@ export function ProductInfo({ product, title, price, description }: ProductInfoP
         
         {/* Top Header: SKU & Actions */}
         <div className="flex items-center justify-between mb-6 text-gray-500">
-          <span className="text-[12px] uppercase tracking-widest font-normal">
-            SKU: {product.sku || "262M038PF3010"}
-          </span>
+          <div className="text-[12px] uppercase tracking-widest font-normal">
+            {product.sku && <span>SKU: {product.sku}</span>}
+          </div>
           <div className="flex items-center gap-4">
-            <button className="hover:text-gray-900 transition-colors" aria-label="Share">
-              <Share2Icon className="w-5 h-5" strokeWidth={1.5} />
-            </button>
             <button 
               onClick={() => toggleWishlist(product)}
               className={cn("transition-colors", isWishlisted ? "text-red-500" : "hover:text-gray-900")}
@@ -93,11 +90,7 @@ export function ProductInfo({ product, title, price, description }: ProductInfoP
 
         <hr className="border-t border-gray-200 mb-8" />
 
-        {/* View Details */}
-        <button className="flex items-center gap-3 text-[12px] font-medium uppercase tracking-[0.15em] mb-10 group">
-          <PlusIcon className="w-4 h-4 text-gray-900" strokeWidth={2} />
-          <span className="border-b-[1.5px] border-gray-900 pb-0.5 group-hover:border-transparent transition-colors">View details</span>
-        </button>
+
 
         {/* Add to Cart */}
         <button 
@@ -115,12 +108,6 @@ export function ProductInfo({ product, title, price, description }: ProductInfoP
 
         {/* Footer Actions */}
         <div className="flex items-center justify-start gap-8">
-          <button className="flex items-center gap-2 text-[12px] font-medium uppercase tracking-widest group">
-            <MapPinIcon className="w-4 h-4 text-gray-600" />
-            <span className="border-b border-gray-900 pb-0.5 group-hover:border-transparent transition-colors text-gray-600">Find in boutique</span>
-          </button>
-          
-          <div className="w-px h-4 bg-gray-300" />
 
           <button className="flex items-center gap-2 text-[12px] font-medium uppercase tracking-widest group">
             <MailIcon className="w-4 h-4 text-gray-600" />

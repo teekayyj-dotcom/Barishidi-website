@@ -48,10 +48,18 @@ export function ProductDetailsSection({ description }: { description: string }) 
             <p>{description}</p>
           </AccordionItem>
           
-          <AccordionItem title="Chất liệu & Bảo quản">
+          <AccordionItem title="Chất liệu">
              <ul className="list-disc pl-4 space-y-2">
               <li>100% Da nguyên bản cao cấp</li>
               <li>Chế tác thủ công bởi nghệ nhân</li>
+            </ul>
+          </AccordionItem>
+        </div>
+
+        {/* Right Column */}
+        <div className="flex flex-col">
+          <AccordionItem title="Bảo quản">
+             <ul className="list-disc pl-4 space-y-2">
               <li>Sử dụng vải mềm để lau chùi bụi bẩn</li>
               <li>Tránh tiếp xúc trực tiếp với nước và nhiệt độ cao</li>
               <li>Bảo quản trong túi vải đi kèm khi không sử dụng</li>
@@ -67,21 +75,6 @@ export function ProductDetailsSection({ description }: { description: string }) 
                 <h4 className="font-medium mb-2">Phương thức đổi trả</h4>
                 <p>Hỗ trợ đổi trả trong vòng 14 ngày kể từ ngày nhận hàng với điều kiện sản phẩm còn nguyên tem mác và chưa qua sử dụng. Vui lòng liên hệ dịch vụ chăm sóc khách hàng để được hỗ trợ chi tiết.</p>
              </div>
-          </AccordionItem>
-        </div>
-
-        {/* Right Column */}
-        <div className="flex flex-col">
-          <AccordionItem title="Vật liệu" defaultOpen={true}>
-            <p>
-              Những đặc tính cao cấp của các sợi tự nhiên làm tôn lên vẻ đẹp nhẹ nhàng và cảm giác mềm mại. Các sản phẩm của chúng tôi được sản xuất với sự tôn trọng con người và sự hòa hợp với môi trường. Yêu cầu chỉ giặt khô tại các cơ sở chuyên nghiệp.
-            </p>
-          </AccordionItem>
-          
-          <AccordionItem title="Đóng gói">
-             <p className="mb-4">
-               Bao bì độc quyền được thiết kế phù hợp với các giá trị của công ty. Được sản xuất bằng các nguồn nguyên liệu tái chế, phần bao bì bên trong được thiết kế để lưu trữ và tái sử dụng, tối ưu không gian bảo vệ sản phẩm.
-             </p>
           </AccordionItem>
         </div>
       </div>
