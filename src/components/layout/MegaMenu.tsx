@@ -132,7 +132,7 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
           <div className="space-y-8">
             {/* Item 1 */}
             <div className="flex gap-4 group">
-              <div className="w-[80px] h-[100px] bg-gray-200 overflow-hidden flex-shrink-0">
+              <div className="w-[80px] h-[100px] bg-muted overflow-hidden flex-shrink-0">
                 <img src="https://images.unsplash.com/photo-1593030761757-71fae4630b14?q=80&w=200&h=250&auto=format&fit=crop" alt="Áo len Cashmere" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
               </div>
               <div className="flex flex-col justify-center">
@@ -145,7 +145,7 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
             
             {/* Item 2 */}
             <div className="flex gap-4 group">
-              <div className="w-[80px] h-[100px] bg-gray-200 overflow-hidden flex-shrink-0">
+              <div className="w-[80px] h-[100px] bg-muted overflow-hidden flex-shrink-0">
                 <img src="https://images.unsplash.com/photo-1598808503746-f34c53b93f3e?q=80&w=200&h=250&auto=format&fit=crop" alt="Áo sơ mi lụa" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
               </div>
               <div className="flex flex-col justify-center">
@@ -159,7 +159,7 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
         </div>
 
         {/* Column 4 */}
-        <div className="relative h-full min-h-[350px] bg-gray-200 group overflow-hidden cursor-pointer">
+        <div className="relative h-full min-h-[350px] bg-muted group overflow-hidden cursor-pointer">
           <img 
             key={displayImage} // Force re-render for smooth transition if needed, or rely on src change
             src={displayImage} 

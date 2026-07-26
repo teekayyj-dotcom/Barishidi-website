@@ -38,27 +38,27 @@ const SERVICES: ServiceCard[] = [
 
 export function ServicesSection() {
   return (
-    <section id="services-section" className="berluti-section-spacing">
+    <section id="services-section" className="berluti-section-spacing bg-secondary text-secondary-foreground">
       <div className="text-center mb-12 md:mb-16 px-6">
         <h2 className="font-serif text-2xl md:text-3xl lg:text-4xl font-light tracking-[0.03em]">
           Barishidi at your Service
         </h2>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-[#e5e5e5] mx-6 md:mx-12 lg:mx-20">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-secondary-foreground/20 mx-6 md:mx-12 lg:mx-20">
         {SERVICES.map((service) => (
           <div
             key={service.title}
-            className="bg-white flex flex-col items-center text-center px-8 py-12 md:py-16"
+            className="bg-secondary flex flex-col items-center text-center px-8 py-12 md:py-16"
           >
-            <div className="mb-6 text-[#1a1a1a]">{service.icon}</div>
+            <div className="mb-6 text-accent">{service.icon}</div>
             <h3 className="text-[12px] tracking-[0.15em] uppercase font-medium mb-4">
               {service.title}
             </h3>
-            <p className="text-[13px] leading-[1.8] text-[#666] mb-8 max-w-xs">
+            <p className="text-[13px] leading-[1.8] text-secondary-foreground/70 mb-8 max-w-xs">
               {service.description}
             </p>
-            <Link href={service.href} className="berluti-link mt-auto">
+            <Link href={service.href} className="berluti-link mt-auto text-accent hover:text-accent/80 border-accent/40">
               {service.linkText}
             </Link>
           </div>

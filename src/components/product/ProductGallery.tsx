@@ -8,7 +8,7 @@ export function ProductGallery({ images }: ProductGalleryProps) {
   return (
     <div className="flex flex-col gap-1 md:gap-2">
       {images.map((img, idx) => (
-        <div key={idx} className="relative w-full aspect-[4/5] bg-[#f5f5f5]">
+        <div key={idx} className="relative w-full aspect-[4/5] bg-muted">
           <Image
             src={img}
             alt={`Product image ${idx + 1}`}

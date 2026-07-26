@@ -17,7 +17,7 @@ export function EditorialSection() {
         </div>
 
         {/* Text Side */}
-        <div className="flex flex-col items-center justify-center w-full md:w-1/2 py-16 md:py-0 px-8 md:px-16 lg:px-24 bg-[var(--berluti-warm-gray)]">
+        <div className="flex flex-col items-center justify-center w-full md:w-1/2 py-16 md:py-0 px-8 md:px-16 lg:px-24 bg-background">
           <div className="max-w-md text-center">
             <h2 className="font-serif text-2xl md:text-3xl lg:text-[2.5rem] font-light tracking-[0.02em] mb-6 leading-tight">
               Dans les pas de...
