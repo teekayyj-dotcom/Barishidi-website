@@ -537,3 +537,55 @@ export async function getAllPosts(): Promise<PostData[]> {
     };
   });
 }
+
+// 8. Lấy chi tiết bài viết (Post Detail)
+const GET_POST_BY_SLUG = `
+  query GetPostBySlug($slug: ID!) {
+    post(id: $slug, idType: SLUG) {
+      databaseId
+      title
+      content
+      date
+      slug
+      categories {
+        nodes {
+          name
+        }
+      }
+      featuredImage {
+        node {
+          sourceUrl
+        }
+      }
+    }
+  }
+`;
+
+export interface PostDetail extends PostData {
+  content: string;
+}
+
+export async function getPostBySlug(slug: string): Promise<PostDetail | null> {
+  const data = await fetchGraphQL(GET_POST_BY_SLUG, { slug });
+  const node = data?.post;
+  
+  if (!node) return null;
+
+  const dateObj = new Date(node.date);
+  const formattedDate = dateObj.toLocaleDateString('vi-VN', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric'
+  });
+
+  return {
+    id: node.databaseId?.toString() || Math.random().toString(),
+    title: node.title,
+    excerpt: "", // Not needed for detail view typically, but included for interface
+    content: node.content,
+    date: formattedDate,
+    category: node.categories?.nodes?.[0]?.name || 'Tin Tức',
+    image: node.featuredImage?.node?.sourceUrl || "https://images.unsplash.com/photo-1497339100210-9e87df79c218?q=80&w=1600&auto=format&fit=crop",
+    href: `/kham-pha/${node.slug}`
+  };
+}
