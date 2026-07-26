@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
-import { CategoryData } from "@/lib/api";
+import { CategoryData, PostData } from "@/lib/api";
 import { useState, useEffect } from "react";
 
 interface MegaMenuProps {
@@ -8,10 +8,11 @@ interface MegaMenuProps {
   onMouseEnter: () => void;
   onMouseLeave: () => void;
   categories?: CategoryData[];
+  posts?: PostData[];
   hoveredSlug?: string;
 }
 
-export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], hoveredSlug }: MegaMenuProps) {
+export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], posts = [], hoveredSlug }: MegaMenuProps) {
   const [hoveredSubSlug, setHoveredSubSlug] = useState<string | null>(null);
 
   // Reset hoveredSubSlug when menu closes
@@ -47,138 +48,168 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
       )}
     >
       <div className="overflow-hidden">
-        <div className="w-full px-4 md:px-8 lg:px-12 xl:px-16 py-12 grid grid-cols-4 gap-6 lg:gap-10 xl:gap-16">
-        
-        {/* Column 1 */}
-        <div>
-          <h3 className="text-[11px] font-sans tracking-[0.15em] text-[var(--barishidi-text-tertiary)] uppercase mb-6">
-            Khám phá theo danh mục
-          </h3>
-          <ul className="space-y-4">
-            <li>
-              <Link href={`/collections/${hoveredSlug}`} className="text-[14px] font-sans text-[var(--barishidi-text-secondary)] hover:text-[var(--barishidi-header-fg)] transition-colors">
-                Xem tất cả
+        {hoveredSlug === 'kham-pha' ? (
+          <div className={cn(
+            "w-full px-4 md:px-8 lg:px-12 xl:px-16 py-12 grid gap-6 lg:gap-10",
+            posts.length === 1 ? "grid-cols-1" :
+            posts.length === 2 ? "grid-cols-2" :
+            posts.length === 3 ? "grid-cols-3" : "grid-cols-4"
+          )}>
+            {posts.map(post => (
+              <Link key={post.id} href={post.href} className="relative h-[350px] md:h-[400px] group overflow-hidden block bg-[#f5f5f5]">
+                <img 
+                  src={post.image || "https://images.unsplash.com/photo-1594938298596-8809ff8f9a94?q=80&w=600&h=800&auto=format&fit=crop"} 
+                  alt={post.title} 
+                  className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
+                />
+                <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors duration-500"></div>
+                <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-white">
+                  <h2 className="font-serif text-[18px] md:text-[22px] tracking-wide uppercase drop-shadow-md">
+                    {post.title}
+                  </h2>
+                </div>
               </Link>
-            </li>
-            {subCategories.map(category => (
-              <li 
-                key={category.id}
-                onMouseEnter={() => setHoveredSubSlug(category.slug)}
-                onMouseLeave={() => setHoveredSubSlug(null)}
-              >
-                <Link href={`/collections/${category.slug}`} className="text-[14px] font-sans text-[var(--barishidi-text-secondary)] hover:text-[var(--barishidi-header-fg)] transition-colors">
-                  {category.name}
+            ))}
+            {posts.length === 0 && (
+              <div className="col-span-full py-12 text-center text-[var(--barishidi-text-secondary)] text-sm">
+                Chưa có bài viết khám phá nào.
+              </div>
+            )}
+          </div>
+        ) : (
+          <div className="w-full px-4 md:px-8 lg:px-12 xl:px-16 py-12 grid grid-cols-4 gap-6 lg:gap-10 xl:gap-16">
+          
+          {/* Column 1 */}
+          <div>
+            <h3 className="text-[11px] font-sans tracking-[0.15em] text-[var(--barishidi-text-tertiary)] uppercase mb-6">
+              Khám phá theo danh mục
+            </h3>
+            <ul className="space-y-4">
+              <li>
+                <Link href={`/collections/${hoveredSlug}`} className="text-[14px] font-sans text-[var(--barishidi-text-secondary)] hover:text-[var(--barishidi-header-fg)] transition-colors">
+                  Xem tất cả
                 </Link>
               </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Column 2 */}
-        <div>
-          <h3 className="text-[11px] font-sans tracking-[0.15em] text-[var(--barishidi-text-tertiary)] uppercase mb-6">
-            Khám phá theo dòng
-          </h3>
-          <ul className="space-y-4 mb-10">
-            {(categories.filter(c => c.parentSlug === 'kham-pha-theo-dong').length > 0 
-              ? categories.filter(c => c.parentSlug === 'kham-pha-theo-dong').map(c => ({ label: c.name, href: `/collections/${c.slug}`, slug: c.slug }))
-              : [
-                  { label: "Luxury Leisurewear", href: "/collections/luxury-leisurewear", slug: "luxury-leisurewear" },
-                  { label: "The Tailoring Edit", href: "/collections/the-tailoring-edit", slug: "the-tailoring-edit" },
-                  { label: "Master's Of Travels", href: "/collections/masters-of-travels", slug: "masters-of-travels" }
-                ]
-            ).map(item => (
-              <li 
-                key={item.label}
-                onMouseEnter={() => setHoveredSubSlug(item.slug)}
-                onMouseLeave={() => setHoveredSubSlug(null)}
-              >
-                <Link href={item.href} className="text-[14px] font-sans text-[var(--barishidi-text-secondary)] hover:text-[var(--barishidi-header-fg)] transition-colors">
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-
-          <h3 className="text-[11px] font-sans tracking-[0.15em] text-[var(--barishidi-text-tertiary)] uppercase mb-6">
-            Chất liệu cao cấp
-          </h3>
-          <ul className="space-y-4">
-            {(categories.filter(c => c.parentSlug === 'chat-lieu-cao-cap').length > 0 
-              ? categories.filter(c => c.parentSlug === 'chat-lieu-cao-cap').map(c => ({ label: c.name, href: `/collections/${c.slug}`, slug: c.slug }))
-              : [
-                  { label: "Vellus Aureum", href: "/collections/vellus-aureum", slug: "vellus-aureum" },
-                  { label: "Câu chuyện chất liệu", href: "/kham-pha/cau-chuyen-chat-lieu", slug: "cau-chuyen-chat-lieu" }
-                ]
-            ).map(item => (
-              <li 
-                key={item.label}
-                onMouseEnter={() => setHoveredSubSlug(item.slug)}
-                onMouseLeave={() => setHoveredSubSlug(null)}
-              >
-                <Link href={item.href} className="text-[14px] font-sans text-[var(--barishidi-text-secondary)] hover:text-[var(--barishidi-header-fg)] transition-colors">
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {/* Column 3 */}
-        <div>
-          <h3 className="text-[11px] font-sans tracking-[0.15em] text-[var(--barishidi-text-tertiary)] uppercase mb-6">
-            Bộ sưu tập mới
-          </h3>
-          <div className="space-y-8">
-            {/* Item 1 */}
-            <div className="flex gap-4 group">
-              <div className="w-[80px] h-[100px] bg-gray-200 overflow-hidden flex-shrink-0">
-                <img src="https://images.unsplash.com/photo-1593030761757-71fae4630b14?q=80&w=200&h=250&auto=format&fit=crop" alt="Áo len Cashmere" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              {subCategories.map(category => (
+                <li 
+                  key={category.id}
+                  onMouseEnter={() => setHoveredSubSlug(category.slug)}
+                  onMouseLeave={() => setHoveredSubSlug(null)}
+                >
+                  <Link href={`/collections/${category.slug}`} className="text-[14px] font-sans text-[var(--barishidi-text-secondary)] hover:text-[var(--barishidi-header-fg)] transition-colors">
+                    {category.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+  
+          {/* Column 2 */}
+          <div>
+            <h3 className="text-[11px] font-sans tracking-[0.15em] text-[var(--barishidi-text-tertiary)] uppercase mb-6">
+              Khám phá theo dòng
+            </h3>
+            <ul className="space-y-4 mb-10">
+              {(categories.filter(c => c.parentSlug === 'kham-pha-theo-dong').length > 0 
+                ? categories.filter(c => c.parentSlug === 'kham-pha-theo-dong').map(c => ({ label: c.name, href: `/collections/${c.slug}`, slug: c.slug }))
+                : [
+                    { label: "Luxury Leisurewear", href: "/collections/luxury-leisurewear", slug: "luxury-leisurewear" },
+                    { label: "The Tailoring Edit", href: "/collections/the-tailoring-edit", slug: "the-tailoring-edit" },
+                    { label: "Master's Of Travels", href: "/collections/masters-of-travels", slug: "masters-of-travels" }
+                  ]
+              ).map(item => (
+                <li 
+                  key={item.label}
+                  onMouseEnter={() => setHoveredSubSlug(item.slug)}
+                  onMouseLeave={() => setHoveredSubSlug(null)}
+                >
+                  <Link href={item.href} className="text-[14px] font-sans text-[var(--barishidi-text-secondary)] hover:text-[var(--barishidi-header-fg)] transition-colors">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+  
+            <h3 className="text-[11px] font-sans tracking-[0.15em] text-[var(--barishidi-text-tertiary)] uppercase mb-6">
+              Chất liệu cao cấp
+            </h3>
+            <ul className="space-y-4">
+              {(categories.filter(c => c.parentSlug === 'chat-lieu-cao-cap').length > 0 
+                ? categories.filter(c => c.parentSlug === 'chat-lieu-cao-cap').map(c => ({ label: c.name, href: `/collections/${c.slug}`, slug: c.slug }))
+                : [
+                    { label: "Vellus Aureum", href: "/collections/vellus-aureum", slug: "vellus-aureum" },
+                    { label: "Câu chuyện chất liệu", href: "/kham-pha/cau-chuyen-chat-lieu", slug: "cau-chuyen-chat-lieu" }
+                  ]
+              ).map(item => (
+                <li 
+                  key={item.label}
+                  onMouseEnter={() => setHoveredSubSlug(item.slug)}
+                  onMouseLeave={() => setHoveredSubSlug(null)}
+                >
+                  <Link href={item.href} className="text-[14px] font-sans text-[var(--barishidi-text-secondary)] hover:text-[var(--barishidi-header-fg)] transition-colors">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+  
+          {/* Column 3 */}
+          <div>
+            <h3 className="text-[11px] font-sans tracking-[0.15em] text-[var(--barishidi-text-tertiary)] uppercase mb-6">
+              Bộ sưu tập mới
+            </h3>
+            <div className="space-y-8">
+              {/* Item 1 */}
+              <div className="flex gap-4 group">
+                <div className="w-[80px] h-[100px] bg-gray-200 overflow-hidden flex-shrink-0">
+                  <img src="https://images.unsplash.com/photo-1593030761757-71fae4630b14?q=80&w=200&h=250&auto=format&fit=crop" alt="Áo len Cashmere" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                </div>
+                <div className="flex flex-col justify-center">
+                  <span className="text-[14px] font-sans text-[var(--barishidi-header-fg)] mb-2">Áo len Cashmere<br/>Mélange</span>
+                  <Link href="/collections" className="text-[11px] font-sans text-[var(--barishidi-text-secondary)] uppercase tracking-wider border-b border-[#e5e5e5] hover:border-[var(--barishidi-header-fg)] hover:text-[var(--barishidi-header-fg)] transition-all inline-block w-fit pb-0.5">
+                    Khám phá thêm
+                  </Link>
+                </div>
               </div>
-              <div className="flex flex-col justify-center">
-                <span className="text-[14px] font-sans text-[var(--barishidi-header-fg)] mb-2">Áo len Cashmere<br/>Mélange</span>
-                <Link href="/collections" className="text-[11px] font-sans text-[var(--barishidi-text-secondary)] uppercase tracking-wider border-b border-[#e5e5e5] hover:border-[var(--barishidi-header-fg)] hover:text-[var(--barishidi-header-fg)] transition-all inline-block w-fit pb-0.5">
-                  Khám phá thêm
-                </Link>
-              </div>
-            </div>
-            
-            {/* Item 2 */}
-            <div className="flex gap-4 group">
-              <div className="w-[80px] h-[100px] bg-gray-200 overflow-hidden flex-shrink-0">
-                <img src="https://images.unsplash.com/photo-1598808503746-f34c53b93f3e?q=80&w=200&h=250&auto=format&fit=crop" alt="Áo sơ mi lụa" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-              </div>
-              <div className="flex flex-col justify-center">
-                <span className="text-[14px] font-sans text-[var(--barishidi-header-fg)] mb-2">Áo sơ mi lụa<br/>họa tiết</span>
-                <Link href="/collections" className="text-[11px] font-sans text-[var(--barishidi-text-secondary)] uppercase tracking-wider border-b border-[#e5e5e5] hover:border-[var(--barishidi-header-fg)] hover:text-[var(--barishidi-header-fg)] transition-all inline-block w-fit pb-0.5">
-                  Khám phá thêm
-                </Link>
+              
+              {/* Item 2 */}
+              <div className="flex gap-4 group">
+                <div className="w-[80px] h-[100px] bg-gray-200 overflow-hidden flex-shrink-0">
+                  <img src="https://images.unsplash.com/photo-1598808503746-f34c53b93f3e?q=80&w=200&h=250&auto=format&fit=crop" alt="Áo sơ mi lụa" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                </div>
+                <div className="flex flex-col justify-center">
+                  <span className="text-[14px] font-sans text-[var(--barishidi-header-fg)] mb-2">Áo sơ mi lụa<br/>họa tiết</span>
+                  <Link href="/collections" className="text-[11px] font-sans text-[var(--barishidi-text-secondary)] uppercase tracking-wider border-b border-[#e5e5e5] hover:border-[var(--barishidi-header-fg)] hover:text-[var(--barishidi-header-fg)] transition-all inline-block w-fit pb-0.5">
+                    Khám phá thêm
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-
-        {/* Column 4 */}
-        <div className="relative h-full min-h-[350px] bg-gray-200 group overflow-hidden cursor-pointer">
-          <img 
-            key={displayImage} // Force re-render for smooth transition if needed, or rely on src change
-            src={displayImage} 
-            alt={displayName} 
-            className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
-          />
-          <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors duration-500"></div>
-          <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-white">
-            <h2 className="font-serif text-[26px] md:text-[30px] lg:text-[34px] tracking-[0.05em] uppercase mb-6 drop-shadow-md leading-tight">
-              {displayName.split(' ').map((word, i, arr) => 
-                i === Math.floor(arr.length / 2) ? <span key={i}><br/>{word} </span> : <span key={i}>{word} </span>
-              )}
-            </h2>
-            <Link href={activeCategory ? `/collections/${activeCategory.slug}` : "/collections"} className="text-[11px] font-sans uppercase tracking-[0.15em] border border-white/80 px-6 py-3 hover:bg-white hover:text-black transition-colors duration-300">
-              Khám phá ngay
-            </Link>
+  
+          {/* Column 4 */}
+          <div className="relative h-full min-h-[350px] bg-gray-200 group overflow-hidden cursor-pointer">
+            <img 
+              key={displayImage} // Force re-render for smooth transition if needed, or rely on src change
+              src={displayImage} 
+              alt={displayName} 
+              className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
+            />
+            <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors duration-500"></div>
+            <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-white">
+              <h2 className="font-serif text-[26px] md:text-[30px] lg:text-[34px] tracking-[0.05em] uppercase mb-6 drop-shadow-md leading-tight">
+                {displayName.split(' ').map((word, i, arr) => 
+                  i === Math.floor(arr.length / 2) ? <span key={i}><br/>{word} </span> : <span key={i}>{word} </span>
+                )}
+              </h2>
+              <Link href={activeCategory ? `/collections/${activeCategory.slug}` : "/collections"} className="text-[11px] font-sans uppercase tracking-[0.15em] border border-white/80 px-6 py-3 hover:bg-white hover:text-black transition-colors duration-300">
+                Khám phá ngay
+              </Link>
+            </div>
           </div>
-        </div>
-        </div>
+          </div>
+        )}
       </div>
     </div>
   );

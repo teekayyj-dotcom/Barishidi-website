@@ -3,7 +3,7 @@ import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
-import { getAllCategories } from "@/lib/api";
+import { getAllCategories, getAllPosts } from "@/lib/api";
 import { AppProviders } from "@/components/providers/AppProviders";
 
 export const revalidate = 0;
@@ -29,6 +29,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const categories = await getAllCategories();
+  const posts = await getAllPosts();
 
   return (
     <html
@@ -38,7 +39,7 @@ export default async function RootLayout({
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <AppProviders>
           <SmoothScroll>
-            <Header categories={categories} />
+            <Header categories={categories} posts={posts.slice(0, 4)} />
             <main className="flex-1">{children}</main>
             <Footer />
           </SmoothScroll>

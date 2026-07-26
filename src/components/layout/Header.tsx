@@ -15,7 +15,7 @@ import { MobileMenu } from "@/components/layout/MobileMenu";
 import { MegaMenu } from "@/components/layout/MegaMenu";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { CategoryData } from "@/lib/api";
+import { CategoryData, PostData } from "@/lib/api";
 import { useCart } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext";
 
@@ -38,9 +38,10 @@ const NAVIGATION_LINKS = [
 interface HeaderProps {
   transparentOnTop?: boolean;
   categories?: CategoryData[];
+  posts?: PostData[];
 }
 
-export function Header({ transparentOnTop = true, categories = [] }: HeaderProps) {
+export function Header({ transparentOnTop = true, categories = [], posts = [] }: HeaderProps) {
   const pathname = usePathname();
   const isHomePage = pathname === '/';
   const isCategoryPage = pathname.startsWith('/collections/') && pathname !== '/collections';
@@ -301,6 +302,7 @@ export function Header({ transparentOnTop = true, categories = [] }: HeaderProps
           }}
           onMouseLeave={handleMouseLeave}
           categories={categories}
+          posts={posts}
           hoveredSlug={hoveredMenu?.slug}
         />
       </header>
