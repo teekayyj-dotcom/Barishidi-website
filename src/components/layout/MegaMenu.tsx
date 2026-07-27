@@ -107,85 +107,73 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
           {/* Column 2 */}
           <div>
             <h3 className="text-[11px] font-sans tracking-[0.15em] text-[var(--barishidi-text-tertiary)] uppercase mb-6">
-              Khám phá theo dòng
+              Sản phẩm mới nhất
             </h3>
-            <ul className="space-y-4 mb-10">
-              {(categories.filter(c => c.parentSlug === 'kham-pha-theo-dong').length > 0 
-                ? categories.filter(c => c.parentSlug === 'kham-pha-theo-dong').map(c => ({ label: c.name, href: `/collections/${c.slug}`, slug: c.slug }))
-                : [
-                    { label: "Luxury Leisurewear", href: "/collections/luxury-leisurewear", slug: "luxury-leisurewear" },
-                    { label: "The Tailoring Edit", href: "/collections/the-tailoring-edit", slug: "the-tailoring-edit" },
-                    { label: "Master's Of Travels", href: "/collections/masters-of-travels", slug: "masters-of-travels" }
-                  ]
-              ).map(item => (
-                <li 
-                  key={item.label}
-                  onMouseEnter={() => setHoveredSubSlug(item.slug)}
-                  onMouseLeave={() => setHoveredSubSlug(null)}
-                >
-                  <Link href={item.href} className="text-[14px] font-sans text-[var(--barishidi-text-secondary)] hover:text-[var(--barishidi-header-fg)] transition-colors">
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-  
-            <h3 className="text-[11px] font-sans tracking-[0.15em] text-[var(--barishidi-text-tertiary)] uppercase mb-6">
-              Chất liệu cao cấp
-            </h3>
-            <ul className="space-y-4">
-              {(categories.filter(c => c.parentSlug === 'chat-lieu-cao-cap').length > 0 
-                ? categories.filter(c => c.parentSlug === 'chat-lieu-cao-cap').map(c => ({ label: c.name, href: `/collections/${c.slug}`, slug: c.slug }))
-                : [
-                    { label: "Vellus Aureum", href: "/collections/vellus-aureum", slug: "vellus-aureum" },
-                    { label: "Câu chuyện chất liệu", href: "/kham-pha/cau-chuyen-chat-lieu", slug: "cau-chuyen-chat-lieu" }
-                  ]
-              ).map(item => (
-                <li 
-                  key={item.label}
-                  onMouseEnter={() => setHoveredSubSlug(item.slug)}
-                  onMouseLeave={() => setHoveredSubSlug(null)}
-                >
-                  <Link href={item.href} className="text-[14px] font-sans text-[var(--barishidi-text-secondary)] hover:text-[var(--barishidi-header-fg)] transition-colors">
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-  
-          {/* Column 3 */}
-          <div>
-            <h3 className="text-[11px] font-sans tracking-[0.15em] text-[var(--barishidi-text-tertiary)] uppercase mb-6">
-              Bộ sưu tập mới
-            </h3>
-            <div className="space-y-8">
-              {/* Item 1 */}
+            <div className="space-y-6">
+              {/* Product 1 */}
               <div className="flex gap-4 group">
                 <div className="w-[80px] h-[100px] bg-gray-200 overflow-hidden flex-shrink-0">
-                  <img src="https://images.unsplash.com/photo-1593030761757-71fae4630b14?q=80&w=200&h=250&auto=format&fit=crop" alt="Áo len Cashmere" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <img src="https://images.unsplash.com/photo-1593030761757-71fae4630b14?q=80&w=200&h=250&auto=format&fit=crop" alt="Product" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 </div>
                 <div className="flex flex-col justify-center">
-                  <span className="text-[14px] font-sans text-[var(--barishidi-header-fg)] mb-2">Áo len Cashmere<br/>Mélange</span>
+                  <span className="text-[14px] font-sans text-[var(--barishidi-header-fg)] mb-2 line-clamp-2">Áo Polo {activeCategory?.name || "Premium"}<br/>Họa tiết</span>
                   <Link href="/collections" className="text-[11px] font-sans text-[var(--barishidi-text-secondary)] uppercase tracking-wider border-b border-[#e5e5e5] hover:border-[var(--barishidi-header-fg)] hover:text-[var(--barishidi-header-fg)] transition-all inline-block w-fit pb-0.5">
                     Khám phá thêm
                   </Link>
                 </div>
               </div>
               
-              {/* Item 2 */}
+              {/* Product 2 */}
               <div className="flex gap-4 group">
                 <div className="w-[80px] h-[100px] bg-gray-200 overflow-hidden flex-shrink-0">
-                  <img src="https://images.unsplash.com/photo-1598808503746-f34c53b93f3e?q=80&w=200&h=250&auto=format&fit=crop" alt="Áo sơ mi lụa" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                  <img src="https://images.unsplash.com/photo-1598808503746-f34c53b93f3e?q=80&w=200&h=250&auto=format&fit=crop" alt="Product" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 </div>
                 <div className="flex flex-col justify-center">
-                  <span className="text-[14px] font-sans text-[var(--barishidi-header-fg)] mb-2">Áo sơ mi lụa<br/>họa tiết</span>
+                  <span className="text-[14px] font-sans text-[var(--barishidi-header-fg)] mb-2 line-clamp-2">Áo Sơ Mi {activeCategory?.name || "Lụa"}<br/>Dài tay</span>
+                  <Link href="/collections" className="text-[11px] font-sans text-[var(--barishidi-text-secondary)] uppercase tracking-wider border-b border-[#e5e5e5] hover:border-[var(--barishidi-header-fg)] hover:text-[var(--barishidi-header-fg)] transition-all inline-block w-fit pb-0.5">
+                    Khám phá thêm
+                  </Link>
+                </div>
+              </div>
+
+              {/* Product 3 */}
+              <div className="flex gap-4 group">
+                <div className="w-[80px] h-[100px] bg-gray-200 overflow-hidden flex-shrink-0">
+                  <img src="https://images.unsplash.com/photo-1578932750294-f5075e85f44a?q=80&w=200&h=250&auto=format&fit=crop" alt="Product" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                </div>
+                <div className="flex flex-col justify-center">
+                  <span className="text-[14px] font-sans text-[var(--barishidi-header-fg)] mb-2 line-clamp-2">Quần {activeCategory?.name || "Tây"}<br/>Cao cấp</span>
                   <Link href="/collections" className="text-[11px] font-sans text-[var(--barishidi-text-secondary)] uppercase tracking-wider border-b border-[#e5e5e5] hover:border-[var(--barishidi-header-fg)] hover:text-[var(--barishidi-header-fg)] transition-all inline-block w-fit pb-0.5">
                     Khám phá thêm
                   </Link>
                 </div>
               </div>
             </div>
+          </div>
+  
+          {/* Column 3 */}
+          <div className="flex flex-col gap-6 h-full min-h-[350px]">
+            {/* Thumbnail 1 */}
+            <Link href="/collections/sale" className="relative flex-1 group overflow-hidden cursor-pointer">
+              <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?q=80&w=400&h=500&auto=format&fit=crop" alt="End of season sale" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+              <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors duration-500"></div>
+              <div className="absolute inset-0 flex flex-col items-center justify-center p-4 text-center text-white">
+                <h2 className="font-serif text-[18px] lg:text-[22px] uppercase drop-shadow-md">
+                  End of<br/>season sale
+                </h2>
+              </div>
+            </Link>
+            
+            {/* Thumbnail 2 */}
+            <Link href="/kham-pha/cam-nang" className="relative flex-1 group overflow-hidden cursor-pointer">
+              <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=400&h=500&auto=format&fit=crop" alt="Cẩm nang phối đồ" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+              <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors duration-500"></div>
+              <div className="absolute inset-0 flex flex-col items-center justify-center p-4 text-center text-white">
+                <h2 className="font-serif text-[18px] lg:text-[22px] uppercase drop-shadow-md">
+                  Cẩm nang<br/>phối đồ
+                </h2>
+              </div>
+            </Link>
           </div>
   
           {/* Column 4 */}
