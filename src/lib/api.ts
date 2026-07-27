@@ -1,5 +1,11 @@
 import { Product } from "@/components/product/ProductCard";
 
+export interface StoreLocation {
+  name: string;
+  address: string;
+  phoneNumber: string;
+}
+
 export async function fetchGraphQL(query: string, variables = {}) {
   const WP_URL = process.env.NEXT_PUBLIC_WORDPRESS_API_URL || "https://gluten-pope-cucumber.ngrok-free.dev/graphql";
   
@@ -648,6 +654,12 @@ export interface PostDetail extends PostData {
   content: string;
 }
 
+export interface StoreLocation {
+  name: string;
+  address: string;
+  phoneNumber: string;
+}
+
 export async function getPostBySlug(slug: string): Promise<PostDetail | null> {
   const data = await fetchGraphQL(GET_POST_BY_SLUG, { slug });
   const node = data?.post;
@@ -671,4 +683,30 @@ export async function getPostBySlug(slug: string): Promise<PostDetail | null> {
     image: node.featuredImage?.node?.sourceUrl || "https://images.unsplash.com/photo-1497339100210-9e87df79c218?q=80&w=1600&auto=format&fit=crop",
     href: `/kham-pha/${node.slug}`
   };
+}
+
+// 7. Lấy danh sách Showroom (Cửa Hàng)
+const GET_SHOWROOMS_QUERY = `
+  query GetShowrooms {
+    showrooms(first: 100) {
+      nodes {
+        title
+        showroomInfo {
+          listStore
+          vincomBaTriU
+        }
+      }
+    }
+  }
+`;
+
+export async function getShowrooms(): Promise<StoreLocation[]> {
+  const data = await fetchGraphQL(GET_SHOWROOMS_QUERY);
+  if (!data?.showrooms?.nodes) return [];
+  
+  return data.showrooms.nodes.map((node: any) => ({
+    name: node.title,
+    address: node.showroomInfo?.listStore || "",
+    phoneNumber: node.showroomInfo?.vincomBaTriU || "",
+  }));
 }

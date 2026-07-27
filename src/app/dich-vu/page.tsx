@@ -1,7 +1,10 @@
 import Image from "next/image";
 import { GetInTouchSection } from "@/components/services/GetInTouchSection";
+import { getShowrooms } from "@/lib/api";
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const showrooms = await getShowrooms();
+
   return (
     <main className="min-h-screen bg-background">
       {/* Hero Section */}
@@ -25,7 +28,7 @@ export default function ServicesPage() {
         </div>
       </div>
 
-      <GetInTouchSection />
+      <GetInTouchSection showrooms={showrooms} />
     </main>
   );
 }

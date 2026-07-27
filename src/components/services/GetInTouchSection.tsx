@@ -4,14 +4,14 @@ import React, { useState } from "react";
 import { FacebookIcon, InstagramIcon, LinkedInIcon, YoutubeIcon } from "@/components/common/icons";
 import { cn } from "@/lib/utils";
 
-export function GetInTouchSection() {
-  const [locationType, setLocationType] = useState<"private" | "showroom">("showroom");
+import { StoreLocation } from "@/lib/api";
 
-  const SHOWROOMS = [
-    "Vincom Center, 72 Lê Thánh Tôn, Quận 1, TP. HCM",
-    "Tràng Tiền Plaza, Hoàn Kiếm, Hà Nội",
-    "Crescent Mall, Quận 7, TP. HCM"
-  ];
+interface GetInTouchSectionProps {
+  showrooms?: StoreLocation[];
+}
+
+export function GetInTouchSection({ showrooms = [] }: GetInTouchSectionProps) {
+  const [locationType, setLocationType] = useState<"private" | "showroom">("showroom");
 
   return (
     <section className="max-w-[1600px] mx-auto px-6 md:px-12 lg:px-20 py-24 md:py-32">
@@ -140,8 +140,10 @@ export function GetInTouchSection() {
                 <div className="relative">
                   <select defaultValue="" className="w-full bg-transparent border-b border-gray-300 py-3 text-[14px] text-gray-900 focus:outline-none focus:border-gray-900 transition-colors appearance-none cursor-pointer">
                     <option value="" disabled>Chọn showroom gần bạn nhất</option>
-                    {SHOWROOMS.map((showroom) => (
-                      <option key={showroom} value={showroom}>{showroom}</option>
+                    {showrooms.map((showroom) => (
+                      <option key={showroom.name} value={showroom.name}>
+                        {showroom.name} - {showroom.address}
+                      </option>
                     ))}
                   </select>
                   <div className="absolute right-0 top-1/2 -translate-y-1/2 pointer-events-none">
