@@ -45,7 +45,8 @@ export function Header({ transparentOnTop = true, categories = [], posts = [] }:
   const pathname = usePathname();
   const isHomePage = pathname === '/';
   const isCategoryPage = pathname.startsWith('/collections/') && pathname !== '/collections';
-  const isTransparentRoute = isHomePage || isCategoryPage;
+  const isServicesPage = pathname === '/dich-vu';
+  const isTransparentRoute = isHomePage || isCategoryPage || isServicesPage;
   
   const { cartCount } = useCart();
   const { wishlistCount } = useWishlist();
