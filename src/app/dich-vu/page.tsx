@@ -5,7 +5,7 @@ export default function ServicesPage() {
   return (
     <main className="min-h-screen bg-background">
       {/* Hero Section */}
-      <div className="relative w-full h-screen overflow-hidden">
+      <div className="relative w-full h-[calc(100vh-70px)] md:h-[calc(100vh-80px)] overflow-hidden">
         <Image
           src="/images/hero-banner.png"
           alt="Barishidi Services"

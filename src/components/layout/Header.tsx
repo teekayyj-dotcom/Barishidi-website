@@ -45,8 +45,7 @@ export function Header({ transparentOnTop = true, categories = [], posts = [] }:
   const pathname = usePathname();
   const isHomePage = pathname === '/';
   const isCategoryPage = pathname.startsWith('/collections/') && pathname !== '/collections';
-  const isServicesPage = pathname === '/dich-vu';
-  const isTransparentRoute = isHomePage || isCategoryPage || isServicesPage;
+  const isTransparentRoute = isHomePage || isCategoryPage;
   
   const { cartCount } = useCart();
   const { wishlistCount } = useWishlist();
@@ -161,7 +160,7 @@ export function Header({ transparentOnTop = true, categories = [], posts = [] }:
   return (
     <>
       {/* Spacer cho các trang không phải trang chủ để Header không đè lên nội dung */}
-      {!isTransparentRoute && <div className="h-[110px] md:h-[120px] w-full" />}
+      {!isTransparentRoute && <div className="h-[70px] md:h-[80px] w-full" />}
       
       {/* Main Header */}
       <header
