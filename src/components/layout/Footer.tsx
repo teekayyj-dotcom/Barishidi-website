@@ -52,32 +52,7 @@ export function Footer() {
   const [expandedColumn, setExpandedColumn] = useState<number | null>(null);
 
   return (
-    <footer id="footercontent" className="bg-[#101826] text-[#fffaf2] border-t border-[#333]">
-      {/* Contact Row */}
-      <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-12 py-8 px-6 border-b border-[#333]">
-        <Link
-          href="tel:+442039012683"
-          className="flex items-center gap-2 text-[12px] tracking-[0.1em] uppercase hover:opacity-60 transition-opacity text-[#fffaf2]"
-        >
-          <PhoneIcon className="w-4 h-4" />
-          Call +44 20 3901 2683
-        </Link>
-        <Link
-          href="#"
-          className="flex items-center gap-2 text-[12px] tracking-[0.1em] uppercase hover:opacity-60 transition-opacity text-[#fffaf2]"
-        >
-          <MailIcon className="w-4 h-4" />
-          Email Us
-        </Link>
-        <Link
-          href="#"
-          className="flex items-center gap-2 text-[12px] tracking-[0.1em] uppercase hover:opacity-60 transition-opacity text-[#fffaf2]"
-        >
-          <MapPinIcon className="w-4 h-4" />
-          Find a store
-        </Link>
-      </div>
-
+    <footer id="footercontent" className="bg-[#171717] text-[#fffaf2] border-t border-[#333]">
       {/* Footer Columns */}
       <div className="px-6 md:px-12 lg:px-20 py-10 md:py-14">
         {/* Desktop */}
