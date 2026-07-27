@@ -95,7 +95,7 @@ export function ProductInfo({ product, title, price, description }: ProductInfoP
         {/* Add to Cart */}
         <button 
           onClick={() => addToCart(product)}
-          className="w-full h-16 bg-[#222] text-white uppercase tracking-[0.2em] font-medium text-[13px] hover:bg-black transition-colors mb-5"
+          className="w-full h-16 bg-black text-white uppercase tracking-[0.2em] font-medium text-[13px] hover:bg-[#101826] transition-colors mb-5"
         >
           Add to Cart
         </button>

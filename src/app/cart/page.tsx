@@ -32,10 +32,10 @@ export default function CartPage() {
               <path d="M16 10a4 4 0 0 1-8 0"></path>
             </svg>
             <h2 className="text-xl font-serif text-gray-900 mb-4">Giỏ hàng đang trống</h2>
-            <p className="text-gray-500 mb-8">Bạn chưa thêm sản phẩm nào vào giỏ hàng. Hãy tiếp tục mua sắm nhé.</p>
+            <p className="text-gray-500 mb-8">Giỏ hàng của bạn đang trống. Hãy khám phá các bộ sưu tập của chúng tôi.</p>
             <Link 
-              href="/"
-              className="inline-block bg-black text-white px-8 py-3 text-[13px] uppercase tracking-widest font-medium hover:bg-[#5c3a1e] transition-colors"
+              href="/collections"
+              className="inline-block bg-black text-white px-8 py-3 text-[13px] uppercase tracking-widest font-medium hover:bg-[#101826] transition-colors"
             >
               Tiếp tục mua sắm
             </Link>
@@ -132,13 +132,14 @@ export default function CartPage() {
                   <span className="text-sm font-medium text-gray-900">Tổng cộng</span>
                   <span className="text-2xl font-serif text-[#5c3a1e]">{formatPrice(cartTotal)}</span>
                 </div>
-
-                <Link 
-                  href="/checkout"
-                  className="block w-full text-center bg-black text-white py-4 text-[13px] uppercase tracking-widest font-medium hover:bg-[#5c3a1e] transition-colors"
-                >
-                  Tiến hành thanh toán
-                </Link>
+                <div className="pt-8">
+                  <Link 
+                    href="/checkout"
+                    className="block w-full text-center bg-black text-white py-4 text-[13px] uppercase tracking-widest font-medium hover:bg-[#101826] transition-colors"
+                  >
+                    Tiến hành thanh toán
+                  </Link>
+                </div>
               </div>
             </div>
           </div>

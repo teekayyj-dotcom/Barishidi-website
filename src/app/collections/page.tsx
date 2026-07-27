@@ -63,7 +63,7 @@ export default async function CollectionsPage() {
             <p className="text-gray-500 mb-8">Vui lòng quay lại sau hoặc liên hệ với chúng tôi để biết thêm chi tiết.</p>
             <Link 
               href="/"
-              className="inline-block border border-gray-900 text-gray-900 px-8 py-3 text-[13px] uppercase tracking-widest hover:bg-gray-900 hover:text-white transition-colors"
+              className="inline-block border border-gray-900 text-gray-900 px-8 py-3 text-[13px] uppercase tracking-widest hover:bg-[#101826] hover:text-white transition-colors"
             >
               Quay lại trang chủ
             </Link>

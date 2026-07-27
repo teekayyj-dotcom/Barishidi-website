@@ -31,8 +31,8 @@ export default function CheckoutPage() {
           <h1 className="text-3xl font-serif text-gray-900 mb-6">Thanh Toán</h1>
           <p className="text-gray-500 mb-8">Giỏ hàng của bạn đang trống.</p>
           <Link 
-            href="/"
-            className="inline-block border border-gray-900 text-gray-900 px-8 py-3 text-[13px] uppercase tracking-widest hover:bg-gray-900 hover:text-white transition-colors"
+            href="/collections"
+            className="inline-block border border-gray-900 text-gray-900 px-8 py-3 text-[13px] uppercase tracking-widest hover:bg-[#101826] hover:text-white hover:border-[#101826] transition-colors"
           >
             Tiếp tục mua sắm
           </Link>
@@ -85,7 +85,7 @@ export default function CheckoutPage() {
               <div className="pt-6">
                 <button 
                   type="submit"
-                  className="w-full bg-black text-white text-[13px] uppercase tracking-widest font-medium py-4 hover:bg-[#5c3a1e] transition-colors"
+                  className="w-full bg-black text-white text-[13px] uppercase tracking-widest font-medium py-4 hover:bg-[#101826] transition-colors"
                 >
                   Xác nhận đặt hàng
                 </button>

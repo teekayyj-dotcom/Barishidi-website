@@ -78,7 +78,7 @@ export function ProductCard({ product, className }: ProductCardProps) {
               e.stopPropagation();
               addToCart(product);
             }}
-            className="w-full bg-black text-white text-[11px] uppercase tracking-widest py-3 font-medium hover:bg-[#5c3a1e] transition-colors shadow-lg"
+            className="w-full bg-black text-white text-[11px] uppercase tracking-widest py-3 font-medium hover:bg-[#101826] transition-colors shadow-lg"
           >
             Thêm vào giỏ
           </button>

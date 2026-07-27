@@ -37,7 +37,7 @@ export default function WishlistPage() {
             <p className="text-gray-500 mb-8">Bạn chưa lưu sản phẩm nào. Hãy khám phá các bộ sưu tập của chúng tôi và thêm các sản phẩm bạn yêu thích.</p>
             <Link 
               href="/"
-              className="inline-block bg-black text-white px-8 py-3 text-[13px] uppercase tracking-widest font-medium hover:bg-[#5c3a1e] transition-colors"
+              className="inline-block bg-black text-white px-8 py-3 text-[13px] uppercase tracking-widest font-medium hover:bg-[#101826] transition-colors"
             >
               Khám phá ngay
             </Link>
