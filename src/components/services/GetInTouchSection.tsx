@@ -1,18 +1,29 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
 import { FacebookIcon, InstagramIcon, LinkedInIcon, YoutubeIcon } from "@/components/common/icons";
+import { cn } from "@/lib/utils";
 
 export function GetInTouchSection() {
+  const [locationType, setLocationType] = useState<"private" | "showroom">("showroom");
+
+  const SHOWROOMS = [
+    "Vincom Center, 72 Lê Thánh Tôn, Quận 1, TP. HCM",
+    "Tràng Tiền Plaza, Hoàn Kiếm, Hà Nội",
+    "Crescent Mall, Quận 7, TP. HCM"
+  ];
+
   return (
     <section className="max-w-[1600px] mx-auto px-6 md:px-12 lg:px-20 py-24 md:py-32">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
-        {/* Left Column */}
-        <div className="flex flex-col justify-center">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24">
+        {/* Left Column (5/12 width on LG) */}
+        <div className="flex flex-col justify-center lg:col-span-5">
           <span className="text-[11px] uppercase tracking-[0.2em] text-gray-500 mb-6 block">/ Liên hệ /</span>
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif text-gray-900 leading-[1.1] mb-8">
-            Chúng tôi luôn sẵn sàng hỗ trợ và giải đáp thắc mắc của bạn
+          <h2 className="text-3xl md:text-4xl font-serif text-gray-900 leading-[1.3] mb-6">
+            Sẵn sàng hỗ trợ và giải đáp thắc mắc
           </h2>
-          <p className="text-gray-500 mb-16 text-[15px] leading-relaxed max-w-md">
-            Đội ngũ chuyên viên của Barishidi Paris luôn túc trực để mang đến cho bạn trải nghiệm dịch vụ tốt nhất. Hãy để lại thông tin hoặc liên hệ trực tiếp với chúng tôi.
+          <p className="text-gray-500 mb-16 text-[14px] leading-relaxed max-w-md">
+            Đội ngũ chuyên viên của Barishidi Paris luôn túc trực để mang đến cho bạn trải nghiệm dịch vụ tốt nhất.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-10 gap-x-12">
@@ -50,48 +61,109 @@ export function GetInTouchSection() {
           </div>
         </div>
 
-        {/* Right Column */}
-        <div className="bg-[#f8f8f8] p-8 md:p-12 lg:p-16">
-          <h3 className="text-3xl font-serif text-gray-900 mb-4">Gửi tin nhắn</h3>
-          <p className="text-[15px] text-gray-500 mb-12 leading-relaxed">
-            Hãy cho chúng tôi biết nhu cầu của bạn, chúng tôi sẽ phản hồi trong thời gian sớm nhất.
-          </p>
-
+        {/* Right Column (7/12 width on LG) */}
+        <div className="bg-[#f8f8f8] p-8 md:p-12 lg:p-16 lg:col-span-7">
+          <h3 className="text-3xl font-serif text-gray-900 mb-12">Đặt lịch tư vấn</h3>
+          
           <form className="space-y-8">
-            <div>
-              <input 
-                type="text" 
-                placeholder="Họ và tên" 
-                className="w-full bg-transparent border-b border-gray-300 py-3 text-[14px] text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-gray-900 transition-colors"
-              />
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div>
+                <input 
+                  type="text" 
+                  placeholder="Họ và tên" 
+                  className="w-full bg-transparent border-b border-gray-300 py-3 text-[14px] text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-gray-900 transition-colors"
+                />
+              </div>
+              <div>
+                <input 
+                  type="email" 
+                  placeholder="Email" 
+                  className="w-full bg-transparent border-b border-gray-300 py-3 text-[14px] text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-gray-900 transition-colors"
+                />
+              </div>
             </div>
-            <div>
-              <input 
-                type="email" 
-                placeholder="Email" 
-                className="w-full bg-transparent border-b border-gray-300 py-3 text-[14px] text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-gray-900 transition-colors"
-              />
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div>
+                <input 
+                  type="tel" 
+                  placeholder="Số điện thoại" 
+                  className="w-full bg-transparent border-b border-gray-300 py-3 text-[14px] text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-gray-900 transition-colors"
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <input 
+                  type="date" 
+                  className="w-full bg-transparent border-b border-gray-300 py-3 text-[14px] text-gray-400 focus:outline-none focus:border-gray-900 transition-colors"
+                />
+                <input 
+                  type="time" 
+                  className="w-full bg-transparent border-b border-gray-300 py-3 text-[14px] text-gray-400 focus:outline-none focus:border-gray-900 transition-colors"
+                />
+              </div>
             </div>
-            <div>
-              <input 
-                type="text" 
-                placeholder="Tiêu đề" 
-                className="w-full bg-transparent border-b border-gray-300 py-3 text-[14px] text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-gray-900 transition-colors"
-              />
+
+            {/* Location Type Selection */}
+            <div className="pt-4">
+              <p className="text-[13px] uppercase tracking-widest text-gray-500 mb-4 font-medium">Địa điểm xem sản phẩm</p>
+              <div className="flex gap-4">
+                <button
+                  type="button"
+                  onClick={() => setLocationType("showroom")}
+                  className={cn(
+                    "flex-1 py-3 px-4 border text-[13px] transition-colors",
+                    locationType === "showroom" 
+                      ? "border-gray-900 bg-gray-900 text-white" 
+                      : "border-gray-300 text-gray-600 hover:border-gray-900 hover:text-gray-900 bg-white"
+                  )}
+                >
+                  Tại Showroom
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLocationType("private")}
+                  className={cn(
+                    "flex-1 py-3 px-4 border text-[13px] transition-colors",
+                    locationType === "private" 
+                      ? "border-gray-900 bg-gray-900 text-white" 
+                      : "border-gray-300 text-gray-600 hover:border-gray-900 hover:text-gray-900 bg-white"
+                  )}
+                >
+                  Tại địa chỉ riêng
+                </button>
+              </div>
             </div>
+
+            {/* Location Details */}
             <div>
-              <textarea 
-                placeholder="Lời nhắn" 
-                rows={4}
-                className="w-full bg-transparent border-b border-gray-300 py-3 text-[14px] text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-gray-900 transition-colors resize-none"
-              />
+              {locationType === "showroom" ? (
+                <div className="relative">
+                  <select defaultValue="" className="w-full bg-transparent border-b border-gray-300 py-3 text-[14px] text-gray-900 focus:outline-none focus:border-gray-900 transition-colors appearance-none cursor-pointer">
+                    <option value="" disabled>Chọn showroom gần bạn nhất</option>
+                    {SHOWROOMS.map((showroom) => (
+                      <option key={showroom} value={showroom}>{showroom}</option>
+                    ))}
+                  </select>
+                  <div className="absolute right-0 top-1/2 -translate-y-1/2 pointer-events-none">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-gray-500">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </div>
+                </div>
+              ) : (
+                <input 
+                  type="text" 
+                  placeholder="Nhập địa chỉ nhà riêng hoặc văn phòng của bạn" 
+                  className="w-full bg-transparent border-b border-gray-300 py-3 text-[14px] text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-gray-900 transition-colors"
+                />
+              )}
             </div>
 
             <button 
               type="button"
-              className="mt-8 bg-black text-white px-8 py-4 text-[12px] uppercase tracking-[0.15em] font-medium hover:bg-[#101826] transition-colors flex items-center justify-center gap-3 w-auto min-w-[200px]"
+              className="mt-8 bg-black text-white px-8 py-4 text-[12px] uppercase tracking-[0.15em] font-medium hover:bg-[#101826] transition-colors flex items-center justify-center gap-3 w-full sm:w-auto sm:min-w-[240px]"
             >
-              Gửi tin nhắn
+              Gửi yêu cầu
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <polyline points="9 18 15 12 9 6"></polyline>
               </svg>
