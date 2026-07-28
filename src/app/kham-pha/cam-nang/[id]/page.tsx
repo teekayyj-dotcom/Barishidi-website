@@ -59,33 +59,43 @@ export default async function StyleGuideDetailPage({ params }: { params: Promise
           
           <div className="space-y-6">
             {products.length > 0 ? (
-              products.map((product) => (
-                <Link 
-                  key={product.databaseId || product.slug} 
-                  href={product.href || `/product/${product.slug}`}
-                  className="flex items-center gap-6 group p-4 -ml-4 hover:bg-gray-50 transition-colors rounded-lg"
-                >
-                  <div className="w-24 h-32 relative bg-gray-100 flex-shrink-0 overflow-hidden">
-                    <Image
-                      src={product.image?.sourceUrl || "https://images.unsplash.com/photo-1593030761757-71fae4630b14?q=80&w=200&h=250&auto=format&fit=crop"}
-                      alt={product.name}
-                      fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                  </div>
-                  <div className="flex flex-col">
-                    <h4 className="font-sans text-base text-gray-900 mb-2 group-hover:text-black transition-colors line-clamp-2">
-                      {product.name}
-                    </h4>
-                    <p className="text-[14px] text-gray-500 font-medium">
-                      {product.price}
-                    </p>
-                    <span className="text-[11px] uppercase tracking-[0.1em] text-gray-400 mt-4 border-b border-transparent group-hover:border-gray-900 group-hover:text-gray-900 w-fit pb-0.5 transition-all">
-                      Xem chi tiết
-                    </span>
-                  </div>
-                </Link>
-              ))
+              products.map((product) => {
+                const isOutOfStock = product.stockStatus === 'OUT_OF_STOCK';
+                return (
+                  <Link 
+                    key={product.databaseId || product.slug} 
+                    href={product.href || `/product/${product.slug}`}
+                    className={`flex items-center gap-6 group p-4 -ml-4 transition-colors rounded-lg ${isOutOfStock ? '' : 'hover:bg-gray-50'}`}
+                  >
+                    <div className={`w-24 h-32 relative bg-gray-100 flex-shrink-0 overflow-hidden ${isOutOfStock ? 'opacity-50 grayscale' : ''}`}>
+                      <Image
+                        src={product.image?.sourceUrl || "https://images.unsplash.com/photo-1593030761757-71fae4630b14?q=80&w=200&h=250&auto=format&fit=crop"}
+                        alt={product.name}
+                        fill
+                        className={`object-cover transition-transform duration-500 ${isOutOfStock ? '' : 'group-hover:scale-105'}`}
+                      />
+                    </div>
+                    <div className="flex flex-col">
+                      <h4 className="font-sans text-base text-gray-900 mb-2 group-hover:text-black transition-colors line-clamp-2">
+                        {product.name}
+                      </h4>
+                      <p className="text-[14px] text-gray-500 font-medium">
+                        {product.price}
+                      </p>
+                      
+                      {isOutOfStock && (
+                        <p className="text-red-500 text-[11px] font-medium mt-1 uppercase tracking-wider">
+                          Đã hết hàng
+                        </p>
+                      )}
+                      
+                      <span className="text-[11px] uppercase tracking-[0.1em] text-gray-400 mt-4 border-b border-transparent group-hover:border-gray-900 group-hover:text-gray-900 w-fit pb-0.5 transition-all">
+                        Xem chi tiết
+                      </span>
+                    </div>
+                  </Link>
+                );
+              })
             ) : (
               <p className="text-gray-500 text-sm">Hiện chưa có sản phẩm nào cho bộ trang phục này.</p>
             )}
