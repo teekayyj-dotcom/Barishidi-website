@@ -29,20 +29,28 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
     ? categories.find(c => c.slug === hoveredSubSlug) 
     : categories.find(c => c.slug === hoveredSlug);
 
-  // Fetch products for the active category
+  // Pre-fetch products for all categories on mount to prevent delay on hover
   useEffect(() => {
-    if (!activeCategory?.slug) return;
-    const slug = activeCategory.slug;
+    if (!categories || categories.length === 0) return;
     
-    if (!categoryProducts[slug]) {
-      setCategoryProducts(prev => ({ ...prev, [slug]: [] }));
-      getProductsByCategorySlugAction(slug).then(products => {
-        if (products && products.length > 0) {
-          setCategoryProducts(prev => ({ ...prev, [slug]: products }));
-        }
+    categories.forEach(category => {
+      const slug = category.slug;
+      // Chỉ fetch nếu chưa có dữ liệu (kể cả mảng rỗng)
+      setCategoryProducts(prev => {
+        if (prev[slug] !== undefined) return prev;
+        
+        // Gọi API fetch
+        getProductsByCategorySlugAction(slug).then(products => {
+          if (products && products.length > 0) {
+            setCategoryProducts(current => ({ ...current, [slug]: products }));
+          }
+        });
+        
+        // Đánh dấu là đang fetch bằng mảng rỗng
+        return { ...prev, [slug]: [] };
       });
-    }
-  }, [activeCategory?.slug, categoryProducts]);
+    });
+  }, [categories]);
 
   // Lọc lấy các danh mục con của mục đang được hover
   const subCategories = categories.filter(c => c.parentSlug === hoveredSlug);
