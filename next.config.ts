@@ -9,6 +9,15 @@ const nextConfig: NextConfig = {
     loader: "custom",
     loaderFile: "./src/lib/imageLoader.ts"
   },
+  async redirects() {
+    return [
+      {
+        source: '/collections/san-pham-moi',
+        destination: '/collections',
+        permanent: false,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
