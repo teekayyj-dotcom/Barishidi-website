@@ -72,10 +72,10 @@ export function Footer() {
 
   return (
     <footer id="footercontent" className="bg-[#171717] text-[#fffaf2]">
-      <div className="max-w-[1600px] mx-auto px-6 md:px-12 lg:px-20 pt-14 pb-10 md:pt-16 md:pb-12">
+      <div className="max-w-[1600px] mx-auto px-6 md:px-12 lg:px-20 pt-10 pb-10 md:pt-12 md:pb-12">
 
         {/* ── Row 1: Logo (left) + Social icons (right) ── */}
-        <div className="flex items-center justify-between mb-10 md:mb-12">
+        <div className="flex items-center justify-between mb-8 md:mb-10">
           <Link href="/" className="block">
             <Image
               src="/logo/logo-white.png"
