@@ -167,6 +167,49 @@ export async function getProductsByCategorySlug(slug: string, first: number = 3)
   return data.products.nodes;
 }
 
+// Lấy sản phẩm cho nhiều danh mục cùng lúc bằng 1 query duy nhất (tối ưu tốc độ cho Mega Menu)
+export async function getProductsForMultipleCategories(slugs: string[], first: number = 3): Promise<Record<string, any[]>> {
+  if (!slugs || slugs.length === 0) return {};
+  
+  // Xây dựng GraphQL query với các Alias để lấy từng danh mục trong cùng 1 request
+  const aliases = slugs.map((slug, idx) => {
+    // Tên alias không được chứa dấu gạch ngang, nên thay bằng dấu gạch dưới
+    const aliasName = `cat_${slug.replace(/-/g, '_')}`;
+    return `
+      ${aliasName}: products(first: ${first}, where: { categoryIn: ["${slug}"] }) {
+        nodes {
+          databaseId
+          name
+          slug
+          image {
+            sourceUrl
+          }
+        }
+      }
+    `;
+  }).join('\\n');
+
+  const query = `
+    query GetMultipleCategoryProducts {
+      ${aliases}
+    }
+  `;
+  
+  const data = await fetchGraphQL(query);
+  if (!data) return {};
+
+  const result: Record<string, any[]> = {};
+  
+  slugs.forEach((slug) => {
+    const aliasName = `cat_${slug.replace(/-/g, '_')}`;
+    if (data[aliasName]?.nodes) {
+      result[slug] = data[aliasName].nodes;
+    }
+  });
+
+  return result;
+}
+
 // Lấy sản phẩm theo mảng slug (cho Cẩm nang phối đồ)
 export async function getProductsBySlugs(slugs: string[], first: number = 20): Promise<any[]> {
   const query = `
