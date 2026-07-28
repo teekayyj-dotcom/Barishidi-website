@@ -4,14 +4,53 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useCart } from "@/context/CartContext";
+import { getProductsBySlugsAction } from "@/lib/actions";
 
 export default function CheckoutPage() {
   const { cart, cartTotal, removeFromCart, updateQuantity } = useCart();
   const [isClient, setIsClient] = useState(false);
+  const [outOfStockItems, setOutOfStockItems] = useState<string[]>([]);
+  const [isValidating, setIsValidating] = useState(true);
 
   useEffect(() => {
     setIsClient(true);
-  }, []);
+    
+    // Validate stock for items in cart
+    const validateStock = async () => {
+      if (cart.length === 0) {
+        setIsValidating(false);
+        return;
+      }
+      
+      const slugs = cart.map(item => {
+        // extract slug from href e.g., /product/ao-so-mi
+        const parts = item.href.split('/');
+        return parts[parts.length - 1];
+      });
+      
+      try {
+        const latestProducts = await getProductsBySlugsAction(slugs);
+        const outOfStockIds: string[] = [];
+        
+        cart.forEach(cartItem => {
+          const parts = cartItem.href.split('/');
+          const slug = parts[parts.length - 1];
+          const latestData = latestProducts.find(p => p.slug === slug);
+          if (latestData && latestData.stockStatus === 'OUT_OF_STOCK') {
+            outOfStockIds.push(cartItem.id || cartItem.name);
+          }
+        });
+        
+        setOutOfStockItems(outOfStockIds);
+      } catch (error) {
+        console.error("Failed to validate stock:", error);
+      } finally {
+        setIsValidating(false);
+      }
+    };
+    
+    validateStock();
+  }, [cart]);
 
   if (!isClient) return null;
 
@@ -19,8 +58,14 @@ export default function CheckoutPage() {
     return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(price);
   };
 
+  const hasOutOfStock = outOfStockItems.length > 0;
+
   const handleCheckout = (e: React.FormEvent) => {
     e.preventDefault();
+    if (hasOutOfStock) {
+      alert("Giỏ hàng của bạn chứa sản phẩm đã hết hàng. Vui lòng xoá sản phẩm đó trước khi thanh toán.");
+      return;
+    }
     alert("Tính năng thanh toán sẽ được tích hợp với WooCommerce API trong giai đoạn tiếp theo.");
   };
 
@@ -85,9 +130,13 @@ export default function CheckoutPage() {
               <div className="pt-6">
                 <button 
                   type="submit"
-                  className="w-full bg-black text-white text-[13px] uppercase tracking-widest font-medium py-4 hover:bg-[#101826] transition-colors"
+                  disabled={isValidating || hasOutOfStock}
+                  className={cn(
+                    "w-full text-white text-[13px] uppercase tracking-widest font-medium py-4 transition-colors",
+                    (isValidating || hasOutOfStock) ? "bg-gray-400 cursor-not-allowed" : "bg-black hover:bg-[#101826]"
+                  )}
                 >
-                  Xác nhận đặt hàng
+                  {isValidating ? "Đang kiểm tra..." : hasOutOfStock ? "Vui lòng xoá sản phẩm hết hàng" : "Xác nhận đặt hàng"}
                 </button>
               </div>
             </form>
@@ -98,55 +147,81 @@ export default function CheckoutPage() {
             <h2 className="text-xl font-serif text-gray-900 mb-6">Tóm tắt đơn hàng</h2>
             
             <div className="space-y-6 max-h-[50vh] overflow-y-auto pr-2 mb-6">
-              {cart.map((item) => (
-                <div key={item.cartItemId} className="flex gap-4">
-                  <div className="w-20 h-28 relative bg-[#f8f8f8] flex-shrink-0">
-                    <Image 
-                      src={item.image} 
-                      alt={item.name}
-                      fill
-                      className="object-cover"
-                    />
-                  </div>
-                  <div className="flex-1 flex flex-col justify-center">
-                    <h3 className="text-[13px] font-medium text-gray-900">{item.name}</h3>
-                    <p className="text-[12px] text-gray-500 mt-1">{item.price}</p>
-                    <div className="flex justify-between items-center mt-3">
-                      <div className="flex items-center border border-gray-200">
+              {cart.map((item, index) => {
+                const isOutOfStock = outOfStockItems.includes(item.id || item.name);
+                return (
+                  <div key={item.cartItemId} className={cn("flex gap-4 relative", isOutOfStock && "opacity-50 grayscale")}>
+                    <div className="w-20 h-28 relative bg-[#f8f8f8] flex-shrink-0">
+                      <Image 
+                        src={item.image} 
+                        alt={item.name}
+                        fill
+                        className="object-cover"
+                      />
+                    </div>
+                    <div className="flex-1 flex flex-col justify-center">
+                      <h3 className="text-[13px] font-medium text-gray-900 leading-tight">{item.name}</h3>
+                      {item.selectedColor && (
+                        <p className="text-[11px] text-gray-500 mt-1 uppercase tracking-wider">
+                          Màu sắc: {item.selectedColor}
+                        </p>
+                      )}
+                      {item.selectedSize && (
+                        <p className="text-[11px] text-gray-500 mt-1 uppercase tracking-wider">
+                          Kích thước: {item.selectedSize}
+                        </p>
+                      )}
+                      <p className="text-[12px] text-gray-500 mt-1">{formatPrice(parseInt(item.price.replace(/\D/g, '')) * (item.quantity || 1))}</p>
+                      {isOutOfStock && (
+                        <p className="text-red-500 text-[11px] font-medium mt-1 uppercase tracking-wider">
+                          Đã hết hàng
+                        </p>
+                      )}
+                      <div className="flex justify-between items-center mt-3">
+                        <div className="flex items-center border border-gray-200 bg-white">
+                          <button 
+                            type="button"
+                            onClick={() => updateQuantity(item.cartItemId, item.quantity - 1)}
+                            className="px-2 py-0.5 text-gray-500 hover:text-black pointer-events-auto"
+                            disabled={isOutOfStock}
+                          >-</button>
+                          <span className="px-2 text-xs">{item.quantity}</span>
+                          <button 
+                            type="button"
+                            onClick={() => updateQuantity(item.cartItemId, item.quantity + 1)}
+                            className="px-2 py-0.5 text-gray-500 hover:text-black pointer-events-auto"
+                            disabled={isOutOfStock}
+                          >+</button>
+                        </div>
                         <button 
-                          onClick={() => updateQuantity(item.cartItemId, item.quantity - 1)}
-                          className="px-2 py-0.5 text-gray-500 hover:text-black"
-                        >-</button>
-                        <span className="px-2 text-xs">{item.quantity}</span>
-                        <button 
-                          onClick={() => updateQuantity(item.cartItemId, item.quantity + 1)}
-                          className="px-2 py-0.5 text-gray-500 hover:text-black"
-                        >+</button>
+                          type="button"
+                          onClick={() => removeFromCart(item.cartItemId)}
+                          className="text-[11px] uppercase tracking-widest text-red-500 hover:text-red-700 pointer-events-auto relative z-10"
+                        >
+                          Xóa
+                        </button>
                       </div>
-                      <button 
-                        onClick={() => removeFromCart(item.cartItemId)}
-                        className="text-[11px] uppercase tracking-widest text-red-500 hover:text-red-700"
-                      >
-                        Xóa
-                      </button>
                     </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
 
             <div className="border-t border-gray-200 pt-6 space-y-4">
-              <div className="flex justify-between text-sm text-gray-600">
+              <div className="flex justify-between items-center text-[13px] text-gray-600">
                 <span>Tạm tính</span>
                 <span>{formatPrice(cartTotal)}</span>
               </div>
-              <div className="flex justify-between text-sm text-gray-600">
+              <div className="flex justify-between items-center text-[13px] text-gray-600">
                 <span>Phí vận chuyển</span>
                 <span>Miễn phí</span>
               </div>
-              <div className="flex justify-between text-lg font-medium text-gray-900 pt-4 border-t border-gray-200">
-                <span>Tổng cộng</span>
-                <span className="text-[#5c3a1e]">{formatPrice(cartTotal)}</span>
+              
+              <div className="pt-4 border-t border-gray-200">
+                <div className="flex justify-between items-center">
+                  <span className="text-[15px] font-medium text-gray-900">Tổng cộng</span>
+                  <span className="text-xl font-medium text-gray-900">{formatPrice(cartTotal)}</span>
+                </div>
               </div>
             </div>
           </div>
