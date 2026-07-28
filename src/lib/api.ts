@@ -6,7 +6,7 @@ export interface StoreLocation {
   phoneNumber: string;
 }
 
-export async function fetchGraphQL(query: string, variables = {}) {
+export async function fetchGraphQL(query: string, variables = {}, nextOptions?: RequestInit) {
   const WP_URL = process.env.NEXT_PUBLIC_WORDPRESS_API_URL || "https://gluten-pope-cucumber.ngrok-free.dev/graphql";
   
   let fetchUrl = WP_URL;
@@ -33,6 +33,7 @@ export async function fetchGraphQL(query: string, variables = {}) {
       method: "POST",
       headers,
       body: JSON.stringify({ query, variables }),
+      ...nextOptions,
     });
 
     const jsonString = await res.text();
@@ -357,7 +358,7 @@ const GET_FEATURED_PRODUCTS_QUERY = `
 `;
 
 export async function getFeaturedProducts(): Promise<Product[]> {
-  const data = await fetchGraphQL(GET_FEATURED_PRODUCTS_QUERY);
+  const data = await fetchGraphQL(GET_FEATURED_PRODUCTS_QUERY, {}, { cache: 'no-store' });
   if (!data?.products?.nodes) return [];
 
   return data.products.nodes.map((node: any) => {
@@ -660,7 +661,7 @@ const GET_TOP_CATEGORIES = `
 `;
 
 export async function getTopCategories(): Promise<{ label: string, href: string }[]> {
-  const data = await fetchGraphQL(GET_TOP_CATEGORIES);
+  const data = await fetchGraphQL(GET_TOP_CATEGORIES, {}, { cache: 'no-store' });
   if (!data?.productCategories?.nodes) return [];
   
   // Lọc bỏ danh mục mặc định "Uncategorized"
@@ -713,7 +714,7 @@ const SEARCH_PRODUCTS_QUERY = `
 export async function searchProducts(search: string): Promise<Product[]> {
   if (!search) return [];
   
-  const data = await fetchGraphQL(SEARCH_PRODUCTS_QUERY, { search });
+  const data = await fetchGraphQL(SEARCH_PRODUCTS_QUERY, { search }, { cache: 'no-store' });
   
   if (!data?.products?.nodes) {
     return [];
