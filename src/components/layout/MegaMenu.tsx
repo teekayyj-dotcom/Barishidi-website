@@ -12,10 +12,11 @@ interface MegaMenuProps {
   posts?: PostData[];
   hoveredSlug?: string;
   initialCategoryProducts?: Record<string, any[]>;
+  menuBanners?: { sale: string | null, lookbook: string | null };
   onClick?: () => void;
 }
 
-export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], posts = [], hoveredSlug, initialCategoryProducts = {}, onClick }: MegaMenuProps) {
+export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], posts = [], hoveredSlug, initialCategoryProducts = {}, menuBanners, onClick }: MegaMenuProps) {
   const [hoveredSubSlug, setHoveredSubSlug] = useState<string | null>(null);
   const [fetchedProducts, setFetchedProducts] = useState<Record<string, any[]>>({});
 
@@ -224,7 +225,7 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
           <div className="flex flex-col gap-6 h-full min-h-[400px]">
             {/* Thumbnail 1 */}
             <Link href="/collections/sale" className="relative flex-1 group overflow-hidden cursor-pointer">
-              <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?q=80&w=400&h=500&auto=format&fit=crop" alt="End of season sale" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+              <img src={menuBanners?.sale || "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?q=80&w=400&h=500&auto=format&fit=crop"} alt="End of season sale" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
               <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors duration-500"></div>
               <div className="absolute inset-0 flex flex-col items-center justify-center p-4 text-center text-white">
                 <h2 className="font-serif text-[18px] lg:text-[22px] uppercase drop-shadow-md">
@@ -235,7 +236,7 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
             
             {/* Thumbnail 2 */}
             <Link href="/kham-pha/cam-nang" className="relative flex-1 group overflow-hidden cursor-pointer">
-              <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=400&h=500&auto=format&fit=crop" alt="Cẩm nang phối đồ" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+              <img src={menuBanners?.lookbook || "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=400&h=500&auto=format&fit=crop"} alt="Cẩm nang phối đồ" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
               <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors duration-500"></div>
               <div className="absolute inset-0 flex flex-col items-center justify-center p-4 text-center text-white">
                 <h2 className="font-serif text-[18px] lg:text-[22px] uppercase drop-shadow-md">

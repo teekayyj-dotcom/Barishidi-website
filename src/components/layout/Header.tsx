@@ -39,9 +39,10 @@ interface HeaderProps {
   categories?: CategoryData[];
   posts?: PostData[];
   initialCategoryProducts?: Record<string, any[]>;
+  menuBanners?: { sale: string | null, lookbook: string | null };
 }
 
-export function Header({ transparentOnTop = true, categories = [], posts = [], initialCategoryProducts = {} }: HeaderProps) {
+export function Header({ transparentOnTop = true, categories = [], posts = [], initialCategoryProducts = {}, menuBanners }: HeaderProps) {
   const pathname = usePathname();
   const isHomePage = pathname === '/';
   const isCategoryPage = pathname.startsWith('/collections/') && pathname !== '/collections';
@@ -311,6 +312,7 @@ export function Header({ transparentOnTop = true, categories = [], posts = [], i
           posts={posts}
           hoveredSlug={hoveredMenu?.slug}
           initialCategoryProducts={initialCategoryProducts}
+          menuBanners={menuBanners}
           onClick={() => setHoveredMenu(null)}
         />
       </header>

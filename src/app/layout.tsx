@@ -33,10 +33,11 @@ export default async function RootLayout({
 
   // Tải trước (pre-fetch) sản phẩm của TẤT CẢ danh mục ngay từ server (tối ưu tốc độ 0s delay cho Mega Menu)
   let initialCategoryProducts: Record<string, any[]> = {};
+  let menuBanners = { sale: null as string | null, lookbook: null as string | null };
   
   try {
     // Dùng import động hoặc lấy từ api.ts để gọi hàm
-    const { getProductsForMultipleCategories, getProducts } = await import('@/lib/api');
+    const { getProductsForMultipleCategories, getProducts, getLookbooks } = await import('@/lib/api');
     
     // Lấy tất cả slug của danh mục
     const allSlugs = categories.map(c => c.slug);
@@ -52,6 +53,17 @@ export default async function RootLayout({
       slug: p.href.replace('/product/', ''),
       image: { sourceUrl: p.image }
     }));
+
+    // Lấy ảnh banner cho MegaMenu
+    const saleCat = categories.find(c => c.slug === 'sale');
+    const lookbooks = await getLookbooks();
+    const latestLookbook = lookbooks[0];
+    
+    menuBanners.sale = saleCat?.imageUrl || null;
+    menuBanners.lookbook = latestLookbook?.featuredImage?.node?.sourceUrl 
+      || latestLookbook?.lookbookFields?.nhThumbnailDC?.node?.sourceUrl 
+      || null;
+
   } catch (error) {
     // Bỏ qua lỗi để không làm hỏng trang
     console.error("Failed to prefetch multiple categories:", error);
@@ -65,7 +77,7 @@ export default async function RootLayout({
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <AppProviders>
           <SmoothScroll>
-            <Header categories={categories} posts={posts.slice(0, 4)} initialCategoryProducts={initialCategoryProducts} />
+            <Header categories={categories} posts={posts.slice(0, 4)} initialCategoryProducts={initialCategoryProducts} menuBanners={menuBanners} />
             <main className="flex-1">{children}</main>
             <Footer />
           </SmoothScroll>
