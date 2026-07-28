@@ -17,7 +17,10 @@ interface MegaMenuProps {
 
 export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], posts = [], hoveredSlug, initialCategoryProducts = {}, onClick }: MegaMenuProps) {
   const [hoveredSubSlug, setHoveredSubSlug] = useState<string | null>(null);
-  const [categoryProducts, setCategoryProducts] = useState<Record<string, any[]>>(initialCategoryProducts);
+  const [fetchedProducts, setFetchedProducts] = useState<Record<string, any[]>>({});
+
+  // Luôn gộp data từ server (initialCategoryProducts) và data fetch thêm ở client
+  const categoryProducts = { ...initialCategoryProducts, ...fetchedProducts };
 
   // Reset hoveredSubSlug when menu closes
   useEffect(() => {
@@ -46,20 +49,20 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
     }
     
     slugsToFetch.forEach(slug => {
-      setCategoryProducts(prev => {
+      setFetchedProducts(prev => {
         // Nếu đã có data hoặc đang fetch (mảng rỗng) thì bỏ qua
-        if (prev[slug] !== undefined) return prev;
+        if (prev[slug] !== undefined || initialCategoryProducts[slug] !== undefined) return prev;
         
         // Fetch song song ngay lập tức
         getProductsByCategorySlugAction(slug).then(products => {
           if (products && products.length > 0) {
-            setCategoryProducts(current => ({ ...current, [slug]: products }));
+            setFetchedProducts(current => ({ ...current, [slug]: products }));
           }
         });
         return { ...prev, [slug]: [] };
       });
     });
-  }, [hoveredSlug, hoveredSubSlug, categories]);
+  }, [hoveredSlug, hoveredSubSlug, categories, initialCategoryProducts]);
 
   // 2. Background Pre-fetch (tải trước tuần tự sau khi web đã load xong 2s để không gây lag mượt mà)
   useEffect(() => {
@@ -74,8 +77,8 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
         
         // Kiểm tra xem đã fetch chưa (dùng callback để lấy state mới nhất)
         let alreadyFetched = false;
-        setCategoryProducts(prev => {
-          if (prev[slug] !== undefined) {
+        setFetchedProducts(prev => {
+          if (prev[slug] !== undefined || initialCategoryProducts[slug] !== undefined) {
             alreadyFetched = true;
             return prev;
           }
@@ -87,7 +90,7 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
         try {
           const products = await getProductsByCategorySlugAction(slug);
           if (products && products.length > 0 && isMounted) {
-            setCategoryProducts(prev => ({ ...prev, [slug]: products }));
+            setFetchedProducts(prev => ({ ...prev, [slug]: products }));
           }
         } catch (error) {
           // Ignore
