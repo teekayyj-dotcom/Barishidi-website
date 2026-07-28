@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useCart } from "@/context/CartContext";
 import { getProductsBySlugsAction } from "@/lib/actions";
+import { cn } from "@/lib/utils";
 
 export default function CheckoutPage() {
   const { cart, cartTotal, removeFromCart, updateQuantity } = useCart();
@@ -24,15 +25,22 @@ export default function CheckoutPage() {
       
       const slugs = cart.map(item => {
         // extract slug from href e.g., /product/ao-so-mi
+        if (!item.href) return '';
         const parts = item.href.split('/');
         return parts[parts.length - 1];
-      });
+      }).filter(Boolean);
+      
+      if (slugs.length === 0) {
+        setIsValidating(false);
+        return;
+      }
       
       try {
         const latestProducts = await getProductsBySlugsAction(slugs);
         const outOfStockIds: string[] = [];
         
         cart.forEach(cartItem => {
+          if (!cartItem.href) return;
           const parts = cartItem.href.split('/');
           const slug = parts[parts.length - 1];
           const latestData = latestProducts.find(p => p.slug === slug);
