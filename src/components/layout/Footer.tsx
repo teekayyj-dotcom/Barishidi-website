@@ -165,7 +165,7 @@ export function Footer() {
             Full Sitemap
           </Link>
         </div>
-        <p>© {new Date().getFullYear()} Barishidi Paris. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} Barishidi Paris.</p>
       </div>
     </footer>
   );
