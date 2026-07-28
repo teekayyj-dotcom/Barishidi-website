@@ -22,9 +22,7 @@ export default async function Home() {
   return (
     <main className="relative w-full">
       <HomeParallaxHandler />
-      <div className="sticky top-0 h-screen w-full z-0">
-        <HeroSection />
-      </div>
+      <HeroSection />
       
       <div className="relative z-10 bg-white">
         {sliderCollections.length > 0 && <CollectionSlider collections={sliderCollections} />}
