@@ -158,7 +158,7 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
               Khám phá theo danh mục
             </h3>
             <ul className="space-y-4">
-              <li>
+              <li onMouseEnter={() => setHoveredSubSlug(null)}>
                 <Link href={`/collections/${hoveredSlug}`} className="text-[14px] font-sans text-[var(--barishidi-text-secondary)] hover:text-[var(--barishidi-header-fg)] transition-colors">
                   Xem tất cả
                 </Link>
