@@ -105,13 +105,23 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
   }, [categories]);
 
   // Lọc lấy các danh mục con của mục đang được hover
-  const subCategories = categories.filter(c => c.parentSlug === hoveredSlug);
+  let subCategories = categories.filter(c => c.parentSlug === hoveredSlug);
+  
+  if (hoveredSlug === 'san-pham-moi') {
+    subCategories = [
+      { id: 'cat-giay', name: 'Giày', slug: 'giay' },
+      { id: 'cat-tui-xach', name: 'Túi xách, vali', slug: 'tui-xach-vali' },
+      { id: 'cat-ao', name: 'Áo', slug: 'ao' },
+      { id: 'cat-quan', name: 'Quần', slug: 'quan' },
+      { id: 'cat-phu-kien', name: 'Phụ kiện', slug: 'phu-kien' },
+    ] as CategoryData[];
+  }
   
   // Có hiển thị phần "Khám phá theo danh mục" hay không?
   const hasSubCategories = subCategories.length > 0;
 
   const displayImage = activeCategory?.imageUrl || "https://images.unsplash.com/photo-1594938298596-8809ff8f9a94?q=80&w=600&h=800&auto=format&fit=crop";
-  const displayName = activeCategory?.name || "Khám phá";
+  const displayName = activeCategory?.name || (hoveredSlug === 'san-pham-moi' ? "Sản phẩm mới" : "Khám phá");
 
   return (
     <div
@@ -164,7 +174,7 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
             </h3>
             <ul className="space-y-4">
               <li onMouseEnter={() => setHoveredSubSlug(null)}>
-                <Link href={`/collections/${hoveredSlug}`} className="text-[14px] font-sans text-[var(--barishidi-text-secondary)] hover:text-[var(--barishidi-header-fg)] transition-colors">
+                <Link href={hoveredSlug === 'san-pham-moi' ? '/collections' : `/collections/${hoveredSlug}`} className="text-[14px] font-sans text-[var(--barishidi-text-secondary)] hover:text-[var(--barishidi-header-fg)] transition-colors">
                   Xem tất cả
                 </Link>
               </li>
