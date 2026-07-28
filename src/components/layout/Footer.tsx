@@ -133,28 +133,32 @@ export function Footer() {
             ))}
           </div>
 
-          {/* Right side — Theo dõi chúng tôi (featured section like newsletter) */}
+          {/* Right side — Newsletter */}
           <div className="col-span-5 lg:pl-8">
             <h4 className="text-[16px] md:text-[18px] font-serif tracking-[0.04em] text-[#fffaf2] mb-3">
-              Theo dõi chúng tôi
+              Đăng ký nhận tin
             </h4>
             <p className="text-[12px] tracking-[0.02em] text-[#a3a3a3] mb-6 leading-relaxed">
-              Cập nhật những bộ sưu tập mới nhất, câu chuyện thương hiệu và ưu đãi độc quyền từ Barishidi Paris.
+              Cập nhật bộ sưu tập mới nhất, câu chuyện thương hiệu và ưu đãi độc quyền từ Barishidi Paris.
             </p>
-            <div className="flex items-center gap-6">
-              {SOCIAL_LINKS.map((social) => (
-                <Link
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-[#a3a3a3] hover:text-white transition-colors duration-300 group"
-                >
-                  <span className="group-hover:scale-110 transition-transform duration-300">{social.icon}</span>
-                  <span className="text-[11px] tracking-[0.08em] uppercase">{social.label}</span>
-                </Link>
-              ))}
-            </div>
+            <form
+              onSubmit={(e) => { e.preventDefault(); }}
+              className="flex items-stretch gap-0"
+            >
+              <div className="relative flex-1">
+                <input
+                  type="email"
+                  placeholder="Nhập email của bạn"
+                  className="w-full h-[44px] bg-transparent border border-[#444] px-4 text-[12px] tracking-[0.04em] text-[#fffaf2] placeholder:text-[#666] focus:outline-none focus:border-[#a3a3a3] transition-colors duration-300"
+                />
+              </div>
+              <button
+                type="submit"
+                className="h-[44px] px-6 bg-[#9B7A3D] text-[#fffaf2] text-[11px] tracking-[0.15em] uppercase font-medium hover:bg-[#b08d4a] transition-colors duration-300 whitespace-nowrap"
+              >
+                Đăng ký
+              </button>
+            </form>
           </div>
         </div>
 
