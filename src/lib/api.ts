@@ -167,6 +167,42 @@ export async function getProductsByCategorySlug(slug: string, first: number = 3)
   return data.products.nodes;
 }
 
+// Lấy sản phẩm theo mảng slug (cho Cẩm nang phối đồ)
+export async function getProductsBySlugs(slugs: string[], first: number = 20): Promise<any[]> {
+  const query = `
+    query GetProductsBySlugs($slugs: [String], $first: Int) {
+      products(first: $first, where: { slugIn: $slugs }) {
+        nodes {
+          databaseId
+          name
+          slug
+          image {
+            sourceUrl
+          }
+          ... on SimpleProduct {
+            price
+          }
+          ... on VariableProduct {
+            price
+          }
+        }
+      }
+    }
+  `;
+  
+  const data = await fetchGraphQL(query, { slugs, first });
+  if (!data?.products?.nodes) return [];
+  
+  // Format the price field similarly to getProducts()
+  return data.products.nodes.map((node: any) => {
+    const rawPrice = node.price ? node.price.replace(/&nbsp;/g, ' ') : "Liên hệ";
+    return {
+      ...node,
+      price: rawPrice
+    };
+  });
+}
+
 // 2.5. Lấy sản phẩm nổi bật (Featured/Starred)
 const GET_FEATURED_PRODUCTS_QUERY = `
   query GetFeaturedProducts {

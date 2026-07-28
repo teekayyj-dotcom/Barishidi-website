@@ -1,0 +1,134 @@
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { getStyleGuideById, getAllStyleGuides } from "@/lib/style-guides";
+import { getProductsBySlugs } from "@/lib/api";
+import { ArrowLeft } from "lucide-react";
+
+export async function generateStaticParams() {
+  const guides = getAllStyleGuides();
+  return guides.map((guide) => ({
+    id: guide.id,
+  }));
+}
+
+export default async function StyleGuideDetailPage({ params }: { params: { id: string } }) {
+  const guide = getStyleGuideById(params.id);
+  
+  if (!guide) {
+    notFound();
+  }
+
+  // Lấy danh sách sản phẩm thật từ WordPress thông qua slug
+  const products = await getProductsBySlugs(guide.productSlugs);
+  
+  // Các bộ sưu tập khác
+  const otherGuides = getAllStyleGuides().filter(g => g.id !== guide.id).slice(0, 3);
+
+  return (
+    <main className="min-h-screen bg-white">
+      {/* Nửa trên: 2 Cột */}
+      <div className="flex flex-col lg:flex-row min-h-[calc(100vh-80px)]">
+        
+        {/* Cột trái: Thông tin và Sản phẩm */}
+        <div className="w-full lg:w-1/2 flex flex-col justify-center px-6 md:px-16 lg:px-24 py-16 lg:py-24 order-2 lg:order-1 border-r border-gray-100 bg-[#fafafa] lg:bg-white">
+          <Link href="/kham-pha/cam-nang" className="inline-flex items-center text-sm font-sans text-gray-500 hover:text-gray-900 transition-colors mb-12">
+            <ArrowLeft className="w-4 h-4 mr-2" />
+            Trở lại Lookbook
+          </Link>
+
+          <span className="text-[11px] uppercase tracking-[0.2em] text-gray-500 mb-6 block">/ Bộ trang phục /</span>
+          <h1 className="font-serif text-3xl md:text-4xl lg:text-5xl text-gray-900 leading-[1.2] mb-6">
+            {guide.title}
+          </h1>
+          <p className="text-[15px] text-gray-600 leading-relaxed mb-12 max-w-lg">
+            {guide.description}
+          </p>
+
+          <div className="w-full h-[1px] bg-gray-200 mb-12"></div>
+
+          <h3 className="text-[11px] uppercase tracking-[0.2em] text-gray-900 mb-8 font-medium">Sản phẩm trong bộ trang phục</h3>
+          
+          <div className="space-y-6">
+            {products.length > 0 ? (
+              products.map((product) => (
+                <Link 
+                  key={product.databaseId} 
+                  href={`/product/${product.slug}`}
+                  className="flex items-center gap-6 group p-4 -ml-4 hover:bg-gray-50 transition-colors rounded-lg"
+                >
+                  <div className="w-24 h-32 relative bg-gray-100 flex-shrink-0 overflow-hidden">
+                    <Image
+                      src={product.image?.sourceUrl || "https://images.unsplash.com/photo-1593030761757-71fae4630b14?q=80&w=200&h=250&auto=format&fit=crop"}
+                      alt={product.name}
+                      fill
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </div>
+                  <div className="flex flex-col">
+                    <h4 className="font-sans text-base text-gray-900 mb-2 group-hover:text-black transition-colors line-clamp-2">
+                      {product.name}
+                    </h4>
+                    <p className="text-[14px] text-gray-500 font-medium">
+                      {product.price}
+                    </p>
+                    <span className="text-[11px] uppercase tracking-[0.1em] text-gray-400 mt-4 border-b border-transparent group-hover:border-gray-900 group-hover:text-gray-900 w-fit pb-0.5 transition-all">
+                      Xem chi tiết
+                    </span>
+                  </div>
+                </Link>
+              ))
+            ) : (
+              <p className="text-gray-500 text-sm">Hiện chưa có sản phẩm nào cho bộ trang phục này.</p>
+            )}
+          </div>
+        </div>
+
+        {/* Cột phải: Hình ảnh mẫu */}
+        <div className="w-full lg:w-1/2 relative min-h-[60vh] lg:min-h-full order-1 lg:order-2">
+          <Image
+            src={guide.imageUrl}
+            alt={guide.title}
+            fill
+            className="object-cover object-center"
+            priority
+          />
+        </div>
+      </div>
+
+      {/* Phần dưới: Gợi ý khác */}
+      <div className="max-w-[1400px] mx-auto px-6 md:px-12 lg:px-20 py-24 md:py-32">
+        <div className="flex items-center justify-between mb-12">
+          <h2 className="font-serif text-2xl md:text-3xl text-gray-900">Gợi ý khác</h2>
+          <Link href="/kham-pha/cam-nang" className="text-[11px] uppercase tracking-[0.1em] text-gray-500 hover:text-gray-900 border-b border-gray-300 hover:border-gray-900 pb-1 transition-all">
+            Xem tất cả
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {otherGuides.map((other) => (
+            <Link 
+              key={other.id} 
+              href={`/kham-pha/cam-nang/${other.id}`}
+              className="group flex flex-col cursor-pointer"
+            >
+              <div className="relative overflow-hidden bg-gray-100 aspect-[3/4] mb-6">
+                <Image
+                  src={other.thumbnailUrl}
+                  alt={other.title}
+                  fill
+                  className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
+                />
+              </div>
+              <div className="flex flex-col items-center text-center">
+                <h3 className="font-serif text-lg md:text-xl text-gray-900 mb-2 group-hover:text-black transition-colors">
+                  {other.title}
+                </h3>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </main>
+  );
+}
