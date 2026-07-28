@@ -47,8 +47,16 @@ export function ProductGallery({ images }: ProductGalleryProps) {
       </div>
 
       <div 
-        className="relative w-full flex-1 aspect-square md:aspect-[3/4] lg:aspect-[2/3] max-h-[85vh] bg-[#f5f5f5] overflow-hidden cursor-crosshair"
-        onMouseEnter={() => setIsZoomed(true)}
+        className={cn(
+          "relative w-full flex-1 aspect-square md:aspect-[3/4] lg:aspect-[2/3] max-h-[85vh] bg-[#f5f5f5] overflow-hidden",
+          isZoomed ? "cursor-zoom-out" : "cursor-zoom-in"
+        )}
+        onClick={(e) => {
+          setIsZoomed(!isZoomed);
+          if (!isZoomed) {
+            handleMouseMove(e);
+          }
+        }}
         onMouseLeave={() => setIsZoomed(false)}
         onMouseMove={handleMouseMove}
       >
