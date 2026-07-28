@@ -26,7 +26,9 @@ export default async function Home() {
       
       <div className="relative z-10 bg-white">
         {sliderCollections.length > 0 && <CollectionSlider collections={sliderCollections} />}
-        {products.length > 0 && <ProductCarousel products={products} />}
+        {products.filter(p => p.stockStatus !== 'OUT_OF_STOCK').length > 0 && (
+          <ProductCarousel products={products.filter(p => p.stockStatus !== 'OUT_OF_STOCK')} />
+        )}
         <ServicesSection />
       </div>
     </main>
