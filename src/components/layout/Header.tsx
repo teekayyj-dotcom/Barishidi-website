@@ -272,6 +272,7 @@ export function Header({ transparentOnTop = true, categories = [], posts = [], i
               href={link.href}
               onMouseEnter={() => handleMouseEnter(link)}
               onMouseLeave={handleMouseLeave}
+              onClick={() => setHoveredMenu(null)}
               className={cn(
                 "text-[13px] tracking-widest font-sans transition-colors duration-700 hover:duration-150 pb-3 border-b-2",
                 isTransparent
