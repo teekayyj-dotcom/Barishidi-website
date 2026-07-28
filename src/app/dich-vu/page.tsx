@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { MapSection } from "@/components/services/MapSection";
+import { DirectContactSection } from "@/components/services/DirectContactSection";
 import { getShowrooms } from "@/lib/api";
 
 export default async function ServicesPage() {
@@ -29,6 +30,8 @@ export default async function ServicesPage() {
       </div>
 
       <MapSection showrooms={showrooms} />
+      
+      <DirectContactSection />
     </main>
   );
 }
