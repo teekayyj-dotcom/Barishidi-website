@@ -38,7 +38,7 @@ const SERVICES: ServiceCard[] = [
 
 export function ServicesSection() {
   return (
-    <section id="services-section" className="berluti-section-spacing bg-[#1A1A1A] text-secondary-foreground">
+    <section id="services-section" className="berluti-section-spacing bg-[#171717] text-secondary-foreground">
       <div className="text-center mb-12 md:mb-16 px-6">
         <h2 className="font-serif text-2xl md:text-3xl lg:text-4xl font-light tracking-[0.03em]">
           Barishidi at your Service
@@ -49,9 +49,9 @@ export function ServicesSection() {
         {SERVICES.map((service) => (
           <div
             key={service.title}
-            className="bg-[#1A1A1A] flex flex-col items-center text-center px-8 py-12 md:py-16"
+            className="bg-[#171717] flex flex-col items-center text-center px-8 py-12 md:py-16"
           >
-            <div className="mb-6 text-accent">{service.icon}</div>
+            <div className="mb-6 text-white">{service.icon}</div>
             <h3 className="text-[12px] tracking-[0.15em] uppercase font-medium mb-4">
               {service.title}
             </h3>
