@@ -28,7 +28,7 @@ export function MapSection({ showrooms = [] }: MapSectionProps) {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24">
         
         {/* Left Column: Map */}
-        <div className="lg:col-span-7 relative h-[500px] lg:h-[600px] bg-[#f8f8f8] flex items-center justify-center overflow-hidden">
+        <div className="order-2 lg:order-1 lg:col-span-7 relative h-[500px] lg:h-[600px] bg-[#f8f8f8] flex items-center justify-center overflow-hidden">
            <iframe 
              src={getMapUrl(selectedShowroom.address)}
              width="100%" 
@@ -49,7 +49,7 @@ export function MapSection({ showrooms = [] }: MapSectionProps) {
         </div>
 
         {/* Right Column: Booking Form */}
-        <div className="flex flex-col justify-center lg:col-span-5">
+        <div className="order-1 lg:order-2 flex flex-col justify-center lg:col-span-5">
           <span className="text-[11px] uppercase tracking-[0.2em] text-gray-500 mb-6 block">/ Liên hệ /</span>
           <h2 className="text-3xl md:text-4xl font-serif text-gray-900 leading-[1.3] mb-8">
             Đặt lịch tư vấn
