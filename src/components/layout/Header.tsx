@@ -299,6 +299,7 @@ export function Header({ transparentOnTop = true, categories = [], posts = [], i
           posts={posts}
           hoveredSlug={hoveredMenu?.slug}
           initialCategoryProducts={initialCategoryProducts}
+          onClick={() => setHoveredMenu(null)}
         />
       </header>
 

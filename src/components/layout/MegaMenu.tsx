@@ -12,9 +12,10 @@ interface MegaMenuProps {
   posts?: PostData[];
   hoveredSlug?: string;
   initialCategoryProducts?: Record<string, any[]>;
+  onClick?: () => void;
 }
 
-export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], posts = [], hoveredSlug, initialCategoryProducts = {} }: MegaMenuProps) {
+export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], posts = [], hoveredSlug, initialCategoryProducts = {}, onClick }: MegaMenuProps) {
   const [hoveredSubSlug, setHoveredSubSlug] = useState<string | null>(null);
   const [categoryProducts, setCategoryProducts] = useState<Record<string, any[]>>(initialCategoryProducts);
 
@@ -113,6 +114,7 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
     <div
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
+      onClick={onClick}
       className={cn(
         "absolute left-0 top-full w-full bg-[var(--barishidi-header-bg)] shadow-xl transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] origin-top grid",
         isOpen 
