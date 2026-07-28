@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { CategoryData, PostData } from "@/lib/api";
+import { getProductsByCategorySlugAction } from "@/lib/actions";
 import { useState, useEffect } from "react";
 
 interface MegaMenuProps {
@@ -14,6 +15,7 @@ interface MegaMenuProps {
 
 export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], posts = [], hoveredSlug }: MegaMenuProps) {
   const [hoveredSubSlug, setHoveredSubSlug] = useState<string | null>(null);
+  const [categoryProducts, setCategoryProducts] = useState<Record<string, any[]>>({});
 
   // Reset hoveredSubSlug when menu closes
   useEffect(() => {
@@ -22,16 +24,31 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
     }
   }, [isOpen]);
 
+  // Xác định danh mục đang được active để hiển thị ảnh bên phải
+  const activeCategory = hoveredSubSlug 
+    ? categories.find(c => c.slug === hoveredSubSlug) 
+    : categories.find(c => c.slug === hoveredSlug);
+
+  // Fetch products for the active category
+  useEffect(() => {
+    if (!activeCategory?.slug) return;
+    const slug = activeCategory.slug;
+    
+    if (!categoryProducts[slug]) {
+      setCategoryProducts(prev => ({ ...prev, [slug]: [] }));
+      getProductsByCategorySlugAction(slug).then(products => {
+        if (products && products.length > 0) {
+          setCategoryProducts(prev => ({ ...prev, [slug]: products }));
+        }
+      });
+    }
+  }, [activeCategory?.slug, categoryProducts]);
+
   // Lọc lấy các danh mục con của mục đang được hover
   const subCategories = categories.filter(c => c.parentSlug === hoveredSlug);
   
   // Có hiển thị phần "Khám phá theo danh mục" hay không?
   const hasSubCategories = subCategories.length > 0;
-
-  // Xác định danh mục đang được active để hiển thị ảnh bên phải
-  const activeCategory = hoveredSubSlug 
-    ? categories.find(c => c.slug === hoveredSubSlug) 
-    : categories.find(c => c.slug === hoveredSlug);
 
   const displayImage = activeCategory?.imageUrl || "https://images.unsplash.com/photo-1594938298596-8809ff8f9a94?q=80&w=600&h=800&auto=format&fit=crop";
   const displayName = activeCategory?.name || "Khám phá";
@@ -109,44 +126,36 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
               Sản phẩm mới nhất
             </h3>
             <div className="space-y-6">
-              {/* Product 1 */}
-              <div className="flex gap-4 group">
-                <div className="w-[80px] h-[100px] bg-gray-200 overflow-hidden flex-shrink-0">
-                  <img src="https://images.unsplash.com/photo-1593030761757-71fae4630b14?q=80&w=200&h=250&auto=format&fit=crop" alt="Product" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              {(categoryProducts[activeCategory?.slug || ""]?.length > 0 
+                ? categoryProducts[activeCategory!.slug] 
+                : [
+                    { isFallback: true, title: `Áo Polo ${activeCategory?.name || "Premium"}\nHọa tiết`, img: "https://images.unsplash.com/photo-1593030761757-71fae4630b14?q=80&w=200&h=250&auto=format&fit=crop" },
+                    { isFallback: true, title: `Áo Sơ Mi ${activeCategory?.name || "Lụa"}\nDài tay`, img: "https://images.unsplash.com/photo-1598808503746-f34c53b93f3e?q=80&w=200&h=250&auto=format&fit=crop" },
+                    { isFallback: true, title: `Quần ${activeCategory?.name || "Tây"}\nCao cấp`, img: "https://images.unsplash.com/photo-1578932750294-f5075e85f44a?q=80&w=200&h=250&auto=format&fit=crop" }
+                  ]
+              ).slice(0, 3).map((product: any, idx: number) => (
+                <div key={product.databaseId || idx} className="flex gap-4 group">
+                  <div className="w-[80px] h-[100px] bg-gray-200 overflow-hidden flex-shrink-0">
+                    <img 
+                      src={product.isFallback ? product.img : (product.image?.sourceUrl || "https://images.unsplash.com/photo-1593030761757-71fae4630b14?q=80&w=200&h=250&auto=format&fit=crop")} 
+                      alt={product.name || product.title} 
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+                    />
+                  </div>
+                  <div className="flex flex-col justify-center">
+                    <span className="text-[14px] font-sans text-[var(--barishidi-header-fg)] mb-2 line-clamp-2">
+                      {product.isFallback ? (
+                        product.title.split('\n').map((line: string, i: number) => <span key={i}>{line}<br/></span>)
+                      ) : (
+                        product.name
+                      )}
+                    </span>
+                    <Link href={product.isFallback ? "/collections" : `/product/${product.slug}`} className="text-[11px] font-sans text-[var(--barishidi-text-secondary)] uppercase tracking-wider border-b border-[#e5e5e5] hover:border-[var(--barishidi-header-fg)] hover:text-[var(--barishidi-header-fg)] transition-all inline-block w-fit pb-0.5">
+                      Khám phá thêm
+                    </Link>
+                  </div>
                 </div>
-                <div className="flex flex-col justify-center">
-                  <span className="text-[14px] font-sans text-[var(--barishidi-header-fg)] mb-2 line-clamp-2">Áo Polo {activeCategory?.name || "Premium"}<br/>Họa tiết</span>
-                  <Link href="/collections" className="text-[11px] font-sans text-[var(--barishidi-text-secondary)] uppercase tracking-wider border-b border-[#e5e5e5] hover:border-[var(--barishidi-header-fg)] hover:text-[var(--barishidi-header-fg)] transition-all inline-block w-fit pb-0.5">
-                    Khám phá thêm
-                  </Link>
-                </div>
-              </div>
-              
-              {/* Product 2 */}
-              <div className="flex gap-4 group">
-                <div className="w-[80px] h-[100px] bg-gray-200 overflow-hidden flex-shrink-0">
-                  <img src="https://images.unsplash.com/photo-1598808503746-f34c53b93f3e?q=80&w=200&h=250&auto=format&fit=crop" alt="Product" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                </div>
-                <div className="flex flex-col justify-center">
-                  <span className="text-[14px] font-sans text-[var(--barishidi-header-fg)] mb-2 line-clamp-2">Áo Sơ Mi {activeCategory?.name || "Lụa"}<br/>Dài tay</span>
-                  <Link href="/collections" className="text-[11px] font-sans text-[var(--barishidi-text-secondary)] uppercase tracking-wider border-b border-[#e5e5e5] hover:border-[var(--barishidi-header-fg)] hover:text-[var(--barishidi-header-fg)] transition-all inline-block w-fit pb-0.5">
-                    Khám phá thêm
-                  </Link>
-                </div>
-              </div>
-
-              {/* Product 3 */}
-              <div className="flex gap-4 group">
-                <div className="w-[80px] h-[100px] bg-gray-200 overflow-hidden flex-shrink-0">
-                  <img src="https://images.unsplash.com/photo-1578932750294-f5075e85f44a?q=80&w=200&h=250&auto=format&fit=crop" alt="Product" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                </div>
-                <div className="flex flex-col justify-center">
-                  <span className="text-[14px] font-sans text-[var(--barishidi-header-fg)] mb-2 line-clamp-2">Quần {activeCategory?.name || "Tây"}<br/>Cao cấp</span>
-                  <Link href="/collections" className="text-[11px] font-sans text-[var(--barishidi-text-secondary)] uppercase tracking-wider border-b border-[#e5e5e5] hover:border-[var(--barishidi-header-fg)] hover:text-[var(--barishidi-header-fg)] transition-all inline-block w-fit pb-0.5">
-                    Khám phá thêm
-                  </Link>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
   

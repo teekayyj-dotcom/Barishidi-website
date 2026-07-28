@@ -145,6 +145,28 @@ export async function getAllProductIds(): Promise<string[]> {
   return data.products.nodes.map((node: any) => node.databaseId?.toString()).filter(Boolean);
 }
 
+// Lấy sản phẩm theo danh mục
+export async function getProductsByCategorySlug(slug: string, first: number = 3): Promise<any[]> {
+  const query = `
+    query GetProductsByCategory($slug: [String], $first: Int) {
+      products(first: $first, where: { categoryIn: $slug }) {
+        nodes {
+          databaseId
+          name
+          slug
+          image {
+            sourceUrl
+          }
+        }
+      }
+    }
+  `;
+  
+  const data = await fetchGraphQL(query, { slug: [slug], first });
+  if (!data?.products?.nodes) return [];
+  return data.products.nodes;
+}
+
 // 2.5. Lấy sản phẩm nổi bật (Featured/Starred)
 const GET_FEATURED_PRODUCTS_QUERY = `
   query GetFeaturedProducts {
