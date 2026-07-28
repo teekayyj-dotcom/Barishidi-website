@@ -123,13 +123,10 @@ export function Header({ transparentOnTop = true, categories = [], posts = [], i
             
             setHeaderState((prevState) => {
               if (isScrollingDown) {
-                // Scrolling DOWN: Keep it 'top' so it naturally scrolls away if we were already at the top
-                if (prevState === 'top' && currentScrollY <= 120) return 'top';
+                // Keep header visible at the very top
+                if (currentScrollY <= 100) return 'top';
                 
-                // If we scroll down past 120px from 'top', hide instantly to avoid jumping
-                if (prevState === 'top') return 'hidden-instant';
-                
-                // If we scroll down from sticky header, animate it out
+                // Animate out smoothly when scrolling down past 100px
                 return 'hidden-animated';
               } else {
                 // Scrolling UP: Always show the sticky header if we are not at the absolute top
