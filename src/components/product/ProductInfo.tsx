@@ -94,10 +94,20 @@ export function ProductInfo({ product, title, price, description }: ProductInfoP
 
         {/* Add to Cart */}
         <button 
-          onClick={() => addToCart(product)}
-          className="w-full h-16 bg-black text-white uppercase tracking-[0.2em] font-medium text-[13px] hover:bg-[#101826] transition-colors mb-5"
+          onClick={() => {
+            if (product.stockStatus !== 'OUT_OF_STOCK') {
+              addToCart(product);
+            }
+          }}
+          disabled={product.stockStatus === 'OUT_OF_STOCK'}
+          className={cn(
+            "w-full h-16 text-white uppercase tracking-[0.2em] font-medium text-[13px] transition-colors mb-5",
+            product.stockStatus === 'OUT_OF_STOCK'
+              ? "bg-gray-400 cursor-not-allowed"
+              : "bg-black hover:bg-[#101826]"
+          )}
         >
-          Add to Cart
+          {product.stockStatus === 'OUT_OF_STOCK' ? "Hết hàng" : "Thêm vào giỏ"}
         </button>
 
         {/* Shipping info */}

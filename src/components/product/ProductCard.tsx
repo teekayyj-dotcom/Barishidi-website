@@ -17,6 +17,7 @@ export interface Product {
   image: string;
   href: string;
   colors?: ProductColor[];
+  stockStatus?: string;
 }
 
 interface ProductCardProps {
@@ -45,10 +46,17 @@ export function ProductCard({ product, className }: ProductCardProps) {
           className="object-cover p-0 transition-transform duration-500 group-hover:scale-105"
           sizes="(max-width: 768px) 100vw, 300px"
         />
+        {/* Out of Stock Badge */}
+        {product.stockStatus === 'OUT_OF_STOCK' && (
+          <div className="absolute top-3 left-3 bg-white/90 px-3 py-1.5 text-[10px] uppercase tracking-widest font-medium text-black z-10 border border-gray-100 shadow-sm">
+            Hết hàng
+          </div>
+        )}
+
         {/* Wishlist Icon */}
         <button
           className={cn(
-            "absolute top-3 right-3 p-2 bg-white/80 rounded-full transition-all",
+            "absolute top-3 right-3 p-2 bg-white/80 rounded-full transition-all z-10",
             isWishlisted ? "opacity-100 text-red-500" : "opacity-0 group-hover:opacity-100 text-gray-500 hover:text-red-500"
           )}
           aria-label={`Add ${product.name} to wishlist`}
@@ -71,16 +79,24 @@ export function ProductCard({ product, className }: ProductCardProps) {
         </button>
 
         {/* Add to Cart Button (Hover) */}
-        <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300">
+        <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300 z-10">
           <button
             onClick={(e) => {
               e.preventDefault();
               e.stopPropagation();
-              addToCart(product);
+              if (product.stockStatus !== 'OUT_OF_STOCK') {
+                addToCart(product);
+              }
             }}
-            className="w-full bg-black text-white text-[11px] uppercase tracking-widest py-3 font-medium hover:bg-[#101826] transition-colors shadow-lg"
+            disabled={product.stockStatus === 'OUT_OF_STOCK'}
+            className={cn(
+              "w-full text-white text-[11px] uppercase tracking-widest py-3 font-medium transition-colors shadow-lg",
+              product.stockStatus === 'OUT_OF_STOCK'
+                ? "bg-gray-400 cursor-not-allowed text-gray-200"
+                : "bg-black hover:bg-[#101826]"
+            )}
           >
-            Thêm vào giỏ
+            {product.stockStatus === 'OUT_OF_STOCK' ? 'Hết hàng' : 'Thêm vào giỏ'}
           </button>
         </div>
       </div>

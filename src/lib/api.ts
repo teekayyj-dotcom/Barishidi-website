@@ -62,6 +62,7 @@ const GET_PRODUCTS_QUERY = `
     products(first: 20) {
       nodes {
         databaseId
+        stockStatus
         name
         slug
         image {
@@ -86,6 +87,9 @@ const GET_PRODUCTS_QUERY = `
                   }
                 }
               }
+              ... on LocalProductAttribute {
+                options
+              }
             }
           }
         }
@@ -96,9 +100,12 @@ const GET_PRODUCTS_QUERY = `
 
 function extractAttributeTerms(node: any, slugs: string[]): string {
   if (!node.attributes?.nodes) return "";
-  const attr = node.attributes.nodes.find((a: any) => slugs.includes(a.name));
+  const attr = node.attributes.nodes.find((a: any) => slugs.includes(a.name) || slugs.includes(a.name.toLowerCase()));
   if (attr?.terms?.nodes?.length > 0) {
     return attr.terms.nodes.map((t: any) => t.name).join(", ");
+  }
+  if (attr?.options?.length > 0) {
+    return attr.options.join(", ");
   }
   return "";
 }
@@ -125,6 +132,7 @@ export async function getProducts(): Promise<Product[]> {
       image: node.image?.sourceUrl || "/images/hero-banner.png", 
       href: `/product/${node.slug}`,
       colors,
+      stockStatus: node.stockStatus,
     };
   });
 }
@@ -153,6 +161,7 @@ export async function getProductsByCategorySlug(slug: string, first: number = 3)
       products(first: $first, where: { categoryIn: $slug }) {
         nodes {
           databaseId
+          stockStatus
           name
           slug
           image {
@@ -180,6 +189,7 @@ export async function getProductsForMultipleCategories(slugs: string[], first: n
       ${aliasName}: products(first: ${first}, where: { categoryIn: ["${slug}"] }) {
         nodes {
           databaseId
+          stockStatus
           name
           slug
           image {
@@ -218,6 +228,7 @@ export async function getProductsBySlugs(slugs: string[], first: number = 20): P
       products(first: $first, where: { slugIn: $slugs }) {
         nodes {
           databaseId
+          stockStatus
           name
           slug
           image {
@@ -325,6 +336,7 @@ const GET_FEATURED_PRODUCTS_QUERY = `
     products(where: { featured: true }, first: 2) {
       nodes {
         databaseId
+        stockStatus
         name
         slug
         image {
@@ -348,6 +360,9 @@ const GET_FEATURED_PRODUCTS_QUERY = `
                     description
                   }
                 }
+              }
+              ... on LocalProductAttribute {
+                options
               }
             }
           }
@@ -375,6 +390,7 @@ export async function getFeaturedProducts(): Promise<Product[]> {
       image: node.image?.sourceUrl || "/images/hero-banner.png", 
       href: `/product/${node.slug}`,
       colors,
+      stockStatus: node.stockStatus,
     };
   });
 }
@@ -384,6 +400,7 @@ const GET_PRODUCT_BY_ID = `
   query GetProductById($id: ID!) {
     product(id: $id, idType: SLUG) {
       databaseId
+      stockStatus
       name
       sku
       slug
@@ -407,14 +424,17 @@ const GET_PRODUCT_BY_ID = `
           nodes {
             name
             ... on GlobalProductAttribute {
-              terms {
-                nodes {
-                  name
-                  slug
-                  description
+                terms {
+                  nodes {
+                    name
+                    slug
+                    description
+                  }
                 }
               }
-            }
+              ... on LocalProductAttribute {
+                options
+              }
           }
         }
       }
@@ -501,6 +521,7 @@ export async function getProductById(id: string): Promise<ProductDetail | null> 
   return {
     id: node.databaseId?.toString(),
     name: node.name,
+    sku: node.sku,
     material: material,
     price: rawPrice,
     image: mainImage,
@@ -509,11 +530,11 @@ export async function getProductById(id: string): Promise<ProductDetail | null> 
     gallery: [mainImage, ...gallery], 
     sizes,
     colors,
+    stockStatus: node.stockStatus,
     productMaterial: node.productExtraInfo?.productMaterial,
     productCare: node.productExtraInfo?.productCare,
     productReturn: node.productExtraInfo?.productReturn,
     productDetailInfo: node.productExtraInfo?.productDetail,
-    sku: node.sku,
   };
 }
 
@@ -540,6 +561,7 @@ const GET_PRODUCTS_BY_CATEGORY = `
     products(where: { categoryIn: [$categoryName] }, first: 20) {
       nodes {
         databaseId
+        stockStatus
         name
         slug
         image {
@@ -563,6 +585,9 @@ const GET_PRODUCTS_BY_CATEGORY = `
                     description
                   }
                 }
+              }
+              ... on LocalProductAttribute {
+                options
               }
             }
           }
@@ -594,6 +619,7 @@ export async function getProductsByCategory(categorySlug: string): Promise<Produ
       image: node.image?.sourceUrl || "/images/hero-banner.png", 
       href: `/product/${node.slug}`,
       colors,
+      stockStatus: node.stockStatus,
     };
   });
 }
@@ -604,6 +630,7 @@ const GET_ALL_CATEGORIES = `
     productCategories(first: 50, where: { hideEmpty: false }) {
       nodes {
         databaseId
+        stockStatus
         name
         slug
         description
@@ -681,6 +708,7 @@ const SEARCH_PRODUCTS_QUERY = `
     products(where: { search: $search }, first: 5) {
       nodes {
         databaseId
+        stockStatus
         name
         slug
         image {
