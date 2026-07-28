@@ -203,6 +203,77 @@ export async function getProductsBySlugs(slugs: string[], first: number = 20): P
   });
 }
 
+// --- Cẩm nang phối đồ (Lookbooks) ---
+export async function getLookbooks(): Promise<any[]> {
+  const query = `
+    query GetLookbooks {
+      lookbooks(first: 100) {
+        nodes {
+          title
+          slug
+          content
+          featuredImage {
+            node {
+              sourceUrl
+            }
+          }
+          lookbookFields {
+            nhThumbnailDC {
+              node {
+                sourceUrl
+              }
+            }
+            sNPhMTrongBTrangPhC {
+              nodes {
+                ... on Product {
+                  slug
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  `;
+  
+  const data = await fetchGraphQL(query);
+  return data?.lookbooks?.nodes || [];
+}
+
+export async function getLookbookBySlug(slug: string): Promise<any> {
+  const query = `
+    query GetLookbookBySlug($slug: ID!) {
+      lookbook(id: $slug, idType: SLUG) {
+        title
+        slug
+        content
+        featuredImage {
+          node {
+            sourceUrl
+          }
+        }
+        lookbookFields {
+          nhThumbnailDC {
+            node {
+              sourceUrl
+            }
+          }
+          sNPhMTrongBTrangPhC {
+            nodes {
+              ... on Product {
+                slug
+              }
+            }
+          }
+        }
+      }
+    }
+  `;
+  
+  const data = await fetchGraphQL(query, { slug });
+  return data?.lookbook;
+}
+
 // 2.5. Lấy sản phẩm nổi bật (Featured/Starred)
 const GET_FEATURED_PRODUCTS_QUERY = `
   query GetFeaturedProducts {

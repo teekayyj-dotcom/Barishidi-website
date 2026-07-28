@@ -1,14 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getAllStyleGuides } from "@/lib/style-guides";
+import { getLookbooks } from "@/lib/api";
 
 export const metadata = {
   title: "Cẩm nang phối đồ | Barishidi Paris",
   description: "Khám phá các bộ sưu tập và phong cách phối đồ đẳng cấp từ Barishidi Paris.",
 };
 
-export default function StyleGuideGalleryPage() {
-  const guides = getAllStyleGuides();
+export const revalidate = 60; // SSG revalidation
+
+export default async function StyleGuideGalleryPage() {
+  const guides = await getLookbooks();
 
   return (
     <main className="min-h-screen bg-white pt-24 pb-32">
@@ -28,13 +30,13 @@ export default function StyleGuideGalleryPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-10">
           {guides.map((guide) => (
             <Link 
-              key={guide.id} 
-              href={`/kham-pha/cam-nang/${guide.id}`}
+              key={guide.slug} 
+              href={`/kham-pha/cam-nang/${guide.slug}`}
               className="group flex flex-col cursor-pointer"
             >
               <div className="relative overflow-hidden bg-gray-100 aspect-[3/4]">
                 <Image
-                  src={guide.thumbnailUrl}
+                  src={guide.lookbookFields?.nhThumbnailDC?.node?.sourceUrl || "https://images.unsplash.com/photo-1594938298596-8809ff8f9a94?q=80&w=600&h=800&auto=format&fit=crop"}
                   alt={guide.title}
                   fill
                   className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"

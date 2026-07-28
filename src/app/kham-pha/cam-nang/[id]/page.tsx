@@ -1,29 +1,36 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getStyleGuideById, getAllStyleGuides } from "@/lib/style-guides";
-import { getProductsBySlugs } from "@/lib/api";
+import { getLookbookBySlug, getLookbooks, getProductsBySlugs } from "@/lib/api";
 import { ArrowLeft } from "lucide-react";
 
 export async function generateStaticParams() {
-  const guides = getAllStyleGuides();
+  const guides = await getLookbooks();
   return guides.map((guide) => ({
-    id: guide.id,
+    id: guide.slug,
   }));
 }
 
 export default async function StyleGuideDetailPage({ params }: { params: { id: string } }) {
-  const guide = getStyleGuideById(params.id);
+  const guide = await getLookbookBySlug(params.id);
   
   if (!guide) {
     notFound();
   }
 
   // Lấy danh sách sản phẩm thật từ WordPress thông qua slug
-  const products = await getProductsBySlugs(guide.productSlugs);
+  const productSlugs = guide.lookbookFields?.sNPhMTrongBTrangPhC?.nodes?.map((n: any) => n.slug) || [];
+  const products = productSlugs.length > 0 ? await getProductsBySlugs(productSlugs) : [];
   
   // Các bộ sưu tập khác
-  const otherGuides = getAllStyleGuides().filter(g => g.id !== guide.id).slice(0, 3);
+  const allGuides = await getLookbooks();
+  const otherGuides = allGuides.filter(g => g.slug !== guide.slug).slice(0, 3);
+
+  // Fallback data
+  const imageUrl = guide.featuredImage?.node?.sourceUrl || guide.lookbookFields?.nhThumbnailDC?.node?.sourceUrl || "https://images.unsplash.com/photo-1594938298596-8809ff8f9a94?q=80&w=1200&h=1600&auto=format&fit=crop";
+  // Remove HTML tags from content if needed for description, or render it as HTML. 
+  // The content has <p> tags. We can strip tags or use dangerouslySetInnerHTML
+  const cleanDescription = guide.content ? guide.content.replace(/(<([^>]+)>)/gi, "") : "Mô tả chi tiết đang được cập nhật.";
 
   return (
     <main className="min-h-screen bg-white">
@@ -42,7 +49,7 @@ export default async function StyleGuideDetailPage({ params }: { params: { id: s
             {guide.title}
           </h1>
           <p className="text-[15px] text-gray-600 leading-relaxed mb-12 max-w-lg">
-            {guide.description}
+            {cleanDescription}
           </p>
 
           <div className="w-full h-[1px] bg-gray-200 mb-12"></div>
@@ -87,7 +94,7 @@ export default async function StyleGuideDetailPage({ params }: { params: { id: s
         {/* Cột phải: Hình ảnh mẫu */}
         <div className="w-full lg:w-1/2 relative min-h-[60vh] lg:min-h-full order-1 lg:order-2">
           <Image
-            src={guide.imageUrl}
+            src={imageUrl}
             alt={guide.title}
             fill
             className="object-cover object-center"
@@ -108,13 +115,13 @@ export default async function StyleGuideDetailPage({ params }: { params: { id: s
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {otherGuides.map((other) => (
             <Link 
-              key={other.id} 
-              href={`/kham-pha/cam-nang/${other.id}`}
+              key={other.slug} 
+              href={`/kham-pha/cam-nang/${other.slug}`}
               className="group flex flex-col cursor-pointer"
             >
               <div className="relative overflow-hidden bg-gray-100 aspect-[3/4] mb-6">
                 <Image
-                  src={other.thumbnailUrl}
+                  src={other.lookbookFields?.nhThumbnailDC?.node?.sourceUrl || "https://images.unsplash.com/photo-1594938298596-8809ff8f9a94?q=80&w=600&h=800&auto=format&fit=crop"}
                   alt={other.title}
                   fill
                   className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
