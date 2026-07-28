@@ -104,7 +104,7 @@ export default async function StyleGuideDetailPage({ params }: { params: Promise
 
         {/* Cột phải: Hình ảnh mẫu */}
         <div className="w-full lg:w-1/2 order-1 lg:order-2">
-          <div className="relative w-full h-[60vh] lg:h-[calc(100vh-80px)] lg:sticky lg:top-[80px]">
+          <div className="relative w-full h-[60vh] lg:h-screen lg:sticky lg:top-0">
             <Image
               src={imageUrl}
               alt={guide.title}
