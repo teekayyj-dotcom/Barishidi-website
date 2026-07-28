@@ -78,11 +78,11 @@ export function Footer() {
         <div className="flex items-center justify-between mb-10 md:mb-12">
           <Link href="/" className="block">
             <Image
-              src="/logo/logo.webp"
+              src="/logo/logo-white@1.5x.png"
               alt="Barishidi Paris"
               width={100}
               height={50}
-              className="h-10 md:h-12 w-auto brightness-0 invert opacity-90"
+              className="h-10 md:h-12 w-auto opacity-90"
             />
           </Link>
           <div className="flex items-center gap-5">
