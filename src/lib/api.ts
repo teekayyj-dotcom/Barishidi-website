@@ -122,7 +122,7 @@ export async function getProducts(): Promise<Product[]> {
       material: material, 
       price: rawPrice,
       image: node.image?.sourceUrl || "/images/hero-banner.png", 
-      href: `/product/${node.databaseId || node.slug}`,
+      href: `/product/${node.slug}`,
       colors,
     };
   });
@@ -133,7 +133,7 @@ const GET_ALL_PRODUCT_IDS = `
   query GetAllProductIds {
     products(first: 100) {
       nodes {
-        databaseId
+        slug
       }
     }
   }
@@ -142,7 +142,7 @@ const GET_ALL_PRODUCT_IDS = `
 export async function getAllProductIds(): Promise<string[]> {
   const data = await fetchGraphQL(GET_ALL_PRODUCT_IDS);
   if (!data?.products?.nodes) return [];
-  return data.products.nodes.map((node: any) => node.databaseId?.toString()).filter(Boolean);
+  return data.products.nodes.map((node: any) => node.slug).filter(Boolean);
 }
 
 // Lấy sản phẩm theo danh mục
@@ -199,7 +199,7 @@ export async function getProductsBySlugs(slugs: string[], first: number = 20): P
     return {
       ...node,
       price: rawPrice,
-      href: `/product/${node.databaseId || node.slug}`
+      href: `/product/${node.slug}`
     };
   });
 }
@@ -329,7 +329,7 @@ export async function getFeaturedProducts(): Promise<Product[]> {
       material: material,
       price: rawPrice,
       image: node.image?.sourceUrl || "/images/hero-banner.png", 
-      href: `/product/${node.databaseId || node.slug}`,
+      href: `/product/${node.slug}`,
       colors,
     };
   });
@@ -338,7 +338,7 @@ export async function getFeaturedProducts(): Promise<Product[]> {
 // 3. Lấy chi tiết 1 sản phẩm
 const GET_PRODUCT_BY_ID = `
   query GetProductById($id: ID!) {
-    product(id: $id, idType: DATABASE_ID) {
+    product(id: $id, idType: SLUG) {
       databaseId
       name
       sku
@@ -460,7 +460,7 @@ export async function getProductById(id: string): Promise<ProductDetail | null> 
     material: material,
     price: rawPrice,
     image: mainImage,
-    href: `/product/${node.databaseId || node.slug}`,
+    href: `/product/${node.slug}`,
     description: node.description || "Chưa có mô tả cho sản phẩm này.",
     gallery: [mainImage, ...gallery], 
     sizes,
@@ -548,7 +548,7 @@ export async function getProductsByCategory(categorySlug: string): Promise<Produ
       material: material,
       price: rawPrice,
       image: node.image?.sourceUrl || "/images/hero-banner.png", 
-      href: `/product/${node.databaseId || node.slug}`,
+      href: `/product/${node.slug}`,
       colors,
     };
   });
@@ -686,7 +686,7 @@ export async function searchProducts(search: string): Promise<Product[]> {
       material: material,
       price: rawPrice,
       image: node.image?.sourceUrl || "/images/hero-banner.png", 
-      href: `/product/${node.databaseId || node.slug}`,
+      href: `/product/${node.slug}`,
     };
   });
 }
