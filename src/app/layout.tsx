@@ -46,7 +46,12 @@ export default async function RootLayout({
     
     // Thêm danh sách sản phẩm mới nhất toàn hệ thống cho mục "Sản phẩm mới"
     const latestProducts = await getProducts();
-    initialCategoryProducts['san-pham-moi'] = latestProducts.slice(0, 3);
+    initialCategoryProducts['san-pham-moi'] = latestProducts.slice(0, 3).map(p => ({
+      databaseId: p.id,
+      name: p.name,
+      slug: p.href.replace('/product/', ''),
+      image: { sourceUrl: p.image }
+    }));
   } catch (error) {
     // Bỏ qua lỗi để không làm hỏng trang
     console.error("Failed to prefetch multiple categories:", error);
