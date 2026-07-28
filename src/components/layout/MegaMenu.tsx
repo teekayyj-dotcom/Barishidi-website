@@ -11,11 +11,12 @@ interface MegaMenuProps {
   categories?: CategoryData[];
   posts?: PostData[];
   hoveredSlug?: string;
+  initialCategoryProducts?: Record<string, any[]>;
 }
 
-export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], posts = [], hoveredSlug }: MegaMenuProps) {
+export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], posts = [], hoveredSlug, initialCategoryProducts = {} }: MegaMenuProps) {
   const [hoveredSubSlug, setHoveredSubSlug] = useState<string | null>(null);
-  const [categoryProducts, setCategoryProducts] = useState<Record<string, any[]>>({});
+  const [categoryProducts, setCategoryProducts] = useState<Record<string, any[]>>(initialCategoryProducts);
 
   // Reset hoveredSubSlug when menu closes
   useEffect(() => {

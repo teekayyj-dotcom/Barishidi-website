@@ -31,6 +31,26 @@ export default async function RootLayout({
   const categories = await getAllCategories();
   const posts = await getAllPosts();
 
+  // Tải trước (pre-fetch) sản phẩm của các danh mục chính (top-level) ngay từ server
+  const topLevelCategories = categories.filter(c => !c.parentSlug);
+  const initialCategoryProducts: Record<string, any[]> = {};
+  
+  // Dùng import động hoặc lấy từ api.ts để gọi hàm
+  const { getProductsByCategorySlug } = await import('@/lib/api');
+  
+  await Promise.all(
+    topLevelCategories.map(async (category) => {
+      try {
+        const products = await getProductsByCategorySlug(category.slug);
+        if (products && products.length > 0) {
+          initialCategoryProducts[category.slug] = products;
+        }
+      } catch (error) {
+        // Bỏ qua lỗi để không làm hỏng trang
+      }
+    })
+  );
+
   return (
     <html
       lang="en"
@@ -39,7 +59,7 @@ export default async function RootLayout({
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <AppProviders>
           <SmoothScroll>
-            <Header categories={categories} posts={posts.slice(0, 4)} />
+            <Header categories={categories} posts={posts.slice(0, 4)} initialCategoryProducts={initialCategoryProducts} />
             <main className="flex-1">{children}</main>
             <Footer />
           </SmoothScroll>
