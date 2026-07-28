@@ -6,6 +6,7 @@ import Image from "next/image";
 import { useCart } from "@/context/CartContext";
 import { getProductsBySlugsAction } from "@/lib/actions";
 import { cn } from "@/lib/utils";
+import { Skeleton } from "@/components/ui/Skeleton";
 
 export default function CartPage() {
   const { cart, cartTotal, removeFromCart, updateQuantity } = useCart();
@@ -58,7 +59,58 @@ export default function CartPage() {
     validateStock();
   }, [cart]);
 
-  if (!isClient) return null;
+  if (!isClient) {
+    return (
+      <main className="min-h-screen bg-white pt-32 pb-24">
+        <div className="max-w-[1200px] mx-auto px-6 md:px-12 lg:px-20">
+          <Skeleton className="h-10 md:h-12 w-64 md:w-96 mb-2 rounded-none" />
+          <div className="border-b border-[#e5e5e5] pb-6 mb-8"></div>
+          
+          <div className="flex flex-col lg:flex-row gap-12 mt-8">
+            <div className="w-full lg:w-2/3">
+              <div className="hidden md:grid grid-cols-12 gap-4 border-b border-gray-200 pb-4">
+                <Skeleton className="col-span-6 h-4 w-20 rounded-none" />
+                <Skeleton className="col-span-3 h-4 w-16 mx-auto rounded-none" />
+                <Skeleton className="col-span-3 h-4 w-16 ml-auto rounded-none" />
+              </div>
+              <div className="space-y-8 mt-8">
+                {[1, 2].map((i) => (
+                  <div key={i} className="flex gap-4 md:gap-6">
+                    <Skeleton className="w-24 md:w-32 aspect-[3/4] rounded-none" />
+                    <div className="flex-1 space-y-3 py-2">
+                      <Skeleton className="h-5 w-3/4 rounded-none" />
+                      <Skeleton className="h-4 w-1/4 rounded-none" />
+                      <Skeleton className="h-4 w-1/3 rounded-none" />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="w-full lg:w-1/3">
+              <div className="bg-[#f9f9f9] p-8">
+                <Skeleton className="h-7 w-48 mb-6 rounded-none" />
+                <div className="space-y-4 mb-6">
+                  <div className="flex justify-between">
+                    <Skeleton className="h-4 w-20 rounded-none" />
+                    <Skeleton className="h-4 w-24 rounded-none" />
+                  </div>
+                  <div className="flex justify-between">
+                    <Skeleton className="h-4 w-24 rounded-none" />
+                    <Skeleton className="h-4 w-32 rounded-none" />
+                  </div>
+                </div>
+                <div className="border-t border-gray-200 pt-4 mb-8 flex justify-between items-end">
+                  <Skeleton className="h-5 w-24 rounded-none" />
+                  <Skeleton className="h-8 w-32 rounded-none" />
+                </div>
+                <Skeleton className="h-12 w-full rounded-none" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    );
+  }
 
   const hasOutOfStock = outOfStockItems.length > 0;
 

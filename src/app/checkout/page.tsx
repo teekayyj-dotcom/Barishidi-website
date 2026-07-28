@@ -6,6 +6,7 @@ import Image from "next/image";
 import { useCart } from "@/context/CartContext";
 import { getProductsBySlugsAction } from "@/lib/actions";
 import { cn } from "@/lib/utils";
+import { Skeleton } from "@/components/ui/Skeleton";
 
 export default function CheckoutPage() {
   const { cart, cartTotal, removeFromCart, updateQuantity } = useCart();
@@ -60,7 +61,65 @@ export default function CheckoutPage() {
     validateStock();
   }, [cart]);
 
-  if (!isClient) return null;
+  if (!isClient) {
+    return (
+      <main className="min-h-screen bg-[#F9F9F7] pt-24 pb-24">
+        <div className="max-w-[1200px] mx-auto px-6 md:px-12 lg:px-20">
+          <div className="flex justify-center mb-10">
+            <Skeleton className="h-10 w-48 rounded-none" />
+          </div>
+          <div className="flex flex-col lg:flex-row gap-12 items-start">
+            <div className="w-full lg:w-3/5 bg-white p-8 md:p-10 shadow-sm">
+              <Skeleton className="h-7 w-48 mb-6 rounded-none" />
+              <div className="space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="space-y-2"><Skeleton className="h-4 w-24 rounded-none" /><Skeleton className="h-12 w-full rounded-none" /></div>
+                  <div className="space-y-2"><Skeleton className="h-4 w-24 rounded-none" /><Skeleton className="h-12 w-full rounded-none" /></div>
+                </div>
+                <div className="space-y-2"><Skeleton className="h-4 w-20 rounded-none" /><Skeleton className="h-12 w-full rounded-none" /></div>
+                <div className="space-y-2">
+                  <Skeleton className="h-4 w-32 rounded-none" />
+                  <Skeleton className="h-12 w-full rounded-none mb-4" />
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <Skeleton className="h-12 w-full rounded-none" />
+                    <Skeleton className="h-12 w-full rounded-none" />
+                  </div>
+                </div>
+                <div className="space-y-2"><Skeleton className="h-4 w-48 rounded-none" /><Skeleton className="h-32 w-full rounded-none" /></div>
+                <div className="pt-6"><Skeleton className="h-14 w-full rounded-none" /></div>
+              </div>
+            </div>
+            <div className="w-full lg:w-2/5 bg-white p-8 shadow-sm">
+              <Skeleton className="h-7 w-48 mb-6 rounded-none" />
+              <div className="space-y-6 mb-6">
+                {[1, 2].map(i => (
+                  <div key={i} className="flex gap-4">
+                    <Skeleton className="w-20 h-24 rounded-none shrink-0" />
+                    <div className="flex-1 space-y-2 py-1">
+                      <Skeleton className="h-4 w-3/4 rounded-none" />
+                      <Skeleton className="h-3 w-1/2 rounded-none" />
+                      <div className="flex justify-between pt-2">
+                        <Skeleton className="h-4 w-1/3 rounded-none" />
+                        <Skeleton className="h-4 w-1/4 rounded-none" />
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div className="border-t border-gray-200 pt-6 space-y-4">
+                <div className="flex justify-between"><Skeleton className="h-4 w-20 rounded-none" /><Skeleton className="h-4 w-24 rounded-none" /></div>
+                <div className="flex justify-between"><Skeleton className="h-4 w-24 rounded-none" /><Skeleton className="h-4 w-20 rounded-none" /></div>
+                <div className="pt-4 border-t border-gray-200 flex justify-between items-center">
+                  <Skeleton className="h-5 w-24 rounded-none" />
+                  <Skeleton className="h-7 w-32 rounded-none" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    );
+  }
 
   const formatPrice = (price: number) => {
     return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(price);
