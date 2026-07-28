@@ -187,7 +187,7 @@ export async function getProductsForMultipleCategories(slugs: string[], first: n
         }
       }
     `;
-  }).join('\\n');
+  }).join('\n');
 
   const query = `
     query GetMultipleCategoryProducts {
