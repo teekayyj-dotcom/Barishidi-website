@@ -94,7 +94,6 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
                 <li 
                   key={category.id}
                   onMouseEnter={() => setHoveredSubSlug(category.slug)}
-                  onMouseLeave={() => setHoveredSubSlug(null)}
                 >
                   <Link href={`/collections/${category.slug}`} className="text-[14px] font-sans text-[var(--barishidi-text-secondary)] hover:text-[var(--barishidi-header-fg)] transition-colors">
                     {category.name}
