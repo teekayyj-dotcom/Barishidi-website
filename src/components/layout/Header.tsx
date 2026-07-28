@@ -8,7 +8,6 @@ import {
   MenuIcon,
   SearchIcon,
   HeartIcon,
-  UserIcon,
   ShoppingBagIcon,
 } from "@/components/common/icons";
 import { MobileMenu } from "@/components/layout/MobileMenu";
@@ -244,14 +243,7 @@ export function Header({ transparentOnTop = true, categories = [], posts = [] }:
                 </span>
               )}
             </Link>
-            <Link
-              href="#"
-              id="user-link"
-              className="p-1 hover:opacity-60 transition-opacity hidden sm:block"
-              aria-label="Profile"
-            >
-              <UserIcon className="w-5 h-5 md:w-[18px] md:h-[18px]" />
-            </Link>
+
             <Link
               href="/cart"
               id="cart-link"
