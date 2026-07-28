@@ -78,7 +78,7 @@ export function Footer() {
         <div className="flex items-center justify-between mb-10 md:mb-12">
           <Link href="/" className="block">
             <Image
-              src="/logo/logo-white@1.5x.png"
+              src="/logo/logo-white.png"
               alt="Barishidi Paris"
               width={100}
               height={50}
@@ -154,7 +154,7 @@ export function Footer() {
               </div>
               <button
                 type="submit"
-                className="h-[44px] px-6 bg-[#9B7A3D] text-[#fffaf2] text-[11px] tracking-[0.15em] uppercase font-medium hover:bg-[#b08d4a] transition-colors duration-300 whitespace-nowrap"
+                className="h-[44px] px-6 bg-white text-[#171717] text-[11px] tracking-[0.15em] uppercase font-medium hover:bg-[#e5e5e5] transition-colors duration-300 whitespace-nowrap"
               >
                 Đăng ký
               </button>
