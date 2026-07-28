@@ -93,14 +93,16 @@ export default async function StyleGuideDetailPage({ params }: { params: Promise
         </div>
 
         {/* Cột phải: Hình ảnh mẫu */}
-        <div className="w-full lg:w-1/2 relative min-h-[60vh] lg:min-h-full order-1 lg:order-2">
-          <Image
-            src={imageUrl}
-            alt={guide.title}
-            fill
-            className="object-cover object-center"
-            priority
-          />
+        <div className="w-full lg:w-1/2 order-1 lg:order-2">
+          <div className="relative w-full h-[60vh] lg:h-[100vh] lg:sticky lg:top-0">
+            <Image
+              src={imageUrl}
+              alt={guide.title}
+              fill
+              className="object-cover object-center"
+              priority
+            />
+          </div>
         </div>
       </div>
 
