@@ -29,24 +29,35 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
     ? categories.find(c => c.slug === hoveredSubSlug) 
     : categories.find(c => c.slug === hoveredSlug);
 
-  // 1. Hover-based fetch (đảm bảo luôn có data nếu user hover nhanh)
+  // 1. Aggressive Hover-based fetch (Tải ngay danh mục cha VÀ tất cả danh mục con khi vừa hover)
   useEffect(() => {
-    if (!activeCategory?.slug) return;
-    const slug = activeCategory.slug;
+    if (!hoveredSlug) return;
     
-    setCategoryProducts(prev => {
-      // Nếu đã có data hoặc đang fetch (mảng rỗng) thì bỏ qua
-      if (prev[slug] !== undefined) return prev;
-      
-      // Fetch ngay lập tức cho danh mục đang hover
-      getProductsByCategorySlugAction(slug).then(products => {
-        if (products && products.length > 0) {
-          setCategoryProducts(current => ({ ...current, [slug]: products }));
-        }
+    // Gom tất cả các slug liên quan (danh mục chính đang hover + tất cả danh mục con của nó)
+    const slugsToFetch = [
+      hoveredSlug,
+      ...categories.filter(c => c.parentSlug === hoveredSlug).map(c => c.slug)
+    ];
+    
+    if (hoveredSubSlug && !slugsToFetch.includes(hoveredSubSlug)) {
+      slugsToFetch.push(hoveredSubSlug);
+    }
+    
+    slugsToFetch.forEach(slug => {
+      setCategoryProducts(prev => {
+        // Nếu đã có data hoặc đang fetch (mảng rỗng) thì bỏ qua
+        if (prev[slug] !== undefined) return prev;
+        
+        // Fetch song song ngay lập tức
+        getProductsByCategorySlugAction(slug).then(products => {
+          if (products && products.length > 0) {
+            setCategoryProducts(current => ({ ...current, [slug]: products }));
+          }
+        });
+        return { ...prev, [slug]: [] };
       });
-      return { ...prev, [slug]: [] };
     });
-  }, [activeCategory?.slug]);
+  }, [hoveredSlug, hoveredSubSlug, categories]);
 
   // 2. Background Pre-fetch (tải trước tuần tự sau khi web đã load xong 2s để không gây lag mượt mà)
   useEffect(() => {
