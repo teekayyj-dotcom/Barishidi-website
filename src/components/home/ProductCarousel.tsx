@@ -40,12 +40,12 @@ export function ProductCarousel({ products, hideDescription = false }: ProductCa
       )}
 
       {/* Carousel */}
-      <div className="relative max-w-[1600px] mx-auto">
+      <div className="relative max-w-[1600px] mx-auto px-6 md:px-12 lg:px-20">
         {/* Scroll Controls */}
         <button
           id="carousel-prev"
           onClick={() => scroll("left")}
-          className="absolute left-2 md:left-6 top-1/2 -translate-y-1/2 z-10 w-10 h-10 bg-white/90 flex items-center justify-center hover:bg-white transition-colors shadow-sm"
+          className="absolute left-8 md:left-14 lg:left-24 top-1/2 -translate-y-1/2 z-10 w-10 h-10 bg-white/90 shadow-md flex items-center justify-center hover:bg-white transition-colors"
           aria-label="Previous products"
         >
           <ChevronLeftIcon className="w-5 h-5" />
@@ -53,7 +53,7 @@ export function ProductCarousel({ products, hideDescription = false }: ProductCa
         <button
           id="carousel-next"
           onClick={() => scroll("right")}
-          className="absolute right-2 md:right-6 top-1/2 -translate-y-1/2 z-10 w-10 h-10 bg-white/90 flex items-center justify-center hover:bg-white transition-colors shadow-sm"
+          className="absolute right-8 md:right-14 lg:right-24 top-1/2 -translate-y-1/2 z-10 w-10 h-10 bg-white/90 shadow-md flex items-center justify-center hover:bg-white transition-colors"
           aria-label="Next products"
         >
           <ChevronRightIcon className="w-5 h-5" />
@@ -62,7 +62,7 @@ export function ProductCarousel({ products, hideDescription = false }: ProductCa
         {/* Scrollable Container */}
         <div
           ref={scrollRef}
-          className="flex gap-4 md:gap-6 overflow-x-auto scrollbar-hide px-6 md:px-12 lg:px-20 snap-x snap-mandatory"
+          className="flex gap-4 md:gap-6 overflow-x-auto scrollbar-hide snap-x snap-mandatory pb-4"
           style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
         >
           {products.map((product, index) => (
