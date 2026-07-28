@@ -16,7 +16,6 @@ export default function StyleGuideGalleryPage() {
         
         {/* Header */}
         <div className="text-center mb-16 md:mb-24">
-          <span className="text-[11px] uppercase tracking-[0.2em] text-gray-500 mb-6 block">/ Lookbook /</span>
           <h1 className="font-serif text-3xl md:text-5xl lg:text-6xl text-gray-900 leading-[1.2] mb-6">
             Cẩm nang phối đồ
           </h1>
@@ -25,31 +24,33 @@ export default function StyleGuideGalleryPage() {
           </p>
         </div>
 
-        {/* Masonry/Grid Gallery */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12">
-          {guides.map((guide, index) => (
+        {/* Grid Gallery */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-10">
+          {guides.map((guide) => (
             <Link 
               key={guide.id} 
               href={`/kham-pha/cam-nang/${guide.id}`}
-              className={`group flex flex-col cursor-pointer ${index % 3 === 1 ? 'md:mt-16' : ''}`}
+              className="group flex flex-col cursor-pointer"
             >
-              <div className="relative overflow-hidden bg-gray-100 aspect-[3/4] mb-6">
+              <div className="relative overflow-hidden bg-gray-100 aspect-[3/4]">
                 <Image
                   src={guide.thumbnailUrl}
                   alt={guide.title}
                   fill
                   className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                 />
-                <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors duration-500"></div>
-              </div>
-              
-              <div className="flex flex-col items-center text-center">
-                <h3 className="font-serif text-xl md:text-2xl text-gray-900 mb-3 group-hover:text-black transition-colors">
-                  {guide.title}
-                </h3>
-                <span className="text-[11px] uppercase tracking-[0.1em] text-gray-500 border-b border-gray-300 pb-1 group-hover:border-gray-900 transition-colors">
-                  Khám phá ngay
-                </span>
+                {/* Dark overlay that deepens on hover */}
+                <div className="absolute inset-0 bg-black/20 group-hover:bg-black/50 transition-colors duration-500"></div>
+                
+                {/* Text inside image */}
+                <div className="absolute inset-0 flex flex-col items-center justify-center text-center text-white p-6 z-10">
+                  <h3 className="font-serif text-2xl md:text-3xl mb-4 drop-shadow-md group-hover:scale-105 transition-transform duration-500">
+                    {guide.title}
+                  </h3>
+                  <span className="text-[11px] uppercase tracking-[0.15em] border-b border-transparent group-hover:border-white pb-1 transition-all duration-500 opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0">
+                    Khám phá ngay
+                  </span>
+                </div>
               </div>
             </Link>
           ))}
