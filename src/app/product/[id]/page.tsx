@@ -21,7 +21,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
 
   // Lấy danh sách sản phẩm liên quan
   const allProducts = await getProducts();
-  const relatedProducts = allProducts.filter(p => p.id !== resolvedParams.id).slice(0, 8);
+  const relatedProducts = allProducts.filter(p => p.href !== `/product/${resolvedParams.id}`).slice(0, 8);
 
   return (
     <main className="min-h-screen bg-background pt-8">
