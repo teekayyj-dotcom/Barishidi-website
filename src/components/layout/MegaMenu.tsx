@@ -121,7 +121,7 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
           </div>
   
           {/* Column 2 */}
-          <div>
+          <div className="min-h-[400px]">
             <h3 className="text-[11px] font-sans tracking-[0.15em] text-[var(--barishidi-text-tertiary)] uppercase mb-6">
               Sản phẩm mới nhất
             </h3>
@@ -160,7 +160,7 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
           </div>
   
           {/* Column 3 */}
-          <div className="flex flex-col gap-6 h-full min-h-[350px]">
+          <div className="flex flex-col gap-6 h-full min-h-[400px]">
             {/* Thumbnail 1 */}
             <Link href="/collections/sale" className="relative flex-1 group overflow-hidden cursor-pointer">
               <img src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?q=80&w=400&h=500&auto=format&fit=crop" alt="End of season sale" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
@@ -185,7 +185,7 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
           </div>
   
           {/* Column 4 */}
-          <div className="relative h-full min-h-[350px] bg-gray-200 group overflow-hidden cursor-pointer">
+          <div className="relative h-full min-h-[400px] bg-gray-200 group overflow-hidden cursor-pointer">
             <img 
               key={displayImage} // Force re-render for smooth transition if needed, or rely on src change
               src={displayImage} 
