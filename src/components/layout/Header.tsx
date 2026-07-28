@@ -39,7 +39,7 @@ interface HeaderProps {
   categories?: CategoryData[];
   posts?: PostData[];
   initialCategoryProducts?: Record<string, any[]>;
-  menuBanners?: { sale: string | null, lookbook: string | null };
+  menuBanners?: { sale: string | null, lookbook: string | null, sanPhamMoi: string | null };
 }
 
 export function Header({ transparentOnTop = true, categories = [], posts = [], initialCategoryProducts = {}, menuBanners }: HeaderProps) {

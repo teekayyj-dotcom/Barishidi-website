@@ -12,7 +12,7 @@ interface MegaMenuProps {
   posts?: PostData[];
   hoveredSlug?: string;
   initialCategoryProducts?: Record<string, any[]>;
-  menuBanners?: { sale: string | null, lookbook: string | null };
+  menuBanners?: { sale: string | null, lookbook: string | null, sanPhamMoi: string | null };
   onClick?: () => void;
 }
 
@@ -122,7 +122,9 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
   // Có hiển thị phần "Khám phá theo danh mục" hay không?
   const hasSubCategories = subCategories.length > 0;
 
-  const displayImage = activeCategory?.imageUrl || "https://images.unsplash.com/photo-1594938298596-8809ff8f9a94?q=80&w=600&h=800&auto=format&fit=crop";
+  const displayImage = activeCategory?.imageUrl 
+    || (hoveredSlug === 'san-pham-moi' ? menuBanners?.sanPhamMoi : null) 
+    || "https://images.unsplash.com/photo-1594938298596-8809ff8f9a94?q=80&w=600&h=800&auto=format&fit=crop";
   const displayName = activeCategory?.name || (hoveredSlug === 'san-pham-moi' ? "Sản phẩm mới" : "Khám phá");
 
   return (

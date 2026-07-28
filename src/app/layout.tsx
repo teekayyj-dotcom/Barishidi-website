@@ -33,7 +33,7 @@ export default async function RootLayout({
 
   // Tải trước (pre-fetch) sản phẩm của TẤT CẢ danh mục ngay từ server (tối ưu tốc độ 0s delay cho Mega Menu)
   let initialCategoryProducts: Record<string, any[]> = {};
-  let menuBanners = { sale: null as string | null, lookbook: null as string | null };
+  let menuBanners = { sale: null as string | null, lookbook: null as string | null, sanPhamMoi: null as string | null };
   
   try {
     // Dùng import động hoặc lấy từ api.ts để gọi hàm
@@ -56,10 +56,12 @@ export default async function RootLayout({
 
     // Lấy ảnh banner cho MegaMenu
     const saleCat = categories.find(c => c.slug === 'sale');
+    const sanPhamMoiCat = categories.find(c => c.slug === 'san-pham-moi');
     const lookbooks = await getLookbooks();
     const latestLookbook = lookbooks[0];
     
     menuBanners.sale = saleCat?.imageUrl || null;
+    menuBanners.sanPhamMoi = sanPhamMoiCat?.imageUrl || null;
     menuBanners.lookbook = latestLookbook?.featuredImage?.node?.sourceUrl 
       || latestLookbook?.lookbookFields?.nhThumbnailDC?.node?.sourceUrl 
       || null;
