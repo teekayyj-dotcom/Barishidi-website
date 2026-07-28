@@ -4,16 +4,63 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useCart } from "@/context/CartContext";
+import { getProductsBySlugsAction } from "@/lib/actions";
+import { cn } from "@/lib/utils";
 
 export default function CartPage() {
   const { cart, cartTotal, removeFromCart, updateQuantity } = useCart();
   const [isClient, setIsClient] = useState(false);
+  const [outOfStockItems, setOutOfStockItems] = useState<string[]>([]);
+  const [isValidating, setIsValidating] = useState(true);
 
   useEffect(() => {
     setIsClient(true);
-  }, []);
+    
+    const validateStock = async () => {
+      if (cart.length === 0) {
+        setIsValidating(false);
+        return;
+      }
+      
+      const slugs = cart.map(item => {
+        if (!item.href) return '';
+        const parts = item.href.split('/');
+        return parts[parts.length - 1];
+      }).filter(Boolean);
+      
+      if (slugs.length === 0) {
+        setIsValidating(false);
+        return;
+      }
+      
+      try {
+        const latestProducts = await getProductsBySlugsAction(slugs);
+        const outOfStockIds: string[] = [];
+        
+        cart.forEach(cartItem => {
+          if (!cartItem.href) return;
+          const parts = cartItem.href.split('/');
+          const slug = parts[parts.length - 1];
+          const latestData = latestProducts.find(p => p.slug === slug);
+          if (latestData && latestData.stockStatus === 'OUT_OF_STOCK') {
+            outOfStockIds.push(cartItem.id || cartItem.name);
+          }
+        });
+        
+        setOutOfStockItems(outOfStockIds);
+      } catch (error) {
+        console.error("Failed to validate stock:", error);
+      } finally {
+        setIsValidating(false);
+      }
+    };
+    
+    validateStock();
+  }, [cart]);
 
   if (!isClient) return null;
+
+  const hasOutOfStock = outOfStockItems.length > 0;
 
   const formatPrice = (price: number) => {
     return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(price);
@@ -51,64 +98,74 @@ export default function CartPage() {
               </div>
 
               <div className="space-y-8 mt-8">
-                {cart.map((item) => (
-                  <div key={item.cartItemId} className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-                    <div className="col-span-1 md:col-span-6 flex gap-4 md:gap-6">
-                      <Link href={item.href || '#'} className="w-24 md:w-32 aspect-[3/4] relative bg-[#f8f8f8] flex-shrink-0">
-                        <Image 
-                          src={item.image} 
-                          alt={item.name}
-                          fill
-                          className="object-cover"
-                        />
-                      </Link>
-                      <div className="flex flex-col justify-center">
-                        <Link href={item.href || '#'}>
-                          <h3 className="text-sm md:text-base font-medium text-gray-900 hover:text-[#5c3a1e] transition-colors">{item.name}</h3>
+                {cart.map((item) => {
+                  const isOutOfStock = outOfStockItems.includes(item.id || item.name);
+                  return (
+                    <div key={item.cartItemId} className={cn("grid grid-cols-1 md:grid-cols-12 gap-6 items-center relative", isOutOfStock && "opacity-50 grayscale")}>
+                      <div className="col-span-1 md:col-span-6 flex gap-4 md:gap-6">
+                        <Link href={item.href || '#'} className="w-24 md:w-32 aspect-[3/4] relative bg-[#f8f8f8] flex-shrink-0">
+                          <Image 
+                            src={item.image} 
+                            alt={item.name}
+                            fill
+                            className="object-cover"
+                          />
                         </Link>
-                        <p className="text-[12px] md:text-sm text-gray-500 mt-2">{item.price}</p>
-                        <p className="text-[12px] md:text-sm text-gray-500 mt-1">{item.material}</p>
-                        {item.colors && item.colors.length > 0 && <p className="text-[12px] md:text-sm text-gray-500 mt-1">Màu: {item.colors[0].name}</p>}
-                        
-                        <button 
-                          onClick={() => removeFromCart(item.cartItemId)}
-                          className="text-[12px] uppercase tracking-widest text-gray-400 hover:text-red-500 transition-colors mt-4 self-start"
-                        >
-                          Xóa
-                        </button>
+                        <div className="flex flex-col justify-center">
+                          <Link href={item.href || '#'}>
+                            <h3 className="text-sm md:text-base font-medium text-gray-900 hover:text-[#5c3a1e] transition-colors">{item.name}</h3>
+                          </Link>
+                          <p className="text-[12px] md:text-sm text-gray-500 mt-2">{item.price}</p>
+                          <p className="text-[12px] md:text-sm text-gray-500 mt-1">{item.material}</p>
+                          {item.colors && item.colors.length > 0 && <p className="text-[12px] md:text-sm text-gray-500 mt-1">Màu: {item.colors[0].name}</p>}
+                          {isOutOfStock && (
+                            <p className="text-red-500 text-[11px] font-medium mt-2 uppercase tracking-wider">
+                              Đã hết hàng
+                            </p>
+                          )}
+                          
+                          <button 
+                            onClick={() => removeFromCart(item.cartItemId)}
+                            className="text-[12px] uppercase tracking-widest text-gray-400 hover:text-red-500 transition-colors mt-4 self-start pointer-events-auto relative z-10"
+                          >
+                            Xóa
+                          </button>
+                        </div>
+                      </div>
+
+                      {/* Quantity Control for mobile and desktop */}
+                      <div className="col-span-1 md:col-span-3 flex justify-between md:justify-center items-center">
+                        <span className="md:hidden text-xs uppercase tracking-widest text-gray-500">Số lượng:</span>
+                        <div className="flex items-center border border-gray-200 bg-white relative z-10">
+                          <button 
+                            className="px-3 py-1.5 text-gray-500 hover:bg-gray-50 transition-colors pointer-events-auto"
+                            onClick={() => updateQuantity(item.cartItemId, item.quantity - 1)}
+                            disabled={isOutOfStock}
+                          >
+                            -
+                          </button>
+                          <span className="w-10 text-center text-sm">{item.quantity}</span>
+                          <button 
+                            className="px-3 py-1.5 text-gray-500 hover:bg-gray-50 transition-colors pointer-events-auto"
+                            onClick={() => updateQuantity(item.cartItemId, item.quantity + 1)}
+                            disabled={isOutOfStock}
+                          >
+                            +
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="col-span-1 md:col-span-3 flex justify-between md:justify-end items-center">
+                        <span className="md:hidden text-xs uppercase tracking-widest text-gray-500">Tổng:</span>
+                        <span className="text-sm md:text-base font-medium text-[#5c3a1e]">
+                          {/* If we strictly parsed price earlier we can multiply, otherwise just use price x qty logic. 
+                          Reusing logic from CartContext for formatPrice */
+                          formatPrice(item.quantity * (parseInt(item.price.replace(/[^0-9]/g, "")) || 0))}
+                        </span>
                       </div>
                     </div>
-
-                    {/* Quantity Control for mobile and desktop */}
-                    <div className="col-span-1 md:col-span-3 flex justify-between md:justify-center items-center">
-                      <span className="md:hidden text-xs uppercase tracking-widest text-gray-500">Số lượng:</span>
-                      <div className="flex items-center border border-gray-200">
-                        <button 
-                          className="px-3 py-1.5 text-gray-500 hover:bg-gray-50 transition-colors"
-                          onClick={() => updateQuantity(item.cartItemId, item.quantity - 1)}
-                        >
-                          -
-                        </button>
-                        <span className="w-10 text-center text-sm">{item.quantity}</span>
-                        <button 
-                          className="px-3 py-1.5 text-gray-500 hover:bg-gray-50 transition-colors"
-                          onClick={() => updateQuantity(item.cartItemId, item.quantity + 1)}
-                        >
-                          +
-                        </button>
-                      </div>
-                    </div>
-
-                    <div className="col-span-1 md:col-span-3 flex justify-between md:justify-end items-center">
-                      <span className="md:hidden text-xs uppercase tracking-widest text-gray-500">Tổng:</span>
-                      <span className="text-sm md:text-base font-medium text-[#5c3a1e]">
-                        {/* If we strictly parsed price earlier we can multiply, otherwise just use price x qty logic. 
-                        Reusing logic from CartContext for formatPrice */
-                        formatPrice(item.quantity * (parseInt(item.price.replace(/[^0-9]/g, "")) || 0))}
-                      </span>
-                    </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
 
@@ -133,12 +190,21 @@ export default function CartPage() {
                   <span className="text-2xl font-serif text-[#5c3a1e]">{formatPrice(cartTotal)}</span>
                 </div>
                 <div className="pt-8">
-                  <Link 
-                    href="/checkout"
-                    className="block w-full text-center bg-black text-white py-4 text-[13px] uppercase tracking-widest font-medium hover:bg-[#101826] transition-colors"
-                  >
-                    Tiến hành thanh toán
-                  </Link>
+                  {isValidating || hasOutOfStock ? (
+                    <button 
+                      disabled
+                      className="w-full text-center bg-gray-400 text-white py-4 text-[13px] uppercase tracking-widest font-medium cursor-not-allowed"
+                    >
+                      {isValidating ? "Đang kiểm tra..." : "Vui lòng xoá sản phẩm hết hàng"}
+                    </button>
+                  ) : (
+                    <Link 
+                      href="/checkout"
+                      className="block w-full text-center bg-black text-white py-4 text-[13px] uppercase tracking-widest font-medium hover:bg-[#101826] transition-colors"
+                    >
+                      Tiến hành thanh toán
+                    </Link>
+                  )}
                 </div>
               </div>
             </div>
