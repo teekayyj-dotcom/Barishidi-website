@@ -62,16 +62,17 @@ const GET_PRODUCTS_QUERY = `
     products(first: 20) {
       nodes {
         databaseId
-        stockStatus
         name
         slug
         image {
           sourceUrl
         }
         ... on SimpleProduct {
+          stockStatus
           price
         }
         ... on VariableProduct {
+          stockStatus
           price
         }
         ... on ProductWithAttributes {
@@ -161,7 +162,6 @@ export async function getProductsByCategorySlug(slug: string, first: number = 3)
       products(first: $first, where: { categoryIn: $slug }) {
         nodes {
           databaseId
-          stockStatus
           name
           slug
           image {
@@ -189,7 +189,6 @@ export async function getProductsForMultipleCategories(slugs: string[], first: n
       ${aliasName}: products(first: ${first}, where: { categoryIn: ["${slug}"] }) {
         nodes {
           databaseId
-          stockStatus
           name
           slug
           image {
@@ -228,17 +227,18 @@ export async function getProductsBySlugs(slugs: string[], first: number = 20): P
       products(first: $first, where: { slugIn: $slugs }) {
         nodes {
           databaseId
-          stockStatus
           name
           slug
           image {
             sourceUrl
           }
           ... on SimpleProduct {
-            price
+          stockStatus
+          price
           }
           ... on VariableProduct {
-            price
+          stockStatus
+          price
           }
         }
       }
@@ -336,16 +336,17 @@ const GET_FEATURED_PRODUCTS_QUERY = `
     products(where: { featured: true }, first: 2) {
       nodes {
         databaseId
-        stockStatus
         name
         slug
         image {
           sourceUrl
         }
         ... on SimpleProduct {
+          stockStatus
           price
         }
         ... on VariableProduct {
+          stockStatus
           price
         }
         ... on ProductWithAttributes {
@@ -400,7 +401,6 @@ const GET_PRODUCT_BY_ID = `
   query GetProductById($id: ID!) {
     product(id: $id, idType: SLUG) {
       databaseId
-      stockStatus
       name
       sku
       slug
@@ -414,10 +414,12 @@ const GET_PRODUCT_BY_ID = `
         }
       }
       ... on SimpleProduct {
-        price
+          stockStatus
+          price
       }
       ... on VariableProduct {
-        price
+          stockStatus
+          price
       }
       ... on ProductWithAttributes {
         attributes {
@@ -561,16 +563,17 @@ const GET_PRODUCTS_BY_CATEGORY = `
     products(where: { categoryIn: [$categoryName] }, first: 20) {
       nodes {
         databaseId
-        stockStatus
         name
         slug
         image {
           sourceUrl
         }
         ... on SimpleProduct {
+          stockStatus
           price
         }
         ... on VariableProduct {
+          stockStatus
           price
         }
         ... on ProductWithAttributes {
@@ -630,7 +633,6 @@ const GET_ALL_CATEGORIES = `
     productCategories(first: 50, where: { hideEmpty: false }) {
       nodes {
         databaseId
-        stockStatus
         name
         slug
         description
@@ -708,16 +710,17 @@ const SEARCH_PRODUCTS_QUERY = `
     products(where: { search: $search }, first: 5) {
       nodes {
         databaseId
-        stockStatus
         name
         slug
         image {
           sourceUrl
         }
         ... on SimpleProduct {
+          stockStatus
           price
         }
         ... on VariableProduct {
+          stockStatus
           price
         }
         ... on ProductWithAttributes {
