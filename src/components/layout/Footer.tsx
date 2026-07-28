@@ -30,17 +30,17 @@ function ZaloIcon(props: React.SVGProps<SVGSVGElement>) {
 /* ─── Footer Data ─── */
 interface FooterColumn {
   title: string;
-  items: { label: string; href?: string; isInfo?: boolean; icon?: React.ReactNode }[];
+  items: { label: string; href?: string }[];
 }
 
 const FOOTER_COLUMNS: FooterColumn[] = [
   {
     title: "Thông tin về chúng tôi",
     items: [
-      { label: "Tầng 10 tòa nhà HTP số 434 Trần Khát Chân – Hà Nội", isInfo: true },
-      { label: "0916 684 166", href: "tel:0916684166", isInfo: true },
-      { label: "goldensun.com.vn", href: "mailto:contact@goldensun.com.vn", isInfo: true },
-      { label: "Số ĐKKD: 0104855803", isInfo: true },
+      { label: "Tầng 10 tòa nhà HTP số 434 Trần Khát Chân – Hà Nội" },
+      { label: "Gọi: 0916 684 166", href: "tel:0916684166" },
+      { label: "Email: goldensun.com.vn", href: "mailto:contact@goldensun.com.vn" },
+      { label: "Số ĐKKD: 0104855803" },
     ],
   },
   {
@@ -72,94 +72,93 @@ export function Footer() {
 
   return (
     <footer id="footercontent" className="bg-[#171717] text-[#fffaf2]">
+      <div className="max-w-[1600px] mx-auto px-6 md:px-12 lg:px-20 pt-14 pb-10 md:pt-16 md:pb-12">
 
-      {/* ── Main Content ── */}
-      <div className="max-w-[1600px] mx-auto px-6 md:px-12 lg:px-20 pt-16 pb-10 md:pt-20 md:pb-14">
+        {/* ── Row 1: Logo (left) + Social icons (right) ── */}
+        <div className="flex items-center justify-between mb-10 md:mb-12">
+          <Link href="/" className="block">
+            <Image
+              src="/logo/logo.webp"
+              alt="Barishidi Paris"
+              width={100}
+              height={50}
+              className="h-10 md:h-12 w-auto brightness-0 invert opacity-90"
+            />
+          </Link>
+          <div className="flex items-center gap-5">
+            {SOCIAL_LINKS.map((social) => (
+              <Link
+                key={social.label}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.label}
+                className="text-[#fffaf2] hover:opacity-60 transition-opacity duration-300"
+              >
+                {social.icon}
+              </Link>
+            ))}
+          </div>
+        </div>
 
-        {/* Desktop: 4 columns */}
-        <div className="hidden md:grid md:grid-cols-12 gap-8 lg:gap-12">
+        {/* ── Row 2 Desktop: 3 columns left + right section ── */}
+        <div className="hidden md:grid md:grid-cols-12 gap-8 lg:gap-10">
 
-          {/* Column 1 — Thông tin */}
-          <div className="col-span-4 lg:col-span-4">
-            <h4 className="text-[11px] tracking-[0.2em] uppercase font-medium mb-7 text-[#fffaf2]/90">
-              {FOOTER_COLUMNS[0].title}
-            </h4>
-            <ul className="space-y-4">
-              {FOOTER_COLUMNS[0].items.map((item) => (
-                <li key={item.label} className="text-[12px] leading-[1.8] tracking-[0.03em] text-[#a3a3a3]">
-                  {item.href ? (
-                    <Link href={item.href} className="hover:text-white transition-colors duration-300">
-                      {item.label}
-                    </Link>
-                  ) : (
-                    <span>{item.label}</span>
-                  )}
-                </li>
-              ))}
-            </ul>
+          {/* Left side — 3 link columns */}
+          <div className="col-span-7 grid grid-cols-3 gap-6 lg:gap-8">
+            {FOOTER_COLUMNS.map((column) => (
+              <div key={column.title}>
+                <h4 className="text-[11px] tracking-[0.15em] uppercase font-medium mb-6 text-[#fffaf2]/80">
+                  {column.title}
+                </h4>
+                <ul className="space-y-3">
+                  {column.items.map((item) => (
+                    <li key={item.label}>
+                      {item.href ? (
+                        <Link
+                          href={item.href}
+                          className="text-[12px] leading-[1.7] tracking-[0.02em] text-[#a3a3a3] hover:text-white transition-colors duration-300"
+                        >
+                          {item.label}
+                        </Link>
+                      ) : (
+                        <span className="text-[12px] leading-[1.7] tracking-[0.02em] text-[#a3a3a3]">
+                          {item.label}
+                        </span>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
 
-          {/* Column 2 — Khám phá */}
-          <div className="col-span-3 lg:col-span-3">
-            <h4 className="text-[11px] tracking-[0.2em] uppercase font-medium mb-7 text-[#fffaf2]/90">
-              {FOOTER_COLUMNS[1].title}
-            </h4>
-            <ul className="space-y-4">
-              {FOOTER_COLUMNS[1].items.map((item) => (
-                <li key={item.label}>
-                  <Link
-                    href={item.href || "#"}
-                    className="text-[12px] tracking-[0.03em] text-[#a3a3a3] hover:text-white transition-colors duration-300"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Column 3 — Dịch vụ */}
-          <div className="col-span-2 lg:col-span-2">
-            <h4 className="text-[11px] tracking-[0.2em] uppercase font-medium mb-7 text-[#fffaf2]/90">
-              {FOOTER_COLUMNS[2].title}
-            </h4>
-            <ul className="space-y-4">
-              {FOOTER_COLUMNS[2].items.map((item) => (
-                <li key={item.label}>
-                  <Link
-                    href={item.href || "#"}
-                    className="text-[12px] tracking-[0.03em] text-[#a3a3a3] hover:text-white transition-colors duration-300"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Column 4 — Theo dõi chúng tôi */}
-          <div className="col-span-3 lg:col-span-3">
-            <h4 className="text-[11px] tracking-[0.2em] uppercase font-medium mb-7 text-[#fffaf2]/90">
+          {/* Right side — Theo dõi chúng tôi (featured section like newsletter) */}
+          <div className="col-span-5 lg:pl-8">
+            <h4 className="text-[16px] md:text-[18px] font-serif tracking-[0.04em] text-[#fffaf2] mb-3">
               Theo dõi chúng tôi
             </h4>
-            <div className="flex items-center gap-5">
+            <p className="text-[12px] tracking-[0.02em] text-[#a3a3a3] mb-6 leading-relaxed">
+              Cập nhật những bộ sưu tập mới nhất, câu chuyện thương hiệu và ưu đãi độc quyền từ Barishidi Paris.
+            </p>
+            <div className="flex items-center gap-6">
               {SOCIAL_LINKS.map((social) => (
                 <Link
                   key={social.label}
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={social.label}
-                  className="text-[#a3a3a3] hover:text-white transition-colors duration-300"
+                  className="flex items-center gap-2 text-[#a3a3a3] hover:text-white transition-colors duration-300 group"
                 >
-                  {social.icon}
+                  <span className="group-hover:scale-110 transition-transform duration-300">{social.icon}</span>
+                  <span className="text-[11px] tracking-[0.08em] uppercase">{social.label}</span>
                 </Link>
               ))}
             </div>
           </div>
         </div>
 
-        {/* Mobile — Accordion */}
+        {/* ── Row 2 Mobile: Accordion ── */}
         <div className="md:hidden space-y-0">
           {FOOTER_COLUMNS.map((column, index) => (
             <div key={column.title} className="border-b border-[#333]">
@@ -167,9 +166,9 @@ export function Footer() {
                 onClick={() =>
                   setExpandedColumn(expandedColumn === index ? null : index)
                 }
-                className="flex items-center justify-between w-full py-5 text-[#fffaf2]"
+                className="flex items-center justify-between w-full py-4 text-[#fffaf2]"
               >
-                <span className="text-[11px] tracking-[0.2em] uppercase font-medium">
+                <span className="text-[11px] tracking-[0.15em] uppercase font-medium">
                   {column.title}
                 </span>
                 <ChevronDownIcon
@@ -183,7 +182,7 @@ export function Footer() {
                 className={cn(
                   "overflow-hidden transition-all duration-400",
                   expandedColumn === index
-                    ? "max-h-[300px] opacity-100 pb-5"
+                    ? "max-h-[300px] opacity-100 pb-4"
                     : "max-h-0 opacity-0"
                 )}
               >
@@ -192,12 +191,12 @@ export function Footer() {
                     {item.href ? (
                       <Link
                         href={item.href}
-                        className="text-[12px] tracking-[0.03em] text-[#a3a3a3] hover:text-white transition-colors duration-300"
+                        className="text-[12px] tracking-[0.02em] text-[#a3a3a3] hover:text-white transition-colors duration-300"
                       >
                         {item.label}
                       </Link>
                     ) : (
-                      <span className="text-[12px] tracking-[0.03em] text-[#a3a3a3]">
+                      <span className="text-[12px] tracking-[0.02em] text-[#a3a3a3]">
                         {item.label}
                       </span>
                     )}
@@ -206,62 +205,24 @@ export function Footer() {
               </ul>
             </div>
           ))}
-
-          {/* Social — Mobile (below accordion) */}
-          <div className="border-b border-[#333]">
-            <div className="py-5">
-              <span className="text-[11px] tracking-[0.2em] uppercase font-medium text-[#fffaf2] block mb-5">
-                Theo dõi chúng tôi
-              </span>
-              <div className="flex items-center gap-6">
-                {SOCIAL_LINKS.map((social) => (
-                  <Link
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.label}
-                    className="text-[#a3a3a3] hover:text-white transition-colors duration-300"
-                  >
-                    {social.icon}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
         </div>
       </div>
 
-      {/* ── Divider ── */}
-      <div className="border-t border-[#333]" />
-
-      {/* ── Bottom Bar: Logo + Copyright ── */}
-      <div className="max-w-[1600px] mx-auto px-6 md:px-12 lg:px-20 py-8 md:py-10">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-          {/* Logo */}
-          <Link href="/" className="block">
-            <Image
-              src="/logo/logo.webp"
-              alt="Barishidi Paris"
-              width={120}
-              height={60}
-              className="h-12 md:h-14 w-auto brightness-0 invert opacity-80 hover:opacity-100 transition-opacity duration-300"
-            />
-          </Link>
-
-          {/* Copyright + Legal links */}
-          <div className="flex flex-col md:flex-row items-center gap-3 md:gap-6 text-[10px] tracking-[0.1em] text-[#a3a3a3]/70">
-            <div className="flex items-center gap-4">
-              <Link href="/chinh-sach" className="hover:text-white transition-colors duration-300 uppercase">
+      {/* ── Bottom Bar ── */}
+      <div className="border-t border-[#333]">
+        <div className="max-w-[1600px] mx-auto px-6 md:px-12 lg:px-20 py-6">
+          <div className="flex flex-col md:flex-row items-center justify-center gap-3 text-[11px] tracking-[0.08em] text-[#a3a3a3]/60">
+            <div className="flex items-center gap-2">
+              <Link href="/chinh-sach" className="hover:text-white transition-colors duration-300">
                 Chính sách bảo mật
               </Link>
-              <span className="hidden md:inline text-[#333]">|</span>
-              <Link href="/dieu-khoan-dich-vu" className="hover:text-white transition-colors duration-300 uppercase">
+              <span>•</span>
+              <Link href="/dieu-khoan-dich-vu" className="hover:text-white transition-colors duration-300">
                 Điều khoản dịch vụ
               </Link>
+              <span>•</span>
+              <span>© {new Date().getFullYear()} Barishidi Paris</span>
             </div>
-            <span className="hidden md:inline text-[#333]">|</span>
-            <p>© {new Date().getFullYear()} Barishidi Paris. Tất cả quyền được bảo lưu.</p>
           </div>
         </div>
       </div>
