@@ -39,8 +39,8 @@ export default async function StyleGuideDetailPage({ params }: { params: Promise
       <div className="flex flex-col lg:flex-row min-h-[calc(100vh-80px)]">
         
         {/* Cột trái: Thông tin và Sản phẩm */}
-        <div className="w-full lg:w-1/2 flex flex-col justify-center px-6 md:px-16 lg:px-24 py-16 lg:py-24 order-2 lg:order-1 border-r border-gray-100 bg-[#fafafa] lg:bg-white">
-          <Link href="/kham-pha/cam-nang" className="inline-flex items-center text-sm font-sans text-gray-500 hover:text-gray-900 transition-colors mb-12">
+        <div className="w-full lg:w-1/2 flex flex-col justify-start px-6 md:px-16 lg:px-24 pt-12 lg:pt-16 pb-16 lg:pb-24 order-2 lg:order-1 border-r border-gray-100 bg-[#fafafa] lg:bg-white">
+          <Link href="/kham-pha/cam-nang" className="inline-flex items-center text-sm font-sans text-gray-500 hover:text-gray-900 transition-colors mb-6">
             <ArrowLeft className="w-4 h-4 mr-2" />
             Trở lại Lookbook
           </Link>
