@@ -188,7 +188,7 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
             </h3>
             <div className="space-y-6">
               {(categoryProducts[activeCategory?.slug || ""] || []).slice(0, 3).map((product: any, idx: number) => (
-                <div key={product.databaseId || idx} className="flex gap-4 group">
+                <Link href={`/product/${product.slug}`} key={product.databaseId || idx} className="flex gap-4 group cursor-pointer">
                   <div className="w-[80px] h-[100px] bg-gray-200 overflow-hidden flex-shrink-0">
                     <img 
                       src={product.image?.sourceUrl || "https://images.unsplash.com/photo-1593030761757-71fae4630b14?q=80&w=200&h=250&auto=format&fit=crop"} 
@@ -200,11 +200,11 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
                     <span className="text-[14px] font-sans text-[var(--barishidi-header-fg)] mb-2 line-clamp-2">
                       {product.name}
                     </span>
-                    <Link href={`/product/${product.slug}`} className="text-[11px] font-sans text-[var(--barishidi-text-secondary)] uppercase tracking-wider border-b border-[#e5e5e5] hover:border-[var(--barishidi-header-fg)] hover:text-[var(--barishidi-header-fg)] transition-all inline-block w-fit pb-0.5">
+                    <span className="text-[11px] font-sans text-[var(--barishidi-text-secondary)] uppercase tracking-wider border-b border-[#e5e5e5] group-hover:border-[var(--barishidi-header-fg)] group-hover:text-[var(--barishidi-header-fg)] transition-all inline-block w-fit pb-0.5">
                       Khám phá thêm
-                    </Link>
+                    </span>
                   </div>
-                </div>
+                </Link>
               ))}
             </div>
           </div>
