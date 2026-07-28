@@ -102,39 +102,73 @@ export function Footer() {
         </div>
 
         {/* ── Row 2 Desktop: 3 columns left + right section ── */}
-        <div className="hidden md:grid md:grid-cols-12 gap-8 lg:gap-10">
+        <div className="hidden md:grid md:grid-cols-12 gap-12 lg:gap-16">
 
-          {/* Left side — 3 link columns */}
-          <div className="col-span-7 grid grid-cols-3 gap-6 lg:gap-8">
-            {FOOTER_COLUMNS.map((column) => (
-              <div key={column.title}>
-                <h4 className="text-[11px] tracking-[0.15em] uppercase font-medium mb-6 text-[#fffaf2]/80">
-                  {column.title}
-                </h4>
-                <ul className="space-y-3">
-                  {column.items.map((item) => (
-                    <li key={item.label}>
-                      {item.href ? (
-                        <Link
-                          href={item.href}
-                          className="text-[12px] leading-[1.7] tracking-[0.02em] text-[#a3a3a3] hover:text-white transition-colors duration-300"
-                        >
-                          {item.label}
-                        </Link>
-                      ) : (
-                        <span className="text-[12px] leading-[1.7] tracking-[0.02em] text-[#a3a3a3]">
-                          {item.label}
-                        </span>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+          {/* Col 1 — Thông tin */}
+          <div className="col-span-3">
+            <h4 className="text-[11px] tracking-[0.15em] uppercase font-medium mb-6 text-[#fffaf2]/80">
+              {FOOTER_COLUMNS[0].title}
+            </h4>
+            <ul className="space-y-3">
+              {FOOTER_COLUMNS[0].items.map((item) => (
+                <li key={item.label}>
+                  {item.href ? (
+                    <Link
+                      href={item.href}
+                      className="text-[12px] leading-[1.7] tracking-[0.02em] text-[#a3a3a3] hover:text-white transition-colors duration-300"
+                    >
+                      {item.label}
+                    </Link>
+                  ) : (
+                    <span className="text-[12px] leading-[1.7] tracking-[0.02em] text-[#a3a3a3]">
+                      {item.label}
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
           </div>
 
-          {/* Right side — Newsletter */}
-          <div className="col-span-5 lg:pl-8">
+          {/* Col 2 — Khám phá */}
+          <div className="col-span-2">
+            <h4 className="text-[11px] tracking-[0.15em] uppercase font-medium mb-6 text-[#fffaf2]/80">
+              {FOOTER_COLUMNS[1].title}
+            </h4>
+            <ul className="space-y-3">
+              {FOOTER_COLUMNS[1].items.map((item) => (
+                <li key={item.label}>
+                  <Link
+                    href={item.href || "#"}
+                    className="text-[12px] leading-[1.7] tracking-[0.02em] text-[#a3a3a3] hover:text-white transition-colors duration-300"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Col 3 — Dịch vụ */}
+          <div className="col-span-2">
+            <h4 className="text-[11px] tracking-[0.15em] uppercase font-medium mb-6 text-[#fffaf2]/80">
+              {FOOTER_COLUMNS[2].title}
+            </h4>
+            <ul className="space-y-3">
+              {FOOTER_COLUMNS[2].items.map((item) => (
+                <li key={item.label}>
+                  <Link
+                    href={item.href || "#"}
+                    className="text-[12px] leading-[1.7] tracking-[0.02em] text-[#a3a3a3] hover:text-white transition-colors duration-300"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Col 4 — Newsletter */}
+          <div className="col-span-5">
             <h4 className="text-[16px] md:text-[18px] font-serif tracking-[0.04em] text-[#fffaf2] mb-3">
               Đăng ký nhận tin
             </h4>
