@@ -40,7 +40,7 @@ export function ProductCarousel({ products, hideDescription = false }: ProductCa
       )}
 
       {/* Carousel */}
-      <div className="relative">
+      <div className="relative max-w-[1600px] mx-auto">
         {/* Scroll Controls */}
         <button
           id="carousel-prev"

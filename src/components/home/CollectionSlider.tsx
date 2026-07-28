@@ -150,7 +150,7 @@ export function CollectionSlider({ collections }: CollectionSliderProps) {
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/10 pointer-events-none" />
           
           {/* Bottom Left Content */}
-          <div className="absolute inset-0 flex flex-col items-start justify-end pb-16 md:pb-24 px-8 md:px-16 text-white pointer-events-none z-30">
+          <div className="absolute inset-0 flex flex-col items-start justify-end pb-16 md:pb-24 px-6 md:px-12 lg:px-20 text-white pointer-events-none z-30 max-w-[1600px] mx-auto">
             <h2 className="slide-content font-serif text-xl md:text-3xl lg:text-4xl font-normal tracking-normal mb-4">
               {collection.title}
             </h2>
