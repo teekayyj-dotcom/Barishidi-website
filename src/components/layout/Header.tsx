@@ -59,6 +59,20 @@ export function Header({ transparentOnTop = true, categories = [], posts = [], i
   const hoverTimeout = useRef<NodeJS.Timeout | null>(null);
   const lastScrollY = useRef(0);
   const headerRef = useRef<HTMLElement>(null);
+  
+  const [prevCartCount, setPrevCartCount] = useState(cartCount);
+  const [prevWishlistCount, setPrevWishlistCount] = useState(wishlistCount);
+
+  // Show header when cart or wishlist count increases
+  useEffect(() => {
+    if (cartCount > prevCartCount || wishlistCount > prevWishlistCount) {
+      if (headerState === 'hidden-animated' || headerState === 'hidden-instant') {
+        setHeaderState('visible');
+      }
+    }
+    setPrevCartCount(cartCount);
+    setPrevWishlistCount(wishlistCount);
+  }, [cartCount, wishlistCount, headerState]);
 
   useGSAP(() => {
     if (!headerRef.current) return;
