@@ -10,8 +10,17 @@ interface ProductGalleryProps {
 
 export function ProductGallery({ images }: ProductGalleryProps) {
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const [isZoomed, setIsZoomed] = useState(false);
+  const [mousePos, setMousePos] = useState({ x: 50, y: 50 });
 
   if (!images || images.length === 0) return null;
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const { left, top, width, height } = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - left) / width) * 100;
+    const y = ((e.clientY - top) / height) * 100;
+    setMousePos({ x, y });
+  };
 
   return (
     <div className="flex flex-col-reverse md:flex-row justify-between flex-1 w-full gap-4 md:gap-8 lg:gap-12 py-8 md:py-12 min-w-0">
@@ -37,12 +46,23 @@ export function ProductGallery({ images }: ProductGalleryProps) {
         ))}
       </div>
 
-      <div className="relative w-full flex-1 aspect-square md:aspect-[3/4] lg:aspect-[2/3] max-h-[85vh] bg-[#f5f5f5]">
+      <div 
+        className="relative w-full flex-1 aspect-square md:aspect-[3/4] lg:aspect-[2/3] max-h-[85vh] bg-[#f5f5f5] overflow-hidden cursor-crosshair"
+        onMouseEnter={() => setIsZoomed(true)}
+        onMouseLeave={() => setIsZoomed(false)}
+        onMouseMove={handleMouseMove}
+      >
         <Image
           src={images[selectedIndex]}
           alt={`Product image ${selectedIndex + 1}`}
           fill
-          className="object-cover"
+          className={cn(
+            "object-cover transition-transform duration-200 ease-out",
+            isZoomed ? "scale-[2]" : "scale-100"
+          )}
+          style={{
+            transformOrigin: isZoomed ? `${mousePos.x}% ${mousePos.y}%` : 'center center',
+          }}
           sizes="(max-width: 768px) 100vw, 50vw"
           priority
         />
