@@ -5,16 +5,16 @@ export default function HomeLoading() {
     <main className="relative w-full animate-in fade-in duration-700 bg-white">
       
       {/* Hero Section Skeleton (100vh) */}
-      <section className="relative w-full h-screen overflow-hidden bg-gray-900">
-        <Skeleton className="absolute inset-0 w-full h-full rounded-none bg-gray-800" />
+      <section className="relative w-full h-screen overflow-hidden bg-gray-100">
+        <Skeleton className="absolute inset-0 w-full h-full rounded-none bg-gray-200" />
         
-        {/* Dark overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent" />
+        {/* Dark overlay (lighter for skeleton) */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
         
         {/* Content Skeleton */}
         <div className="absolute inset-0 flex flex-col items-start justify-end pb-16 md:pb-24 px-4 md:px-8 lg:px-12">
-          <Skeleton className="h-8 md:h-12 w-64 md:w-96 mb-6 rounded-none bg-white/20" />
-          <Skeleton className="h-6 md:h-8 w-32 rounded-none bg-white/20" />
+          <Skeleton className="h-8 md:h-12 w-64 md:w-96 mb-6 rounded-none bg-white/60" />
+          <Skeleton className="h-6 md:h-8 w-32 rounded-none bg-white/60" />
         </div>
       </section>
 
