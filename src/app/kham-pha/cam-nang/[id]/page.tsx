@@ -61,8 +61,8 @@ export default async function StyleGuideDetailPage({ params }: { params: Promise
             {products.length > 0 ? (
               products.map((product) => (
                 <Link 
-                  key={product.databaseId} 
-                  href={`/product/${product.slug}`}
+                  key={product.databaseId || product.slug} 
+                  href={product.href || `/product/${product.slug}`}
                   className="flex items-center gap-6 group p-4 -ml-4 hover:bg-gray-50 transition-colors rounded-lg"
                 >
                   <div className="w-24 h-32 relative bg-gray-100 flex-shrink-0 overflow-hidden">

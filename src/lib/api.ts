@@ -198,7 +198,8 @@ export async function getProductsBySlugs(slugs: string[], first: number = 20): P
     const rawPrice = node.price ? node.price.replace(/&nbsp;/g, ' ') : "Liên hệ";
     return {
       ...node,
-      price: rawPrice
+      price: rawPrice,
+      href: `/product/${node.databaseId || node.slug}`
     };
   });
 }
