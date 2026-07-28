@@ -536,7 +536,7 @@ export async function getCategorySlugs(): Promise<string[]> {
 // 5. Lấy sản phẩm theo Category Slug
 const GET_PRODUCTS_BY_CATEGORY = `
   query GetProductsByCategory($categoryName: String!) {
-    products(where: { category: $categoryName }, first: 20) {
+    products(where: { categoryIn: [$categoryName] }, first: 20) {
       nodes {
         databaseId
         name
