@@ -198,7 +198,7 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
               Sản phẩm mới nhất
             </h3>
             <div className="space-y-6">
-              {(categoryProducts[activeCategory?.slug || ""] || []).slice(0, 3).map((product: any, idx: number) => (
+              {(categoryProducts[activeCategory?.slug || hoveredSlug || ""] || []).slice(0, 3).map((product: any, idx: number) => (
                 <Link href={`/product/${product.slug}`} key={product.databaseId || idx} className="flex gap-4 group cursor-pointer">
                   <div className="w-[80px] h-[100px] bg-gray-200 overflow-hidden flex-shrink-0">
                     <img 

@@ -36,13 +36,17 @@ export default async function RootLayout({
   
   try {
     // Dùng import động hoặc lấy từ api.ts để gọi hàm
-    const { getProductsForMultipleCategories } = await import('@/lib/api');
+    const { getProductsForMultipleCategories, getProducts } = await import('@/lib/api');
     
     // Lấy tất cả slug của danh mục
     const allSlugs = categories.map(c => c.slug);
     
     // Gửi 1 request duy nhất tới GraphQL để lấy 3 sản phẩm mới nhất của mỗi danh mục
     initialCategoryProducts = await getProductsForMultipleCategories(allSlugs, 3);
+    
+    // Thêm danh sách sản phẩm mới nhất toàn hệ thống cho mục "Sản phẩm mới"
+    const latestProducts = await getProducts();
+    initialCategoryProducts['san-pham-moi'] = latestProducts.slice(0, 3);
   } catch (error) {
     // Bỏ qua lỗi để không làm hỏng trang
     console.error("Failed to prefetch multiple categories:", error);
