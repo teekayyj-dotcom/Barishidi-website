@@ -110,7 +110,8 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
   if (hoveredSlug === 'san-pham-moi') {
     subCategories = [
       { id: 'cat-giay', name: 'Giày', slug: 'giay' },
-      { id: 'cat-tui-xach', name: 'Túi xách, vali', slug: 'tui-xach-vali' },
+      { id: 'cat-tui-xach', name: 'Túi xách', slug: 'tui-xach' },
+      { id: 'cat-vali', name: 'Vali', slug: 'vali' },
       { id: 'cat-ao', name: 'Áo', slug: 'ao' },
       { id: 'cat-quan', name: 'Quần', slug: 'quan' },
       { id: 'cat-phu-kien', name: 'Phụ kiện', slug: 'phu-kien' },
