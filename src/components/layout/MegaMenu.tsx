@@ -106,10 +106,6 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
 
   // Lọc lấy các danh mục con của mục đang được hover
   let subCategories = categories.filter(c => c.parentSlug === hoveredSlug);
-  
-  if (hoveredSlug === 'do-may-san') {
-    subCategories = subCategories.filter(c => c.slug !== 'ao');
-  }
 
   if (hoveredSlug === 'san-pham-moi') {
     subCategories = [
