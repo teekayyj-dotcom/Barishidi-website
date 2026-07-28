@@ -22,6 +22,7 @@ export function SmoothScroll({ children }: { children?: React.ReactNode }) {
       touchMultiplier: 2,
     });
     lenisRef.current = lenis;
+    (window as any).lenis = lenis;
 
     // Register ScrollTrigger
     gsap.registerPlugin(ScrollTrigger);

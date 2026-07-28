@@ -27,10 +27,14 @@ export function HomeParallaxHandler() {
 
     const snapTo = (targetY: number) => {
       isAnimating = true;
-      window.scrollTo({ top: targetY, behavior: "smooth" });
+      if (typeof window !== 'undefined' && (window as any).lenis) {
+        (window as any).lenis.scrollTo(targetY, { duration: 1.2, lock: true });
+      } else {
+        window.scrollTo({ top: targetY, behavior: "smooth" });
+      }
       setTimeout(() => {
         isAnimating = false;
-      }, 1000);
+      }, 1200);
     };
 
     const handleTouchStart = (e: TouchEvent) => {
