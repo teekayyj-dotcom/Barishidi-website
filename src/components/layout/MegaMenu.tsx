@@ -29,27 +29,63 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
     ? categories.find(c => c.slug === hoveredSubSlug) 
     : categories.find(c => c.slug === hoveredSlug);
 
-  // Pre-fetch products for all categories on mount to prevent delay on hover
+  // 1. Hover-based fetch (đảm bảo luôn có data nếu user hover nhanh)
+  useEffect(() => {
+    if (!activeCategory?.slug) return;
+    const slug = activeCategory.slug;
+    
+    setCategoryProducts(prev => {
+      // Nếu đã có data hoặc đang fetch (mảng rỗng) thì bỏ qua
+      if (prev[slug] !== undefined) return prev;
+      
+      // Fetch ngay lập tức cho danh mục đang hover
+      getProductsByCategorySlugAction(slug).then(products => {
+        if (products && products.length > 0) {
+          setCategoryProducts(current => ({ ...current, [slug]: products }));
+        }
+      });
+      return { ...prev, [slug]: [] };
+    });
+  }, [activeCategory?.slug]);
+
+  // 2. Background Pre-fetch (tải trước tuần tự sau khi web đã load xong 2s để không gây lag mượt mà)
   useEffect(() => {
     if (!categories || categories.length === 0) return;
     
-    categories.forEach(category => {
-      const slug = category.slug;
-      // Chỉ fetch nếu chưa có dữ liệu (kể cả mảng rỗng)
-      setCategoryProducts(prev => {
-        if (prev[slug] !== undefined) return prev;
+    let isMounted = true;
+    const timer = setTimeout(async () => {
+      for (const category of categories) {
+        if (!isMounted) break;
         
-        // Gọi API fetch
-        getProductsByCategorySlugAction(slug).then(products => {
-          if (products && products.length > 0) {
-            setCategoryProducts(current => ({ ...current, [slug]: products }));
+        const slug = category.slug;
+        
+        // Kiểm tra xem đã fetch chưa (dùng callback để lấy state mới nhất)
+        let alreadyFetched = false;
+        setCategoryProducts(prev => {
+          if (prev[slug] !== undefined) {
+            alreadyFetched = true;
+            return prev;
           }
+          return { ...prev, [slug]: [] }; // Đánh dấu là đang fetch
         });
         
-        // Đánh dấu là đang fetch bằng mảng rỗng
-        return { ...prev, [slug]: [] };
-      });
-    });
+        if (alreadyFetched) continue;
+        
+        try {
+          const products = await getProductsByCategorySlugAction(slug);
+          if (products && products.length > 0 && isMounted) {
+            setCategoryProducts(prev => ({ ...prev, [slug]: products }));
+          }
+        } catch (error) {
+          // Ignore
+        }
+      }
+    }, 2500); // Đợi 2.5s cho mượt
+    
+    return () => {
+      isMounted = false;
+      clearTimeout(timer);
+    };
   }, [categories]);
 
   // Lọc lấy các danh mục con của mục đang được hover
