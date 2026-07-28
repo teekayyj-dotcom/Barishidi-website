@@ -11,8 +11,9 @@ export async function generateStaticParams() {
   }));
 }
 
-export default async function StyleGuideDetailPage({ params }: { params: { id: string } }) {
-  const guide = await getLookbookBySlug(params.id);
+export default async function StyleGuideDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const guide = await getLookbookBySlug(id);
   
   if (!guide) {
     notFound();
