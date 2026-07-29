@@ -5,6 +5,13 @@ import Link from "next/link";
 
 // Next.js SSR real-time rendering
 
+export async function generateStaticParams() {
+  const slugs = await getCategorySlugs();
+  return slugs.map((slug) => ({
+    category: slug,
+  }));
+}
+
 export default async function CategoryPage({ params }: { params: Promise<{ category: string }> }) {
   const resolvedParams = await params;
   const categorySlug = resolvedParams.category;

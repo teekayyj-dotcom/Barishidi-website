@@ -8,6 +8,13 @@ import { notFound } from "next/navigation";
 // Next.js SSR real-time rendering
 
 // Note: Ensure page component signature works with Next.js App Router for dynamic params
+export async function generateStaticParams() {
+  const ids = await getAllProductIds();
+  return ids.map((id) => ({
+    id,
+  }));
+}
+
 export default async function ProductPage({ params }: { params: Promise<{ id: string }> }) {
   // Await the params object before accessing its properties (Next.js 15+ requirement)
   const resolvedParams = await params;

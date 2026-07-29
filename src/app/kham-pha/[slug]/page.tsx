@@ -4,6 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 
 // Next.js SSR real-time rendering
+export async function generateStaticParams() {
+  const posts = await getAllPosts();
+  return posts.map((post) => ({
+    slug: post.href.split('/').pop() || '',
+  }));
+}
+
 export default async function PostDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const resolvedParams = await params;
   const post = await getPostBySlug(resolvedParams.slug);

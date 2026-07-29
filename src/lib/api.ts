@@ -374,7 +374,7 @@ const GET_FEATURED_PRODUCTS_QUERY = `
 `;
 
 export async function getFeaturedProducts(): Promise<Product[]> {
-  const data = await fetchGraphQL(GET_FEATURED_PRODUCTS_QUERY, {}, { cache: 'no-store' });
+  const data = await fetchGraphQL(GET_FEATURED_PRODUCTS_QUERY, {});
   if (!data?.products?.nodes) return [];
 
   return data.products.nodes.map((node: any) => {
