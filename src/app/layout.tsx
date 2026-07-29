@@ -21,6 +21,10 @@ export const metadata: Metadata = {
     "Venezia leather",
     "patina",
   ],
+  icons: {
+    icon: "/logo/favicon.png",
+    apple: "/logo/favicon.png",
+  },
 };
 
 export default async function RootLayout({
