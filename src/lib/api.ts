@@ -690,7 +690,7 @@ const GET_TOP_CATEGORIES = `
 `;
 
 export async function getTopCategories(): Promise<{ label: string, href: string }[]> {
-  const data = await fetchGraphQL(GET_TOP_CATEGORIES, {}, { cache: 'no-store' });
+  const data = await fetchGraphQL(GET_TOP_CATEGORIES, {});
   if (!data?.productCategories?.nodes) return [];
   
   // Lọc bỏ danh mục mặc định "Uncategorized"
