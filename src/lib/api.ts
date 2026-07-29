@@ -28,10 +28,12 @@ export async function fetchGraphQL(query: string, variables = {}, nextOptions?: 
   const WP_URL = process.env.WORDPRESS_API_URL || process.env.NEXT_PUBLIC_WORDPRESS_API_URL || "https://gluten-pope-cucumber.ngrok-free.dev/graphql";
   
   let fetchUrl = WP_URL;
-  const headers: HeadersInit = { 
+  const headers: Record<string, string> = { 
     "Content-Type": "application/json",
-    "ngrok-skip-browser-warning": "true" 
   };
+  if (WP_URL.includes('ngrok')) {
+    headers["ngrok-skip-browser-warning"] = "true";
+  }
 
   try {
     const urlObj = new URL(WP_URL);
