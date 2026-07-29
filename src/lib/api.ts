@@ -898,7 +898,7 @@ const GET_SHOWROOMS_QUERY = `
         title
         showroomInfo {
           listStore
-          vincomBaTriU
+          phoneNumber
         }
       }
     }
@@ -912,6 +912,6 @@ export async function getShowrooms(): Promise<StoreLocation[]> {
   return data.showrooms.nodes.map((node: any) => ({
     name: node.title,
     address: node.showroomInfo?.listStore || "",
-    phoneNumber: node.showroomInfo?.vincomBaTriU || "",
+    phoneNumber: node.showroomInfo?.phoneNumber || "",
   }));
 }
