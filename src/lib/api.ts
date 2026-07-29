@@ -6,6 +6,24 @@ export interface StoreLocation {
   phoneNumber: string;
 }
 
+export function formatVndPrice(priceHtml: string): string {
+  if (!priceHtml) return "Liên hệ";
+  let cleaned = priceHtml.replace(/&nbsp;/g, ' ').replace(/&#36;/g, '');
+  if (cleaned.includes('₫') || cleaned.toLowerCase().includes('vnd')) {
+    return cleaned.replace(/<[^>]*>?/gm, ''); 
+  }
+  const match = cleaned.match(/[\d,\.]+/);
+  if (!match) return cleaned.replace(/<[^>]*>?/gm, '');
+  let numberStr = match[0];
+  if (numberStr.endsWith('.00')) {
+    numberStr = numberStr.substring(0, numberStr.length - 3);
+  }
+  numberStr = numberStr.replace(/,/g, '');
+  const num = parseInt(numberStr, 10);
+  if (isNaN(num)) return cleaned.replace(/<[^>]*>?/gm, '');
+  return new Intl.NumberFormat('vi-VN').format(num) + '₫';
+}
+
 export async function fetchGraphQL(query: string, variables = {}, nextOptions?: RequestInit) {
   const WP_URL = process.env.WORDPRESS_API_URL || process.env.NEXT_PUBLIC_WORDPRESS_API_URL || "https://gluten-pope-cucumber.ngrok-free.dev/graphql";
   
@@ -119,7 +137,7 @@ export async function getProducts(): Promise<Product[]> {
   }
 
   return data.products.nodes.map((node: any) => {
-    const rawPrice = node.price ? node.price.replace(/&nbsp;/g, ' ') : "Liên hệ";
+    const rawPrice = formatVndPrice(node.price);
     
     const material = extractAttributeTerms(node, ['pa_chat-lieu', 'chat-lieu', 'pa_material', 'material']) || "Premium Material";
     
