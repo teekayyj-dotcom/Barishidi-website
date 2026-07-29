@@ -274,12 +274,12 @@ export async function getLookbooks(): Promise<any[]> {
             }
           }
           lookbookFields {
-            nhThumbnailDC {
+            thumbnailImage {
               node {
                 sourceUrl
               }
             }
-            sNPhMTrongBTrangPhC {
+            relatedProducts {
               nodes {
                 ... on Product {
                   slug
@@ -309,12 +309,12 @@ export async function getLookbookBySlug(slug: string): Promise<any> {
           }
         }
         lookbookFields {
-          nhThumbnailDC {
+          thumbnailImage {
             node {
               sourceUrl
             }
           }
-          sNPhMTrongBTrangPhC {
+          relatedProducts {
             nodes {
               ... on Product {
                 slug

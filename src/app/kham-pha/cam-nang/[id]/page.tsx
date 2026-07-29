@@ -6,6 +6,9 @@ import { ArrowLeft } from "lucide-react";
 
 export async function generateStaticParams() {
   const guides = await getLookbooks();
+  if (!guides || guides.length === 0) {
+    return [{ id: 'empty-placeholder' }];
+  }
   return guides.map((guide) => ({
     id: guide.slug,
   }));
@@ -20,7 +23,7 @@ export default async function StyleGuideDetailPage({ params }: { params: Promise
   }
 
   // Lấy danh sách sản phẩm thật từ WordPress thông qua slug
-  const productSlugs = guide.lookbookFields?.sNPhMTrongBTrangPhC?.nodes?.map((n: any) => n.slug) || [];
+  const productSlugs = guide.lookbookFields?.relatedProducts?.nodes?.map((n: any) => n.slug) || [];
   const products = productSlugs.length > 0 ? await getProductsBySlugs(productSlugs) : [];
   
   // Các bộ sưu tập khác
@@ -28,7 +31,7 @@ export default async function StyleGuideDetailPage({ params }: { params: Promise
   const otherGuides = allGuides.filter(g => g.slug !== guide.slug).slice(0, 3);
 
   // Fallback data
-  const imageUrl = guide.featuredImage?.node?.sourceUrl || guide.lookbookFields?.nhThumbnailDC?.node?.sourceUrl || "https://images.unsplash.com/photo-1594938298596-8809ff8f9a94?q=80&w=1200&h=1600&auto=format&fit=crop";
+  const imageUrl = guide.featuredImage?.node?.sourceUrl || guide.lookbookFields?.thumbnailImage?.node?.sourceUrl || "https://images.unsplash.com/photo-1594938298596-8809ff8f9a94?q=80&w=1200&h=1600&auto=format&fit=crop";
   // Remove HTML tags from content if needed for description, or render it as HTML. 
   // The content has <p> tags. We can strip tags or use dangerouslySetInnerHTML
   const cleanDescription = guide.content ? guide.content.replace(/(<([^>]+)>)/gi, "") : "Mô tả chi tiết đang được cập nhật.";
@@ -134,7 +137,7 @@ export default async function StyleGuideDetailPage({ params }: { params: Promise
             >
               <div className="relative overflow-hidden bg-gray-100 aspect-[3/4] mb-6">
                 <Image
-                  src={other.lookbookFields?.nhThumbnailDC?.node?.sourceUrl || "https://images.unsplash.com/photo-1594938298596-8809ff8f9a94?q=80&w=600&h=800&auto=format&fit=crop"}
+                  src={other.lookbookFields?.thumbnailImage?.node?.sourceUrl || "https://images.unsplash.com/photo-1594938298596-8809ff8f9a94?q=80&w=600&h=800&auto=format&fit=crop"}
                   alt={other.title}
                   fill
                   className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"

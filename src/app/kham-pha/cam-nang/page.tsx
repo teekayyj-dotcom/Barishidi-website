@@ -36,7 +36,7 @@ export default async function StyleGuideGalleryPage() {
             >
               <div className="relative overflow-hidden bg-gray-100 aspect-[3/4]">
                 <Image
-                  src={guide.lookbookFields?.nhThumbnailDC?.node?.sourceUrl || "https://images.unsplash.com/photo-1594938298596-8809ff8f9a94?q=80&w=600&h=800&auto=format&fit=crop"}
+                  src={guide.lookbookFields?.thumbnailImage?.node?.sourceUrl || "https://images.unsplash.com/photo-1594938298596-8809ff8f9a94?q=80&w=600&h=800&auto=format&fit=crop"}
                   alt={guide.title}
                   fill
                   className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"

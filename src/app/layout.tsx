@@ -70,7 +70,7 @@ export default async function RootLayout({
     menuBanners.sale = saleCat?.imageUrl || null;
     menuBanners.sanPhamMoi = sanPhamMoiCat?.imageUrl || null;
     menuBanners.lookbook = latestLookbook?.featuredImage?.node?.sourceUrl 
-      || latestLookbook?.lookbookFields?.nhThumbnailDC?.node?.sourceUrl 
+      || latestLookbook?.lookbookFields?.thumbnailImage?.node?.sourceUrl 
       || null;
 
   } catch (error) {
