@@ -1,27 +1,19 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
 
-  # Bỏ qua thư mục wp-content nếu frontend và backend chung host (để không chặn API/ảnh)
-  RewriteCond %{REQUEST_URI} ^/wp-content/ [NC]
-  RewriteRule ^ - [L]
-
-  # Bỏ dấu gạch chéo ở cuối URL (Trailing Slash Redirect) để Next.js hiểu đúng file html
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule ^(.*)/$ /$1 [L,R=301]
-
-  # Bỏ qua wp-admin hoặc graphql nếu chung host
+  # Bỏ qua wp-content, wp-admin hoặc graphql nếu chung host
+  RewriteCond %{REQUEST_URI} ^/wp-content/ [NC,OR]
   RewriteCond %{REQUEST_URI} ^/wp-admin/ [NC,OR]
   RewriteCond %{REQUEST_URI} ^/graphql$ [NC]
   RewriteRule ^ - [L]
 
-  # Xử lý Next.js Static Export: Tự động thêm đuôi .html nếu file tồn tại
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteCond %{REQUEST_FILENAME}.html -f
-  RewriteRule ^(.*)$ $1.html [L]
+  # Bắt buộc thêm dấu gạch chéo (Trailing Slash) vào cuối URL nếu nó là thư mục
+  # (Next.js tạo thư mục cho mỗi trang với cấu hình trailingSlash: true)
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_URI} !(/$)
+  RewriteRule ^(.*)$ %{REQUEST_URI}/ [L,R=301]
 
-  # Xử lý route động hoặc các trang không tìm thấy (SPA fallback) 
-  # theo rule của project, tuy nhiên Next.js export ưu tiên .html trước
+  # Fallback cho SPA (đối với các route không tồn tại, Next.js sẽ xử lý 404)
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule ^(.*)$ /index.html [L]
