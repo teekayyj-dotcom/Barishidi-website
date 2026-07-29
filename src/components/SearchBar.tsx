@@ -14,31 +14,26 @@ interface SearchBarProps {
   isOpen: boolean;
   onClose: () => void;
   isTransparent?: boolean;
+  initialFeaturedProducts?: Product[];
+  initialTopCategories?: {label: string, href: string}[];
 }
 
-export function SearchBar({ isOpen, onClose }: SearchBarProps) {
+export function SearchBar({ isOpen, onClose, initialFeaturedProducts = [], initialTopCategories = [] }: SearchBarProps) {
   const router = useRouter();
   const { query, setQuery, results, isLoading, isOpen: isResultsOpen, setIsOpen: setIsResultsOpen, clearSearch } = useSearch();
   const [activeIndex, setActiveIndex] = useState(-1);
   const [shouldRender, setShouldRender] = useState(isOpen);
-  const [featuredProducts, setFeaturedProducts] = useState<Product[]>([]);
-  const [suggestions, setSuggestions] = useState<{label: string, href: string}[]>([]);
+  const [featuredProducts, setFeaturedProducts] = useState<Product[]>(initialFeaturedProducts);
+  const [suggestions, setSuggestions] = useState<{label: string, href: string}[]>(initialTopCategories);
   const containerRef = useRef<HTMLDivElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    // Fetch featured products for "You May Also Like"
-    getFeaturedProducts().then(products => {
-      setFeaturedProducts(products);
-    }).catch(console.error);
-
-    // Fetch top categories for "Suggestions"
-    getTopCategories().then(categories => {
-      setSuggestions(categories);
-    }).catch(console.error);
-  }, []);
+    if (initialFeaturedProducts.length > 0) setFeaturedProducts(initialFeaturedProducts);
+    if (initialTopCategories.length > 0) setSuggestions(initialTopCategories);
+  }, [initialFeaturedProducts, initialTopCategories]);
 
   useEffect(() => {
     if (isOpen) {

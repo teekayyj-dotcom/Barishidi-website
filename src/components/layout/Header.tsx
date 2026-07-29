@@ -40,9 +40,10 @@ interface HeaderProps {
   posts?: PostData[];
   initialCategoryProducts?: Record<string, any[]>;
   menuBanners?: { sale: string | null, lookbook: string | null, sanPhamMoi: string | null };
+  searchData?: { featuredProducts: any[], topCategories: any[] };
 }
 
-export function Header({ transparentOnTop = true, categories = [], posts = [], initialCategoryProducts = {}, menuBanners }: HeaderProps) {
+export function Header({ transparentOnTop = true, categories = [], posts = [], initialCategoryProducts = {}, menuBanners, searchData = { featuredProducts: [], topCategories: [] } }: HeaderProps) {
   const pathname = usePathname();
   const isHomePage = pathname === '/';
   const isCategoryPage = pathname.startsWith('/collections/') && pathname !== '/collections';
@@ -325,6 +326,8 @@ export function Header({ transparentOnTop = true, categories = [], posts = [], i
         isOpen={isSearchOpen} 
         onClose={() => setIsSearchOpen(false)} 
         isTransparent={isTransparent}
+        initialFeaturedProducts={searchData.featuredProducts}
+        initialTopCategories={searchData.topCategories}
       />
     </>
   );

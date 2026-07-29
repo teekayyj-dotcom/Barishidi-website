@@ -33,10 +33,18 @@ export default async function RootLayout({
   // Tải trước (pre-fetch) sản phẩm của TẤT CẢ danh mục ngay từ server (tối ưu tốc độ 0s delay cho Mega Menu)
   let initialCategoryProducts: Record<string, any[]> = {};
   let menuBanners = { sale: null as string | null, lookbook: null as string | null, sanPhamMoi: null as string | null };
+  let searchData = { featuredProducts: [] as any[], topCategories: [] as any[] };
   
   try {
     // Dùng import động hoặc lấy từ api.ts để gọi hàm
-    const { getProductsForMultipleCategories, getProducts, getLookbooks } = await import('@/lib/api');
+    const { getProductsForMultipleCategories, getProducts, getLookbooks, getFeaturedProducts, getTopCategories } = await import('@/lib/api');
+    
+    const [fetchedFeatured, fetchedTop] = await Promise.all([
+      getFeaturedProducts(),
+      getTopCategories()
+    ]);
+    searchData.featuredProducts = fetchedFeatured;
+    searchData.topCategories = fetchedTop;
     
     // Lấy tất cả slug của danh mục
     const allSlugs = categories.map(c => c.slug);
@@ -78,7 +86,7 @@ export default async function RootLayout({
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <AppProviders>
           <SmoothScroll>
-            <Header categories={categories} posts={posts.slice(0, 4)} initialCategoryProducts={initialCategoryProducts} menuBanners={menuBanners} />
+            <Header categories={categories} posts={posts.slice(0, 4)} initialCategoryProducts={initialCategoryProducts} menuBanners={menuBanners} searchData={searchData} />
             <main className="flex-1">{children}</main>
             <Footer />
           </SmoothScroll>
