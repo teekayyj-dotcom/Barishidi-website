@@ -7,6 +7,9 @@ import Link from "next/link";
 
 export async function generateStaticParams() {
   const slugs = await getCategorySlugs();
+  if (!slugs || slugs.length === 0) {
+    return [{ category: 'empty-placeholder' }];
+  }
   return slugs.map((slug) => ({
     category: slug,
   }));

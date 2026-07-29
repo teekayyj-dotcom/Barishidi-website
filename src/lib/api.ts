@@ -48,14 +48,31 @@ export async function fetchGraphQL(query: string, variables = {}, nextOptions?: 
     // Nếu URL parse lỗi, giữ nguyên WP_URL
   }
   
-  try {
-    const res = await fetch(fetchUrl, {
-      method: "POST",
-      headers,
-      body: JSON.stringify({ query, variables }),
-      ...nextOptions,
-    });
+  let res;
+  let retries = 3;
+  while (retries > 0) {
+    try {
+      res = await fetch(fetchUrl, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({ query, variables }),
+        ...nextOptions,
+      });
+      break; // Success, exit retry loop
+    } catch (error) {
+      console.error(`Fetch failed (retries left: ${retries - 1}):`, error);
+      retries--;
+      if (retries === 0) throw error;
+      // Wait 2 seconds before retrying
+      await new Promise(resolve => setTimeout(resolve, 2000));
+    }
+  }
 
+  if (!res) {
+    throw new Error("Failed to fetch after retries");
+  }
+
+  try {
     const jsonString = await res.text();
     // Đưa link ảnh về dạng relative (/wp-content/...) để Netlify Edge Function xử lý bypass Ngrok
     const replacedJsonString = jsonString

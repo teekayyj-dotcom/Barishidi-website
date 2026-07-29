@@ -10,6 +10,9 @@ import { notFound } from "next/navigation";
 // Note: Ensure page component signature works with Next.js App Router for dynamic params
 export async function generateStaticParams() {
   const ids = await getAllProductIds();
+  if (!ids || ids.length === 0) {
+    return [{ id: 'empty-placeholder' }];
+  }
   return ids.map((id) => ({
     id,
   }));
