@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: "export",
+  generateBuildId: async () => 'barishidi-build',
   trailingSlash: true,
   typescript: {
     ignoreBuildErrors: true,
