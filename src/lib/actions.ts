@@ -1,4 +1,3 @@
-"use server";
 
 import { searchProducts, getFeaturedProducts, getTopCategories, getProductsByCategorySlug, getProductsBySlugs } from './api';
 

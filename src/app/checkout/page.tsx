@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useCart } from "@/context/CartContext";
-import { getProductsBySlugsAction } from "@/lib/actions";
+import { getProductsBySlugs } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { Skeleton } from "@/components/ui/Skeleton";
 
@@ -37,7 +37,7 @@ export default function CheckoutPage() {
       }
       
       try {
-        const latestProducts = await getProductsBySlugsAction(slugs);
+        const latestProducts = await getProductsBySlugs(slugs);
         const outOfStockIds: string[] = [];
         
         cart.forEach(cartItem => {

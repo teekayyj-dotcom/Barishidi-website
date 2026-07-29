@@ -5,7 +5,7 @@ import { SearchIcon, XIcon } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import gsap from 'gsap';
 import { useSearch } from '@/hooks/useSearch';
-import { getFeaturedProductsAction, getTopCategoriesAction } from '@/lib/actions';
+import { getFeaturedProducts, getTopCategories } from '@/lib/api';
 import { Product } from '@/components/product/ProductCard';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -30,12 +30,12 @@ export function SearchBar({ isOpen, onClose }: SearchBarProps) {
 
   useEffect(() => {
     // Fetch featured products for "You May Also Like"
-    getFeaturedProductsAction().then(products => {
+    getFeaturedProducts().then(products => {
       setFeaturedProducts(products);
     }).catch(console.error);
 
     // Fetch top categories for "Suggestions"
-    getTopCategoriesAction().then(categories => {
+    getTopCategories().then(categories => {
       setSuggestions(categories);
     }).catch(console.error);
   }, []);

@@ -333,7 +333,7 @@ export async function getLookbookBySlug(slug: string): Promise<any> {
 // 2.5. Lấy sản phẩm nổi bật (Featured/Starred)
 const GET_FEATURED_PRODUCTS_QUERY = `
   query GetFeaturedProducts {
-    products(where: { featured: true }, first: 2) {
+    products(where: { featured: true }, first: 20) {
       nodes {
         databaseId
         name

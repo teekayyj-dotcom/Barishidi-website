@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { CategoryData, PostData } from "@/lib/api";
-import { getProductsByCategorySlugAction } from "@/lib/actions";
+import { getProductsByCategorySlug } from "@/lib/api";
 import { useState, useEffect } from "react";
 
 interface MegaMenuProps {
@@ -55,7 +55,7 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
         if (prev[slug] !== undefined || initialCategoryProducts[slug] !== undefined) return prev;
         
         // Fetch song song ngay lập tức
-        getProductsByCategorySlugAction(slug).then(products => {
+        getProductsByCategorySlug(slug).then(products => {
           if (products && products.length > 0) {
             setFetchedProducts(current => ({ ...current, [slug]: products }));
           }
@@ -89,7 +89,7 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
         if (alreadyFetched) continue;
         
         try {
-          const products = await getProductsByCategorySlugAction(slug);
+          const products = await getProductsByCategorySlug(slug);
           if (products && products.length > 0 && isMounted) {
             setFetchedProducts(prev => ({ ...prev, [slug]: products }));
           }

@@ -3,10 +3,10 @@ import { CollectionSlider } from "@/components/home/CollectionSlider";
 import { ProductCarousel } from "@/components/home/ProductCarousel";
 import { ServicesSection } from "@/components/home/ServicesSection";
 import { HomeParallaxHandler } from "@/components/home/HomeParallaxHandler";
-import { getProducts, getAllCategories } from "@/lib/api";
+import { getFeaturedProducts, getAllCategories } from "@/lib/api";
 
 export default async function Home() {
-  const products = await getProducts();
+  const products = await getFeaturedProducts();
   const categories = await getAllCategories();
 
   // Create collections from WP categories that have images

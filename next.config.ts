@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  output: "export",
   typescript: {
     ignoreBuildErrors: true,
   },
@@ -8,16 +9,7 @@ const nextConfig: NextConfig = {
     unoptimized: true,
     loader: "custom",
     loaderFile: "./src/lib/imageLoader.ts"
-  },
-  async redirects() {
-    return [
-      {
-        source: '/collections/san-pham-moi',
-        destination: '/collections',
-        permanent: false,
-      },
-    ];
-  },
+  }
 };
 
 export default nextConfig;
