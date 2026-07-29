@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { PlusIcon, Share2Icon, PackageIcon } from "lucide-react";
 import { ProductDetail } from "@/lib/api";
@@ -119,10 +120,10 @@ export function ProductInfo({ product, title, price, description }: ProductInfoP
         {/* Footer Actions */}
         <div className="flex items-center justify-start gap-8">
 
-          <button className="flex items-center gap-2 text-[12px] font-medium uppercase tracking-widest group">
+          <Link href="/dich-vu" className="flex items-center gap-2 text-[12px] font-medium uppercase tracking-widest group">
             <MailIcon className="w-4 h-4 text-gray-600" />
             <span className="border-b border-gray-900 pb-0.5 group-hover:border-transparent transition-colors text-gray-600">Bạn cần hỗ trợ?</span>
-          </button>
+          </Link>
         </div>
 
       </div>
