@@ -28,7 +28,6 @@
   },
   "scripts": {
     "dev": "next dev",
-    "prebuild": "mkdir -p public/wp-content && cp -R \"/Users/macbook/Local Sites/barishidilocal/app/public/wp-content/uploads\" public/wp-content/ 2>/dev/null || true",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
