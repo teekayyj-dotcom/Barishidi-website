@@ -62,7 +62,7 @@ export function ProductInfo({ product, title, price, description }: ProductInfoP
         {/* Color Section */}
         {colors.length > 0 && (
           <div className="mb-8 flex items-start gap-12">
-            <span className="text-[12px] font-medium uppercase tracking-[0.2em] mt-10">Color</span>
+            <span className="text-[12px] font-medium uppercase tracking-[0.2em] mt-10">MÀU SẮC</span>
             <div className="flex flex-col items-center">
               <div className="border-2 border-gray-900 p-0.5 mb-3">
                 <div className="relative w-[70px] h-[90px] bg-[#f5f5f5] overflow-hidden cursor-pointer">
@@ -84,7 +84,7 @@ export function ProductInfo({ product, title, price, description }: ProductInfoP
 
         {/* Size Selection */}
         <button className="w-full flex items-center justify-between py-7 group">
-           <span className="text-[13px] font-medium uppercase tracking-[0.2em] text-gray-900">Select your size</span>
+           <span className="text-[13px] font-medium uppercase tracking-[0.2em] text-gray-900">Chọn kích cỡ</span>
            <ChevronRightIcon className="w-6 h-6 text-gray-500 group-hover:text-gray-900 transition-colors" />
         </button>
 
@@ -113,7 +113,7 @@ export function ProductInfo({ product, title, price, description }: ProductInfoP
         {/* Shipping info */}
         <div className="flex items-center gap-3 text-[13px] font-medium text-gray-900 mb-12">
           <PackageIcon className="w-5 h-5" strokeWidth={1.5} />
-          <span>*Free shipping and 30 days to return</span>
+          <span>*Miễn phí giao hàng và đổi trả trong 30 ngày</span>
         </div>
 
         {/* Footer Actions */}
@@ -121,7 +121,7 @@ export function ProductInfo({ product, title, price, description }: ProductInfoP
 
           <button className="flex items-center gap-2 text-[12px] font-medium uppercase tracking-widest group">
             <MailIcon className="w-4 h-4 text-gray-600" />
-            <span className="border-b border-gray-900 pb-0.5 group-hover:border-transparent transition-colors text-gray-600">May we help you?</span>
+            <span className="border-b border-gray-900 pb-0.5 group-hover:border-transparent transition-colors text-gray-600">Bạn cần hỗ trợ?</span>
           </button>
         </div>
 
