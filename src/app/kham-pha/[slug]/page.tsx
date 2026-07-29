@@ -6,6 +6,9 @@ import Link from "next/link";
 // Next.js SSR real-time rendering
 export async function generateStaticParams() {
   const posts = await getAllPosts();
+  if (!posts || posts.length === 0) {
+    return [{ slug: 'empty-placeholder' }];
+  }
   return posts.map((post) => ({
     slug: post.href.split('/').pop() || '',
   }));
