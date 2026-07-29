@@ -29,13 +29,9 @@ jobs:
           WORDPRESS_API_URL: https://cms.barishidi.com.vn/graphql
           NEXT_PUBLIC_WORDPRESS_API_URL: https://cms.barishidi.com.vn/graphql
 
-      - name: Sync files to Hostinger via FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          local-dir: ./out/
-          # Deploy directly to public_html (make sure the FTP user has public_html as root, or adjust this path)
-          server-dir: ./ 
-          dangerous-clean-slate: false # Set to true only if you want to wipe public_html on every deploy
+      - name: Install lftp
+        run: sudo apt-get update && sudo apt-get install -y lftp
+
+      - name: Sync files to Hostinger via lftp
+        run: |
+          lftp -c "set ssl:verify-certificate no; open -u ${{ secrets.FTP_USERNAME }},${{ secrets.FTP_PASSWORD }} ${{ secrets.FTP_SERVER }}; mirror -R ./out/ ./ --parallel=10 --ignore-time"
