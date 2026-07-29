@@ -7,7 +7,7 @@ export interface StoreLocation {
 }
 
 export async function fetchGraphQL(query: string, variables = {}, nextOptions?: RequestInit) {
-  const WP_URL = process.env.NEXT_PUBLIC_WORDPRESS_API_URL || "https://gluten-pope-cucumber.ngrok-free.dev/graphql";
+  const WP_URL = process.env.WORDPRESS_API_URL || process.env.NEXT_PUBLIC_WORDPRESS_API_URL || "https://gluten-pope-cucumber.ngrok-free.dev/graphql";
   
   let fetchUrl = WP_URL;
   const headers: HeadersInit = { 
