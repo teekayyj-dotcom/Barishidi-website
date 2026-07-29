@@ -1,0 +1,41 @@
+name: Deploy Next.js Static Site to Hostinger via FTP
+
+on:
+  repository_dispatch:
+    types: [update_website] # Webhook trigger from WordPress
+  workflow_dispatch: # Allows manual trigger from GitHub UI
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20' # Use LTS version
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Build Export
+        # Sets the production API URL for the build process
+        run: npm run build
+        env:
+          WORDPRESS_API_URL: https://cms.barishidi.com.vn/graphql
+          NEXT_PUBLIC_WORDPRESS_API_URL: https://cms.barishidi.com.vn/graphql
+
+      - name: Sync files to Hostinger via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./out/
+          # Deploy directly to public_html (make sure the FTP user has public_html as root, or adjust this path)
+          server-dir: ./ 
+          dangerous-clean-slate: false # Set to true only if you want to wipe public_html on every deploy
