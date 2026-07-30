@@ -6,6 +6,8 @@ import { Phone, Mail, MessageCircle } from "lucide-react";
 
 interface DirectContactSectionProps {
   contactInfo?: {
+    title?: string;
+    description?: string;
     phone: { label: string; url: string };
     email: { label: string; url: string };
     zalo: { label: string; url: string };
@@ -16,15 +18,18 @@ export function DirectContactSection({ contactInfo }: DirectContactSectionProps)
   const phone = contactInfo?.phone || { label: "+84 988 988 988", url: "tel:+84988988988" };
   const email = contactInfo?.email || { label: "contact@barishidi.com", url: "mailto:contact@barishidi.com" };
   const zalo = contactInfo?.zalo || { label: "Chat ngay", url: "https://zalo.me" };
+  const title = contactInfo?.title || "Liên hệ trực tiếp";
+  const description = contactInfo?.description || "Đội ngũ chuyên viên của chúng tôi luôn sẵn sàng hỗ trợ bạn một cách nhanh chóng và tận tâm nhất. Vui lòng chọn phương thức liên lạc phù hợp với bạn.";
+
   return (
     <section className="bg-white px-6 md:px-12 lg:px-20 py-24 md:py-32 border-t border-gray-200">
       <div className="max-w-[1200px] mx-auto text-center flex flex-col items-center">
         <span className="text-[11px] uppercase tracking-[0.2em] text-gray-500 mb-6 block">/ Hỗ trợ /</span>
         <h2 className="text-3xl md:text-4xl font-serif text-gray-900 leading-[1.3] mb-6">
-          Liên hệ trực tiếp
+          {title}
         </h2>
         <p className="max-w-2xl text-[15px] text-gray-600 mb-16 leading-relaxed">
-          Đội ngũ chuyên viên của chúng tôi luôn sẵn sàng hỗ trợ bạn một cách nhanh chóng và tận tâm nhất. Vui lòng chọn phương thức liên lạc phù hợp với bạn.
+          {description}
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full">

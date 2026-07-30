@@ -974,13 +974,20 @@ export async function getContactInfo() {
           }
         }
       }
+      page(id: "lien-he-truc-tiep", idType: URI) {
+        title
+        content
+      }
     }
   `;
   const data = await fetchGraphQL(query);
-  if (!data?.menu?.menuItems?.nodes) return null;
   
-  const items = data.menu.menuItems.nodes;
+  const items = data?.menu?.menuItems?.nodes || [];
+  const page = data?.page;
+
   return {
+    title: page?.title || "Liên hệ trực tiếp",
+    description: page?.content ? page.content.replace(/<[^>]*>?/gm, '').trim() : "Đội ngũ chuyên viên của chúng tôi luôn sẵn sàng hỗ trợ bạn một cách nhanh chóng và tận tâm nhất. Vui lòng chọn phương thức liên lạc phù hợp với bạn.",
     phone: items[0] || { label: "Gọi điện thoại", url: "tel:+84988988988" },
     email: items[1] || { label: "Gửi Email", url: "mailto:contact@barishidi.com" },
     zalo: items[2] || { label: "Nhắn tin Zalo", url: "https://zalo.me" },
