@@ -233,6 +233,11 @@
 .post-content .has-text-align-left {
   text-align: left;
 }
+.post-content .wp-block-group,
+.post-content .wp-block-group.is-layout-flex {
+  display: block !important;
+  clear: none !important;
+}
 /* Clearfix to contain floated images */
 .post-content::after {
   content: "";
