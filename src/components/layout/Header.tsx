@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 import {
   MenuIcon,
@@ -222,16 +223,28 @@ export function Header({ transparentOnTop = true, categories = [], posts = [], i
             href="/"
             id="barishidi-logo"
             className={cn(
-              "absolute top-1/2 -translate-y-1/2 transition-[left,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] z-10 left-1/2 -translate-x-1/2"
+              "absolute top-1/2 -translate-y-1/2 transition-[left,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] z-10 left-1/2 -translate-x-1/2 group"
             )}
           >
-            <span className={cn(
-              "block font-serif text-[28px] md:text-[36px] tracking-[0.1em] font-medium transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] origin-center",
-              isTransparent ? "text-white" : "text-[var(--barishidi-header-fg)]",
+            <div className={cn(
+              "relative w-[160px] h-[40px] md:w-[200px] md:h-[50px] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] origin-center",
               isNavHidden ? "scale-[1.15] md:scale-[1.2] translate-y-2" : "scale-100 translate-y-0"
             )}>
-              Barishidi
-            </span>
+              <Image
+                src="/logo/logo-white.png"
+                alt="Barishidi Logo"
+                fill
+                className="object-contain transition-opacity duration-300 group-hover:opacity-0"
+                priority
+              />
+              <Image
+                src="/logo/logo-ver-white.png"
+                alt="Barishidi Logo Hover"
+                fill
+                className="object-contain transition-opacity duration-300 absolute inset-0 opacity-0 group-hover:opacity-100"
+                priority
+              />
+            </div>
           </Link>
 
           {/* Right — Icons */}
