@@ -878,6 +878,55 @@ export async function getAllPosts(): Promise<PostData[]> {
   });
 }
 
+// Lấy danh sách bài viết theo slug chuyên mục
+const GET_POSTS_BY_CATEGORY_SLUG = `
+  query GetPostsByCategorySlug($categoryName: String!) {
+    posts(where: { categoryName: $categoryName }, first: 20) {
+      nodes {
+        databaseId
+        title
+        excerpt
+        date
+        slug
+        categories {
+          nodes {
+            name
+          }
+        }
+        featuredImage {
+          node {
+            sourceUrl
+          }
+        }
+      }
+    }
+  }
+`;
+
+export async function getPostsByCategorySlug(categorySlug: string): Promise<PostData[]> {
+  const data = await fetchGraphQL(GET_POSTS_BY_CATEGORY_SLUG, { categoryName: categorySlug });
+  
+  if (!data?.posts?.nodes) {
+    return [];
+  }
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  return data.posts.nodes.map((node: any) => {
+    const plainExcerpt = node.excerpt ? node.excerpt.replace(/<[^>]*>?/gm, '').trim() : 'Đang cập nhật...';
+
+    return {
+      id: node.databaseId?.toString() || Math.random().toString(),
+      title: node.title,
+      excerpt: plainExcerpt,
+      date: node.date,
+      category: node.categories?.nodes?.[0]?.name || 'Dịch vụ',
+      image: node.featuredImage?.node?.sourceUrl || "https://images.unsplash.com/photo-1497339100210-9e87df79c218?q=80&w=1600&auto=format&fit=crop",
+      href: `/kham-pha/${node.slug}`
+    };
+  });
+}
+
+
 // 8. Lấy chi tiết bài viết (Post Detail)
 const GET_POST_BY_SLUG = `
   query GetPostBySlug($slug: ID!) {

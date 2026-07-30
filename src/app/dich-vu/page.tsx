@@ -1,11 +1,15 @@
 import Image from "next/image";
+import Link from "next/link";
 import { MapSection } from "@/components/services/MapSection";
 import { DirectContactSection } from "@/components/services/DirectContactSection";
-import { getShowrooms, getContactInfo } from "@/lib/api";
+import { getShowrooms, getContactInfo, getPostsByCategorySlug } from "@/lib/api";
 
 export default async function ServicesPage() {
   const showrooms = await getShowrooms();
   const contactInfo = await getContactInfo();
+  
+  // Lấy danh sách dịch vụ động từ WordPress (Chuyên mục: Dịch vụ)
+  const services = await getPostsByCategorySlug('dich-vu');
 
   return (
     <main className="min-h-screen bg-background">
@@ -29,6 +33,42 @@ export default async function ServicesPage() {
           </p>
         </div>
       </div>
+
+      {/* Dynamic Services List */}
+      {services.length > 0 && (
+        <section className="max-w-[1600px] mx-auto px-6 md:px-12 lg:px-20 py-20 lg:py-28">
+          <div className="text-center mb-16">
+            <h2 className="font-serif text-3xl md:text-4xl text-primary font-normal tracking-wide mb-6">
+              Các dịch vụ độc quyền
+            </h2>
+            <div className="w-12 h-px bg-primary/30 mx-auto"></div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12 lg:gap-16">
+            {services.map((service) => (
+              <Link key={service.id} href={service.href} className="group flex flex-col items-center text-center">
+                <div className="relative w-full aspect-[4/3] mb-8 overflow-hidden bg-muted">
+                  <Image
+                    src={service.image}
+                    alt={service.title}
+                    fill
+                    className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                  />
+                </div>
+                <h3 className="text-2xl font-serif text-primary mb-4 group-hover:text-primary/70 transition-colors">
+                  {service.title}
+                </h3>
+                <p className="text-[14px] leading-relaxed text-muted-foreground line-clamp-3 mb-8 px-2 md:px-4">
+                  {service.excerpt}
+                </p>
+                <span className="mt-auto text-[11px] uppercase tracking-[0.15em] font-medium text-primary border-b border-primary/30 pb-1 group-hover:border-primary transition-colors">
+                  Khám phá thêm
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       <MapSection showrooms={showrooms} />
       
