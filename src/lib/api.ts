@@ -58,6 +58,7 @@ export async function fetchGraphQL(query: string, variables = {}, nextOptions?: 
         headers,
         body: JSON.stringify({ query, variables }),
         signal: AbortSignal.timeout(30000), // Tăng timeout lên 30s
+        cache: "force-cache", // BẮT BUỘC ở Next.js 15+ để tránh DDoS Hostinger lúc build
         ...nextOptions,
       });
       break; // Success, exit retry loop
