@@ -8,20 +8,25 @@ export interface StoreLocation {
 
 export function formatVndPrice(priceHtml: string): string {
   if (!priceHtml) return "Liên hệ";
-  let cleaned = priceHtml.replace(/&nbsp;/g, ' ').replace(/&#36;/g, '');
-  if (cleaned.includes('₫') || cleaned.toLowerCase().includes('vnd')) {
-    return cleaned.replace(/<[^>]*>?/gm, ''); 
-  }
-  const match = cleaned.match(/[\d,\.]+/);
-  if (!match) return cleaned.replace(/<[^>]*>?/gm, '');
-  let numberStr = match[0];
-  if (numberStr.endsWith('.00')) {
-    numberStr = numberStr.substring(0, numberStr.length - 3);
-  }
-  numberStr = numberStr.replace(/,/g, '');
-  const num = parseInt(numberStr, 10);
-  if (isNaN(num)) return cleaned.replace(/<[^>]*>?/gm, '');
-  return new Intl.NumberFormat('vi-VN').format(num) + '₫';
+  // Xóa các thẻ HTML và decode các ký tự cơ bản
+  let cleaned = priceHtml.replace(/<[^>]*>?/gm, '').replace(/&nbsp;/g, ' ').replace(/&#8363;/g, '₫').trim();
+  
+  if (cleaned.toLowerCase() === "liên hệ" || cleaned === "") return "Liên hệ";
+
+  // Tìm các định dạng giá có chứa ký hiệu tiền tệ ở trước hoặc sau
+  return cleaned.replace(/(?:₫|VND|\$|&#8363;)\s*([\d,\.]+)|([\d,\.]+)\s*(?:₫|VND|\$|&#8363;)/gi, (match, p1, p2) => {
+    let numStr = p1 || p2;
+    if (!numStr) return match;
+    
+    // Loại bỏ phần thập phân .00 hoặc ,00
+    if (numStr.endsWith('.00')) numStr = numStr.slice(0, -3);
+    if (numStr.endsWith(',00')) numStr = numStr.slice(0, -3);
+    
+    // Chuẩn hóa dấu phẩy thành dấu chấm (VD: 7,950 -> 7.950)
+    numStr = numStr.replace(/,/g, '.');
+    
+    return `${numStr} ₫`;
+  });
 }
 
 export async function fetchGraphQL(query: string, variables = {}, nextOptions?: RequestInit) {
@@ -290,7 +295,7 @@ export async function getProductsBySlugs(slugs: string[], first: number = 20): P
   
   // Format the price field similarly to getProducts()
   return data.products.nodes.map((node: any) => {
-    const rawPrice = node.price ? node.price.replace(/&nbsp;/g, ' ') : "Liên hệ";
+    const rawPrice = node.price ? formatVndPrice(node.price) : "Liên hệ";
     return {
       ...node,
       price: rawPrice,
@@ -418,7 +423,7 @@ export async function getFeaturedProducts(): Promise<Product[]> {
   if (!data?.products?.nodes) return [];
 
   return data.products.nodes.map((node: any) => {
-    const rawPrice = node.price ? node.price.replace(/&nbsp;/g, ' ') : "Liên hệ";
+    const rawPrice = node.price ? formatVndPrice(node.price) : "Liên hệ";
     const material = extractAttributeTerms(node, ['pa_chat-lieu', 'chat-lieu', 'pa_material', 'material']) || "Premium Material";
     
     const { colors } = extractProductAttributes(node);
@@ -551,7 +556,7 @@ export async function getProductById(id: string): Promise<ProductDetail | null> 
   const node = data?.product;
   if (!node) return null;
 
-  const rawPrice = node.price ? node.price.replace(/&nbsp;/g, ' ') : "Liên hệ";
+  const rawPrice = node.price ? formatVndPrice(node.price) : "Liên hệ";
   
   const material = extractAttributeTerms(node, ['pa_chat-lieu', 'chat-lieu', 'pa_material', 'material']) || "Premium Material";
   
@@ -648,7 +653,7 @@ export async function getProductsByCategory(categorySlug: string): Promise<Produ
   }
 
   return data.products.nodes.map((node: any) => {
-    const rawPrice = node.price ? node.price.replace(/&nbsp;/g, ' ') : "Liên hệ";
+    const rawPrice = node.price ? formatVndPrice(node.price) : "Liên hệ";
     
     const material = extractAttributeTerms(node, ['pa_chat-lieu', 'chat-lieu', 'pa_material', 'material']) || "Premium Material";
     
@@ -792,7 +797,7 @@ export async function searchProducts(search: string): Promise<Product[]> {
   }
 
   return data.products.nodes.map((node: any) => {
-    const rawPrice = node.price ? node.price.replace(/&nbsp;/g, ' ') : "Liên hệ";
+    const rawPrice = node.price ? formatVndPrice(node.price) : "Liên hệ";
     const material = extractAttributeTerms(node, ['pa_chat-lieu', 'chat-lieu', 'pa_material', 'material']) || "Premium Material";
     
     return {
@@ -848,6 +853,7 @@ export async function getAllPosts(): Promise<PostData[]> {
     return [];
   }
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   return data.posts.nodes.map((node: any) => {
     // Format date from "2026-07-26T12:00:00" to a readable format
     const dateObj = new Date(node.date);
@@ -949,6 +955,7 @@ export async function getShowrooms(): Promise<StoreLocation[]> {
   const data = await fetchGraphQL(GET_SHOWROOMS_QUERY);
   if (!data?.showrooms?.nodes) return [];
   
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   return data.showrooms.nodes.map((node: any) => ({
     name: node.title,
     address: node.showroomInfo?.listStore || "",
