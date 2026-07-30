@@ -223,7 +223,7 @@ export function Header({ transparentOnTop = true, categories = [], posts = [], i
             href="/"
             id="barishidi-logo"
             className={cn(
-              "absolute top-1/2 -translate-y-1/2 transition-[left,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] z-10 left-1/2 -translate-x-1/2 group"
+              "absolute top-1/2 -translate-y-1/2 transition-[left,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] z-10 left-1/2 -translate-x-1/2"
             )}
           >
             <div className={cn(
@@ -231,17 +231,10 @@ export function Header({ transparentOnTop = true, categories = [], posts = [], i
               isNavHidden ? "scale-[1.15] md:scale-[1.2] translate-y-2" : "scale-100 translate-y-0"
             )}>
               <Image
-                src="/logo/logo-white.png"
+                src="/logo/logo-white@1.5x.png"
                 alt="Barishidi Logo"
                 fill
-                className="object-contain transition-opacity duration-300 group-hover:opacity-0"
-                priority
-              />
-              <Image
-                src="/logo/logo-ver-white.png"
-                alt="Barishidi Logo Hover"
-                fill
-                className="object-contain transition-opacity duration-300 absolute inset-0 opacity-0 group-hover:opacity-100"
+                className="object-contain"
                 priority
               />
             </div>
