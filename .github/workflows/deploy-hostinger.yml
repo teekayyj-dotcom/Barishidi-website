@@ -28,6 +28,7 @@ jobs:
         env:
           WORDPRESS_API_URL: https://cms.barishidi.com.vn/graphql
           NEXT_PUBLIC_WORDPRESS_API_URL: https://cms.barishidi.com.vn/graphql
+          NODE_OPTIONS: "--dns-result-order=ipv4first"
 
       - name: Install lftp
         run: sudo apt-get update && sudo apt-get install -y lftp
