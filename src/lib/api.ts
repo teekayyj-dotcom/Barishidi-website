@@ -966,14 +966,6 @@ export async function getShowrooms(): Promise<StoreLocation[]> {
 export async function getContactInfo() {
   const query = `
     query {
-      menu(id: "contact-info", idType: SLUG) {
-        menuItems {
-          nodes {
-            label
-            url
-          }
-        }
-      }
       page(id: "lien-he-truc-tiep", idType: URI) {
         title
         content
@@ -981,15 +973,31 @@ export async function getContactInfo() {
     }
   `;
   const data = await fetchGraphQL(query);
-  
-  const items = data?.menu?.menuItems?.nodes || [];
   const page = data?.page;
+
+  const content = page?.content || "";
+  
+  // Extract all links from content
+  const links: { url: string; label: string }[] = [];
+  const regex = /<a\s+(?:[^>]*?\s+)?href=["']([^"']*)["'][^>]*>(.*?)<\/a>/gi;
+  let match;
+  while ((match = regex.exec(content)) !== null) {
+    links.push({ url: match[1], label: match[2].replace(/<[^>]*>?/gm, '').trim() });
+  }
+
+  const phoneLink = links.find(l => l.url.includes('tel:'));
+  const emailLink = links.find(l => l.url.includes('mailto:'));
+  const zaloLink = links.find(l => l.url.includes('zalo.me'));
+
+  // Get description by removing a tags completely then stripping HTML
+  const descriptionHtml = content.replace(/<a\b[^>]*>(.*?)<\/a>/gi, '');
+  const description = descriptionHtml.replace(/<[^>]*>?/gm, '').replace(/&nbsp;/g, ' ').trim();
 
   return {
     title: page?.title || "Liên hệ trực tiếp",
-    description: page?.content ? page.content.replace(/<[^>]*>?/gm, '').trim() : "Đội ngũ chuyên viên của chúng tôi luôn sẵn sàng hỗ trợ bạn một cách nhanh chóng và tận tâm nhất. Vui lòng chọn phương thức liên lạc phù hợp với bạn.",
-    phone: items[0] || { label: "Gọi điện thoại", url: "tel:+84988988988" },
-    email: items[1] || { label: "Gửi Email", url: "mailto:contact@barishidi.com" },
-    zalo: items[2] || { label: "Nhắn tin Zalo", url: "https://zalo.me" },
+    description: description || "Đội ngũ chuyên viên của chúng tôi luôn sẵn sàng hỗ trợ bạn một cách nhanh chóng và tận tâm nhất. Vui lòng chọn phương thức liên lạc phù hợp với bạn.",
+    phone: phoneLink || { label: "0988 988 988", url: "tel:+84988988988" },
+    email: emailLink || { label: "contact@barishidi.com", url: "mailto:contact@barishidi.com" },
+    zalo: zaloLink || { label: "Chat ngay", url: "https://zalo.me" },
   };
 }
