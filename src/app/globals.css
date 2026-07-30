@@ -164,9 +164,10 @@
 .post-content h2 { font-size: 1.75rem; }
 .post-content h3 { font-size: 1.5rem; }
 .post-content img {
-  width: 100%;
+  max-width: 100%;
   height: auto;
-  margin: 2rem 0;
+  margin: 2rem auto;
+  display: block;
 }
 .post-content ul {
   list-style-type: disc;
@@ -177,4 +178,64 @@
   color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+/* WordPress Block Content Layout Styles */
+.post-content .alignleft {
+  float: left;
+  margin-right: 2rem !important;
+  margin-bottom: 1rem !important;
+  margin-top: 0.5rem !important;
+  max-width: 50% !important;
+}
+.post-content .alignright {
+  float: right;
+  margin-left: 2rem !important;
+  margin-bottom: 1rem !important;
+  margin-top: 0.5rem !important;
+  max-width: 50% !important;
+}
+.post-content .aligncenter {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+.post-content .wp-block-image {
+  margin-bottom: 2rem;
+}
+.post-content .wp-block-image img {
+  margin: 0;
+}
+.post-content .wp-block-image figcaption {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--barishidi-text-secondary);
+  margin-top: 0.5rem;
+  font-style: italic;
+}
+.post-content .wp-block-columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+.post-content .wp-block-column {
+  flex-grow: 1;
+  flex-basis: 0;
+}
+.post-content .has-text-align-center {
+  text-align: center;
+}
+.post-content .has-text-align-right {
+  text-align: right;
+}
+.post-content .has-text-align-left {
+  text-align: left;
+}
+/* Clearfix to contain floated images */
+.post-content::after {
+  content: "";
+  display: table;
+  clear: both;
 }
