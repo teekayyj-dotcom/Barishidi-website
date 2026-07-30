@@ -9,9 +9,11 @@ export default async function Home() {
   const products = await getFeaturedProducts();
   const categories = await getAllCategories();
 
+  const allowedSlugs = ['san-pham-moi', 'do-may-san', 'giay', 'do-da', 'phu-kien', 'bo-suu-tap-moi'];
+
   // Create collections from WP categories that have images
   const sliderCollections = categories
-    .filter(cat => cat.imageUrl)
+    .filter(cat => cat.imageUrl && allowedSlugs.includes(cat.slug))
     .map(cat => ({
       id: cat.slug,
       title: cat.name,
