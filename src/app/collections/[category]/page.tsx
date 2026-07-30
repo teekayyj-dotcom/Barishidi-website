@@ -27,8 +27,10 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
   const currentCategory = allCategories.find((c: any) => c.slug === categorySlug);
   
   const bgImage = currentCategory?.imageUrl || "https://images.unsplash.com/photo-1594938298596-8809ff8f9a94?q=80&w=1600&auto=format&fit=crop";
-  const catName = currentCategory?.name || categorySlug.replace(/-/g, ' ');
-  const catDesc = currentCategory?.description || `Khám phá bộ sưu tập ${catName} đẳng cấp từ Barishidi Paris, được chế tác thủ công bằng kỹ thuật truyền thống kết hợp cùng thiết kế hiện đại.`;
+  const rawCatName = currentCategory?.name || categorySlug.replace(/-/g, ' ');
+  const catName = rawCatName.normalize('NFC');
+  const rawCatDesc = currentCategory?.description || `Khám phá bộ sưu tập ${catName} đẳng cấp từ Barishidi Paris, được chế tác thủ công bằng kỹ thuật truyền thống kết hợp cùng thiết kế hiện đại.`;
+  const catDesc = rawCatDesc.normalize('NFC');
 
   return (
     <main className="min-h-screen bg-background pb-20">
