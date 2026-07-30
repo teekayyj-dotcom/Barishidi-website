@@ -962,3 +962,27 @@ export async function getShowrooms(): Promise<StoreLocation[]> {
     phoneNumber: node.showroomInfo?.phoneNumber || "",
   }));
 }
+
+export async function getContactInfo() {
+  const query = `
+    query {
+      menu(id: "contact-info", idType: SLUG) {
+        menuItems {
+          nodes {
+            label
+            url
+          }
+        }
+      }
+    }
+  `;
+  const data = await fetchGraphQL(query);
+  if (!data?.menu?.menuItems?.nodes) return null;
+  
+  const items = data.menu.menuItems.nodes;
+  return {
+    phone: items[0] || { label: "Gọi điện thoại", url: "tel:+84988988988" },
+    email: items[1] || { label: "Gửi Email", url: "mailto:contact@barishidi.com" },
+    zalo: items[2] || { label: "Nhắn tin Zalo", url: "https://zalo.me" },
+  };
+}

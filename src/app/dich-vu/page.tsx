@@ -1,10 +1,11 @@
 import Image from "next/image";
 import { MapSection } from "@/components/services/MapSection";
 import { DirectContactSection } from "@/components/services/DirectContactSection";
-import { getShowrooms } from "@/lib/api";
+import { getShowrooms, getContactInfo } from "@/lib/api";
 
 export default async function ServicesPage() {
   const showrooms = await getShowrooms();
+  const contactInfo = await getContactInfo();
 
   return (
     <main className="min-h-screen bg-background">
@@ -31,7 +32,7 @@ export default async function ServicesPage() {
 
       <MapSection showrooms={showrooms} />
       
-      <DirectContactSection />
+      <DirectContactSection contactInfo={contactInfo} />
     </main>
   );
 }
