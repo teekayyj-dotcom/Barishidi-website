@@ -8,6 +8,9 @@ on:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+    concurrency:
+      group: "deploy-hostinger"
+      cancel-in-progress: false
 
     steps:
       - name: Checkout code
