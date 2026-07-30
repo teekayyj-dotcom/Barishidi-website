@@ -6,8 +6,9 @@ const nextConfig: NextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
-  eslint: {
-    ignoreDuringBuilds: true,
+  experimental: {
+    cpucount: 1,
+    workerThreads: false,
   },
   images: {
     unoptimized: true,
