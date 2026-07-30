@@ -12,27 +12,27 @@ interface ServiceCard {
 const SERVICES: ServiceCard[] = [
   {
     icon: <PhoneIcon className="w-6 h-6" />,
-    title: "Service",
+    title: "Chăm sóc & Bảo dưỡng",
     description:
-      "Discover our care and repair services in stores to extend the beauty of your pieces.",
-    href: "#",
-    linkText: "Learn more",
+      "Khám phá các dịch vụ bảo dưỡng độc quyền tại cửa hàng giúp duy trì và kéo dài vẻ đẹp cho những sản phẩm của bạn.",
+    href: "/dich-vu",
+    linkText: "Tìm hiểu thêm",
   },
   {
     icon: <MapPinIcon className="w-6 h-6" />,
-    title: "Find a Store",
+    title: "Hệ thống Cửa hàng",
     description:
-      "Berluti excellence at your fingertips: let us guide you to your nearest Berluti store.",
-    href: "#",
-    linkText: "Find a store",
+      "Trải nghiệm sự đẳng cấp của Barishidi trực tiếp tại không gian sang trọng. Hãy để chúng tôi hướng dẫn bạn đến cửa hàng gần nhất.",
+    href: "/dich-vu",
+    linkText: "Tìm cửa hàng",
   },
   {
     icon: <MailIcon className="w-6 h-6" />,
-    title: "Discover Berluti",
+    title: "Khám phá Barishidi",
     description:
-      "A Maison of remarkable renown, savoir-faire, and allure. Learn more about Berluti – showcasing masculine elegance since 1895.",
-    href: "#",
-    linkText: "Discover",
+      "Biểu tượng của sự lịch lãm, đẳng cấp và kỹ nghệ thủ công tinh xảo. Tìm hiểu thêm về câu chuyện thương hiệu Barishidi Paris.",
+    href: "/kham-pha",
+    linkText: "Khám phá",
   },
 ];
 
@@ -41,7 +41,7 @@ export function ServicesSection() {
     <section id="services-section" className="berluti-section-spacing bg-[#171717] text-secondary-foreground">
       <div className="text-center mb-12 md:mb-16 px-6">
         <h2 className="font-serif text-2xl md:text-3xl lg:text-4xl font-light tracking-[0.03em]">
-          Barishidi at your Service
+          Dịch vụ Đặc quyền
         </h2>
       </div>
 
