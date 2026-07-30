@@ -30,6 +30,7 @@ export async function fetchGraphQL(query: string, variables = {}, nextOptions?: 
   let fetchUrl = WP_URL;
   const headers: Record<string, string> = { 
     "Content-Type": "application/json",
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
   };
   if (WP_URL.includes('ngrok')) {
     headers["ngrok-skip-browser-warning"] = "true";
@@ -56,6 +57,7 @@ export async function fetchGraphQL(query: string, variables = {}, nextOptions?: 
         method: "POST",
         headers,
         body: JSON.stringify({ query, variables }),
+        signal: AbortSignal.timeout(30000), // Tăng timeout lên 30s
         ...nextOptions,
       });
       break; // Success, exit retry loop
