@@ -814,7 +814,7 @@ export async function searchProducts(search: string): Promise<Product[]> {
 // 7. Lấy bài viết (Posts) cho trang Khám phá
 const GET_ALL_POSTS = `
   query GetAllPosts {
-    posts(first: 20, where: { orderby: { field: DATE, order: DESC } }) {
+    posts(first: 50, where: { orderby: { field: DATE, order: DESC } }) {
       nodes {
         databaseId
         title
@@ -824,6 +824,7 @@ const GET_ALL_POSTS = `
         categories {
           nodes {
             name
+            slug
           }
         }
         featuredImage {
@@ -853,8 +854,14 @@ export async function getAllPosts(): Promise<PostData[]> {
     return [];
   }
 
+  // Lọc bỏ các bài viết thuộc chuyên mục "Dịch vụ"
+  const filteredPosts = data.posts.nodes.filter((node: any) => {
+    const categories = node.categories?.nodes || [];
+    return !categories.some((cat: any) => cat.slug === 'dich-vu' || cat.name === 'Dịch vụ');
+  });
+
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  return data.posts.nodes.map((node: any) => {
+  return filteredPosts.map((node: any) => {
     // Format date from "2026-07-26T12:00:00" to a readable format
     const dateObj = new Date(node.date);
     const formattedDate = dateObj.toLocaleDateString('vi-VN', {
