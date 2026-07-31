@@ -65,8 +65,16 @@ const SOCIAL_LINKS = [
   { label: "Zalo", href: "https://zalo.me/3072543781322474904", icon: <ZaloIcon className="w-[18px] h-[18px]" /> },
 ];
 
-export function Footer() {
+export function Footer({ menus }: { menus?: any[] }) {
   const [expandedColumn, setExpandedColumn] = useState<number | null>(null);
+
+  // Fallback to hardcoded columns if menus are missing
+  const displayColumns = FOOTER_COLUMNS.map((defaultCol, index) => {
+    if (menus && menus[index]) {
+      return menus[index];
+    }
+    return defaultCol;
+  });
 
   return (
     <footer id="footercontent" className="bg-[#171717] text-[#fffaf2]">
@@ -105,12 +113,12 @@ export function Footer() {
           {/* Col 1 — Thông tin */}
           <div className="col-span-3">
             <h4 className="text-[11px] tracking-[0.15em] uppercase font-medium mb-6 text-[#fffaf2]/80">
-              {FOOTER_COLUMNS[0].title}
+              {displayColumns[0].title}
             </h4>
             <ul className="space-y-3">
-              {FOOTER_COLUMNS[0].items.map((item) => (
+              {displayColumns[0].items.map((item: any) => (
                 <li key={item.label}>
-                  {item.href ? (
+                  {item.href && item.href !== '#' ? (
                     <Link
                       href={item.href}
                       className="text-[12px] leading-[1.7] tracking-[0.02em] text-[#a3a3a3] hover:text-white transition-colors duration-300"
@@ -130,13 +138,13 @@ export function Footer() {
           {/* Col 2 — Khám phá */}
           <div className="col-span-2">
             <h4 className="text-[11px] tracking-[0.15em] uppercase font-medium mb-6 text-[#fffaf2]/80">
-              {FOOTER_COLUMNS[1].title}
+              {displayColumns[1].title}
             </h4>
             <ul className="space-y-3">
-              {FOOTER_COLUMNS[1].items.map((item) => (
+              {displayColumns[1].items.map((item: any) => (
                 <li key={item.label}>
                   <Link
-                    href={item.href || "#"}
+                    href={item.href && item.href !== '#' ? item.href : "#"}
                     className="text-[12px] leading-[1.7] tracking-[0.02em] text-[#a3a3a3] hover:text-white transition-colors duration-300"
                   >
                     {item.label}
@@ -149,13 +157,13 @@ export function Footer() {
           {/* Col 3 — Dịch vụ */}
           <div className="col-span-2">
             <h4 className="text-[11px] tracking-[0.15em] uppercase font-medium mb-6 text-[#fffaf2]/80">
-              {FOOTER_COLUMNS[2].title}
+              {displayColumns[2].title}
             </h4>
             <ul className="space-y-3">
-              {FOOTER_COLUMNS[2].items.map((item) => (
+              {displayColumns[2].items.map((item: any) => (
                 <li key={item.label}>
                   <Link
-                    href={item.href || "#"}
+                    href={item.href && item.href !== '#' ? item.href : "#"}
                     className="text-[12px] leading-[1.7] tracking-[0.02em] text-[#a3a3a3] hover:text-white transition-colors duration-300"
                   >
                     {item.label}
@@ -194,53 +202,58 @@ export function Footer() {
           </div>
         </div>
 
-        {/* ── Row 2 Mobile: Accordion ── */}
-        <div className="md:hidden space-y-0">
-          {FOOTER_COLUMNS.map((column, index) => (
-            <div key={column.title} className="border-b border-[#333]">
-              <button
-                onClick={() =>
-                  setExpandedColumn(expandedColumn === index ? null : index)
-                }
-                className="flex items-center justify-between w-full py-4 text-[#fffaf2]"
+        {/* ── Mobile Accordions ── */}
+        <div className="md:hidden space-y-4 mb-10">
+          {displayColumns.map((col: any, idx: number) => {
+            const isExpanded = expandedColumn === idx;
+            return (
+              <div
+                key={col.title}
+                className="border-b border-[#fffaf2]/10 pb-4"
               >
-                <span className="text-[11px] tracking-[0.15em] uppercase font-medium">
-                  {column.title}
-                </span>
-                <ChevronDownIcon
-                  className={cn(
-                    "w-4 h-4 transition-transform duration-300",
-                    expandedColumn === index && "rotate-180"
-                  )}
-                />
-              </button>
-              <ul
-                className={cn(
-                  "overflow-hidden transition-all duration-400",
-                  expandedColumn === index
-                    ? "max-h-[300px] opacity-100 pb-4"
-                    : "max-h-0 opacity-0"
-                )}
-              >
-                {column.items.map((item) => (
-                  <li key={item.label} className="py-1.5">
-                    {item.href ? (
-                      <Link
-                        href={item.href}
-                        className="text-[12px] tracking-[0.02em] text-[#a3a3a3] hover:text-white transition-colors duration-300"
-                      >
-                        {item.label}
-                      </Link>
-                    ) : (
-                      <span className="text-[12px] tracking-[0.02em] text-[#a3a3a3]">
-                        {item.label}
-                      </span>
+                <button
+                  onClick={() => setExpandedColumn(isExpanded ? null : idx)}
+                  className="w-full flex items-center justify-between text-left"
+                  aria-expanded={isExpanded}
+                >
+                  <span className="text-[11px] tracking-[0.15em] uppercase font-medium text-[#fffaf2]/80">
+                    {col.title}
+                  </span>
+                  <ChevronDownIcon
+                    className={cn(
+                      "w-4 h-4 text-[#a3a3a3] transition-transform duration-300",
+                      isExpanded && "rotate-180"
                     )}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+                  />
+                </button>
+                <div
+                  className={cn(
+                    "overflow-hidden transition-all duration-500 ease-in-out",
+                    isExpanded ? "max-h-[500px] mt-4 opacity-100" : "max-h-0 opacity-0"
+                  )}
+                >
+                  <ul className="space-y-3">
+                    {col.items.map((item: any) => (
+                      <li key={item.label}>
+                        {item.href && item.href !== '#' ? (
+                          <Link
+                            href={item.href}
+                            className="text-[12px] leading-[1.7] tracking-[0.02em] text-[#a3a3a3]"
+                          >
+                            {item.label}
+                          </Link>
+                        ) : (
+                          <span className="text-[12px] leading-[1.7] tracking-[0.02em] text-[#a3a3a3]">
+                            {item.label}
+                          </span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
 

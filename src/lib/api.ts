@@ -305,6 +305,71 @@ export async function getProductsBySlugs(slugs: string[], first: number = 20): P
 }
 
 // --- Cẩm nang phối đồ (Lookbooks) ---
+
+// ─── LẤY MENU CHO FOOTER ───
+const GET_FOOTER_MENUS = `
+  query GetFooterMenus {
+    menu1: menus(where: {slug: "footer-1"}) {
+      nodes {
+        name
+        menuItems {
+          nodes {
+            label
+            url
+          }
+        }
+      }
+    }
+    menu2: menus(where: {slug: "footer-2"}) {
+      nodes {
+        name
+        menuItems {
+          nodes {
+            label
+            url
+          }
+        }
+      }
+    }
+    menu3: menus(where: {slug: "footer-3"}) {
+      nodes {
+        name
+        menuItems {
+          nodes {
+            label
+            url
+          }
+        }
+      }
+    }
+  }
+`;
+
+export async function getFooterMenus() {
+  const data = await fetchGraphQL(GET_FOOTER_MENUS);
+  
+  if (!data) return [];
+  
+  // Trích xuất 3 menu, nếu không có thì trả về null cho cột đó
+  const formatMenu = (menuNode: any) => {
+    if (!menuNode || !menuNode.nodes || menuNode.nodes.length === 0) return null;
+    const menu = menuNode.nodes[0];
+    return {
+      title: menu.name,
+      items: menu.menuItems.nodes.map((item: any) => ({
+        label: item.label,
+        href: item.url
+      }))
+    };
+  };
+
+  return [
+    formatMenu(data.menu1),
+    formatMenu(data.menu2),
+    formatMenu(data.menu3)
+  ];
+}
+
 export async function getLookbooks(): Promise<any[]> {
   const query = `
     query GetLookbooks {

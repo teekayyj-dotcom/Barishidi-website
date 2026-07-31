@@ -34,17 +34,20 @@ export default async function RootLayout({
   let initialCategoryProducts: Record<string, any[]> = {};
   let menuBanners = { sale: null as string | null, lookbook: null as string | null, sanPhamMoi: null as string | null };
   let searchData = { featuredProducts: [] as any[], topCategories: [] as any[] };
+  let footerMenus: any[] = [];
   
   try {
     // Dùng import động hoặc lấy từ api.ts để gọi hàm
-    const { getProductsForMultipleCategories, getProducts, getLookbooks, getFeaturedProducts, getTopCategories } = await import('@/lib/api');
+    const { getProductsForMultipleCategories, getProducts, getLookbooks, getFeaturedProducts, getTopCategories, getFooterMenus } = await import('@/lib/api');
     
-    const [fetchedFeatured, fetchedTop] = await Promise.all([
+    const [fetchedFeatured, fetchedTop, fetchedFooterMenus] = await Promise.all([
       getFeaturedProducts(),
-      getTopCategories()
+      getTopCategories(),
+      getFooterMenus()
     ]);
     searchData.featuredProducts = fetchedFeatured;
     searchData.topCategories = fetchedTop;
+    footerMenus = fetchedFooterMenus;
     
     // Lấy tất cả slug của danh mục
     const allSlugs = categories.map(c => c.slug);
@@ -54,7 +57,7 @@ export default async function RootLayout({
     
     // Thêm danh sách sản phẩm mới nhất toàn hệ thống cho mục "Sản phẩm mới"
     const latestProducts = await getProducts();
-    initialCategoryProducts['san-pham-moi'] = latestProducts.slice(0, 3).map(p => ({
+    initialCategoryProducts['san-pham-moi'] = latestProducts.slice(0, 3).map((p: any) => ({
       databaseId: p.id,
       name: p.name,
       slug: p.href.replace('/product/', ''),
@@ -75,7 +78,7 @@ export default async function RootLayout({
 
   } catch (error) {
     // Bỏ qua lỗi để không làm hỏng trang
-    console.error("Failed to prefetch multiple categories:", error);
+    console.error("Failed to prefetch data for layout:", error);
   }
 
   return (
@@ -88,7 +91,7 @@ export default async function RootLayout({
           <SmoothScroll>
             <Header categories={categories} posts={posts.slice(0, 4)} initialCategoryProducts={initialCategoryProducts} menuBanners={menuBanners} searchData={searchData} />
             <main className="flex-1">{children}</main>
-            <Footer />
+            <Footer menus={footerMenus} />
           </SmoothScroll>
         </AppProviders>
       </body>
