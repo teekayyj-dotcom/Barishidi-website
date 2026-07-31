@@ -38,7 +38,7 @@ export function ProductCard({ product, className }: ProductCardProps) {
       className={cn("group flex flex-col", className)}
     >
       {/* Product Image */}
-      <div className="relative aspect-square bg-[#f8f8f8] mb-4 overflow-hidden">
+      <div className="relative aspect-[2/3] bg-[#f8f8f8] mb-4 overflow-hidden">
         <Image
           src={product.image}
           alt={product.name}

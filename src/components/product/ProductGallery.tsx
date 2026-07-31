@@ -46,20 +46,21 @@ export function ProductGallery({ images }: ProductGalleryProps) {
         ))}
       </div>
 
-      <div 
-        className={cn(
-          "relative w-full flex-1 aspect-square md:aspect-[3/4] lg:aspect-[2/3] max-h-[85vh] bg-[#f5f5f5] overflow-hidden",
-          isZoomed ? "cursor-zoom-out" : "cursor-zoom-in"
-        )}
-        onClick={(e) => {
-          setIsZoomed(!isZoomed);
-          if (!isZoomed) {
-            handleMouseMove(e);
-          }
-        }}
-        onMouseLeave={() => setIsZoomed(false)}
-        onMouseMove={handleMouseMove}
-      >
+      <div className="flex-1 w-full flex justify-center items-start">
+        <div 
+          className={cn(
+            "relative w-full md:w-auto h-auto md:h-[70vh] lg:h-[85vh] aspect-[2/3] bg-[#f5f5f5] overflow-hidden",
+            isZoomed ? "cursor-zoom-out" : "cursor-zoom-in"
+          )}
+          onClick={(e) => {
+            setIsZoomed(!isZoomed);
+            if (!isZoomed) {
+              handleMouseMove(e);
+            }
+          }}
+          onMouseLeave={() => setIsZoomed(false)}
+          onMouseMove={handleMouseMove}
+        >
         <Image
           src={images[selectedIndex]}
           alt={`Product image ${selectedIndex + 1}`}
@@ -74,6 +75,7 @@ export function ProductGallery({ images }: ProductGalleryProps) {
           sizes="(max-width: 768px) 100vw, 50vw"
           priority
         />
+        </div>
       </div>
     </div>
   );
