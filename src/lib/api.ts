@@ -306,13 +306,13 @@ export async function getProductsBySlugs(slugs: string[], first: number = 20): P
 
 // --- Cẩm nang phối đồ (Lookbooks) ---
 
-// ─── LẤY MENU CHO FOOTER ───
 const GET_FOOTER_MENUS = `
   query GetFooterMenus {
     menus {
       nodes {
         name
         slug
+        locations
         menuItems(first: 20) {
           nodes {
             label
@@ -328,9 +328,9 @@ export async function getFooterMenus() {
   const data = await fetchGraphQL(GET_FOOTER_MENUS);
   const menus = data?.menus?.nodes || [];
   
-  const footer1 = menus.find((m: any) => m.slug === 'footer-1');
-  const footer2 = menus.find((m: any) => m.slug === 'footer-2');
-  const footer3 = menus.find((m: any) => m.slug === 'footer-3');
+  const footer1 = menus.find((m: any) => m.locations?.includes('FOOTER_1'));
+  const footer2 = menus.find((m: any) => m.locations?.includes('FOOTER_2'));
+  const footer3 = menus.find((m: any) => m.locations?.includes('FOOTER_3'));
   
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const mapMenuToColumn = (menu: any) => {
