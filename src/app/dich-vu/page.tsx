@@ -36,7 +36,7 @@ export default async function ServicesPage() {
 
       {/* Dynamic Services List */}
       {services.length > 0 && (
-        <section className="max-w-[1600px] mx-auto px-6 md:px-12 lg:px-20 py-20 lg:py-28">
+        <section id="cac-dich-vu-doc-quyen" className="max-w-[1600px] mx-auto px-6 md:px-12 lg:px-20 py-20 lg:py-28 scroll-mt-[100px]">
           <div className="text-center mb-16">
             <h2 className="font-serif text-3xl md:text-4xl text-primary font-normal tracking-wide mb-6">
               Các dịch vụ độc quyền

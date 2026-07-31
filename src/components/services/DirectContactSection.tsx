@@ -22,7 +22,7 @@ export function DirectContactSection({ contactInfo }: DirectContactSectionProps)
   const description = contactInfo?.description || "Đội ngũ chuyên viên của chúng tôi luôn sẵn sàng hỗ trợ bạn một cách nhanh chóng và tận tâm nhất. Vui lòng chọn phương thức liên lạc phù hợp với bạn.";
 
   return (
-    <section className="bg-white px-6 md:px-12 lg:px-20 py-24 md:py-32 border-t border-gray-200">
+    <section id="lien-he-truc-tiep" className="bg-white px-6 md:px-12 lg:px-20 py-24 md:py-32 border-t border-gray-200 scroll-mt-[100px]">
       <div className="max-w-[1200px] mx-auto text-center flex flex-col items-center">
         <span className="text-[11px] uppercase tracking-[0.2em] text-gray-500 mb-6 block">/ Hỗ trợ /</span>
         <h2 className="text-3xl md:text-4xl font-serif text-gray-900 leading-[1.3] mb-6">

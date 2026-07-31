@@ -127,6 +127,27 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
     || "https://images.unsplash.com/photo-1594938298596-8809ff8f9a94?q=80&w=600&h=800&auto=format&fit=crop";
   const displayName = activeCategory?.name || (hoveredSlug === 'san-pham-moi' ? "Sản phẩm mới" : "Khám phá");
 
+  const dichVuItems = [
+    {
+      id: 'dv-1',
+      title: "Các dịch vụ độc quyền",
+      href: "/dich-vu#cac-dich-vu-doc-quyen",
+      image: "/images/care-repair.png"
+    },
+    {
+      id: 'dv-2',
+      title: "Đặt lịch tư vấn",
+      href: "/dich-vu#dat-lich-tu-van",
+      image: "/images/editorial-artisan.png"
+    },
+    {
+      id: 'dv-3',
+      title: "Liên hệ trực tiếp",
+      href: "/dich-vu#lien-he-truc-tiep",
+      image: "/images/hero-banner.png"
+    }
+  ];
+
   return (
     <div
       onMouseEnter={onMouseEnter}
@@ -140,14 +161,14 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
       )}
     >
       <div className="overflow-hidden">
-        {hoveredSlug === 'kham-pha' ? (
+        {hoveredSlug === 'kham-pha' || hoveredSlug === 'dich-vu' ? (
           <div className={cn(
             "w-full px-4 md:px-8 lg:px-12 xl:px-16 py-12 grid gap-6 lg:gap-10",
-            posts.length === 1 ? "grid-cols-1" :
-            posts.length === 2 ? "grid-cols-2" :
-            posts.length === 3 ? "grid-cols-3" : "grid-cols-4"
+            (hoveredSlug === 'dich-vu' ? dichVuItems : posts).length === 1 ? "grid-cols-1" :
+            (hoveredSlug === 'dich-vu' ? dichVuItems : posts).length === 2 ? "grid-cols-2" :
+            (hoveredSlug === 'dich-vu' ? dichVuItems : posts).length === 3 ? "grid-cols-3" : "grid-cols-4"
           )}>
-            {posts.map(post => (
+            {(hoveredSlug === 'dich-vu' ? dichVuItems : posts).map(post => (
               <Link key={post.id} href={post.href} className="relative h-[350px] md:h-[400px] group overflow-hidden block bg-[#f5f5f5]">
                 <img 
                   src={post.image || "https://images.unsplash.com/photo-1594938298596-8809ff8f9a94?q=80&w=600&h=800&auto=format&fit=crop"} 
@@ -162,7 +183,7 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
                 </div>
               </Link>
             ))}
-            {posts.length === 0 && (
+            {hoveredSlug === 'kham-pha' && posts.length === 0 && (
               <div className="col-span-full py-12 text-center text-[var(--barishidi-text-secondary)] text-sm">
                 Chưa có bài viết khám phá nào.
               </div>

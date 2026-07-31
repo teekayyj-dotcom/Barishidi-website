@@ -24,7 +24,7 @@ export function MapSection({ showrooms = [] }: MapSectionProps) {
   };
 
   return (
-    <section className="max-w-[1600px] mx-auto px-6 md:px-12 lg:px-20 py-24 md:py-32 border-t border-gray-200">
+    <section id="dat-lich-tu-van" className="max-w-[1600px] mx-auto px-6 md:px-12 lg:px-20 py-24 md:py-32 border-t border-gray-200 scroll-mt-[100px]">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24">
         
         {/* Left Column: Map */}
