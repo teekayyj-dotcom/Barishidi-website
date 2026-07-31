@@ -22,10 +22,10 @@ const NAV_CATEGORIES: NavCategory[] = [
     href: "/collections",
   },
   {
-    title: "Đồ may sẵn",
+    title: "Quần Áo",
     href: "/collections/do-may-san",
     subcategories: [
-      { title: "Tất cả đồ may sẵn", href: "/collections/do-may-san" },
+      { title: "Tất cả quần áo", href: "/collections/do-may-san" },
       { title: "Áo phông", href: "/collections/ao-phong" },
       { title: "Áo sơ mi", href: "/collections/ao-so-mi" },
       { title: "Áo khoác", href: "/collections/ao-khoac" },

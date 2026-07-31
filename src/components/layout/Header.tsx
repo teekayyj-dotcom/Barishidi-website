@@ -27,7 +27,7 @@ if (typeof window !== "undefined") {
 
 const NAVIGATION_LINKS = [
   { label: "Sản phẩm mới", href: "/collections", slug: "san-pham-moi" },
-  { label: "Đồ may sẵn", href: "/collections/do-may-san", slug: "do-may-san" },
+  { label: "Quần Áo", href: "/collections/do-may-san", slug: "do-may-san" },
   { label: "Giày", href: "/collections/giay", slug: "giay" },
   { label: "Đồ da", href: "/collections/do-da", slug: "do-da" },
   { label: "Phụ kiện", href: "/collections/phu-kien", slug: "phu-kien" },
