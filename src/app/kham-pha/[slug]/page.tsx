@@ -55,7 +55,7 @@ export default async function PostDetailPage({ params }: { params: Promise<{ slu
       </div>
 
       {/* Article Content */}
-      <article className="max-w-[800px] mx-auto px-6 md:px-12 text-primary">
+      <article className="max-w-[1200px] mx-auto px-6 md:px-12 text-primary">
         {/* Render HTML content from WordPress */}
         <div 
           className="post-content leading-[1.8] text-[15px] md:text-[16px] text-muted-foreground"
