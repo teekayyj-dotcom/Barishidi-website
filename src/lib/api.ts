@@ -1122,3 +1122,47 @@ export async function getContactInfo() {
     zalo: zaloLink || { label: "Chat ngay", url: "https://zalo.me" },
   };
 }
+
+export async function getFooterMenus() {
+  const query = `
+    query GetMenus {
+      menus {
+        nodes {
+          name
+          slug
+          menuItems(first: 20) {
+            nodes {
+              label
+              url
+            }
+          }
+        }
+      }
+    }
+  `;
+  const data = await fetchGraphQL(query);
+  const menus = data?.menus?.nodes || [];
+  
+  const footer1 = menus.find((m: any) => m.slug === 'footer-1');
+  const footer2 = menus.find((m: any) => m.slug === 'footer-2');
+  const footer3 = menus.find((m: any) => m.slug === 'footer-3');
+  
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const mapMenuToColumn = (menu: any) => {
+    if (!menu) return null;
+    return {
+      title: menu.name,
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      items: (menu.menuItems?.nodes || []).map((item: any) => ({
+        label: item.label,
+        href: item.url === '#' || item.url === 'http://#' ? undefined : item.url,
+      }))
+    };
+  };
+
+  return [
+    mapMenuToColumn(footer1),
+    mapMenuToColumn(footer2),
+    mapMenuToColumn(footer3)
+  ];
+}
