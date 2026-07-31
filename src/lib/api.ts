@@ -309,32 +309,11 @@ export async function getProductsBySlugs(slugs: string[], first: number = 20): P
 // ─── LẤY MENU CHO FOOTER ───
 const GET_FOOTER_MENUS = `
   query GetFooterMenus {
-    menu1: menus(where: {slug: "footer-1"}) {
+    menus {
       nodes {
         name
-        menuItems {
-          nodes {
-            label
-            url
-          }
-        }
-      }
-    }
-    menu2: menus(where: {slug: "footer-2"}) {
-      nodes {
-        name
-        menuItems {
-          nodes {
-            label
-            url
-          }
-        }
-      }
-    }
-    menu3: menus(where: {slug: "footer-3"}) {
-      nodes {
-        name
-        menuItems {
+        slug
+        menuItems(first: 20) {
           nodes {
             label
             url
@@ -347,26 +326,29 @@ const GET_FOOTER_MENUS = `
 
 export async function getFooterMenus() {
   const data = await fetchGraphQL(GET_FOOTER_MENUS);
+  const menus = data?.menus?.nodes || [];
   
-  if (!data) return [];
+  const footer1 = menus.find((m: any) => m.slug === 'footer-1');
+  const footer2 = menus.find((m: any) => m.slug === 'footer-2');
+  const footer3 = menus.find((m: any) => m.slug === 'footer-3');
   
-  // Trích xuất 3 menu, nếu không có thì trả về null cho cột đó
-  const formatMenu = (menuNode: any) => {
-    if (!menuNode || !menuNode.nodes || menuNode.nodes.length === 0) return null;
-    const menu = menuNode.nodes[0];
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const mapMenuToColumn = (menu: any) => {
+    if (!menu) return null;
     return {
       title: menu.name,
-      items: menu.menuItems.nodes.map((item: any) => ({
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      items: (menu.menuItems?.nodes || []).map((item: any) => ({
         label: item.label,
-        href: item.url
+        href: item.url === '#' || item.url === 'http://#' ? undefined : item.url,
       }))
     };
   };
 
   return [
-    formatMenu(data.menu1),
-    formatMenu(data.menu2),
-    formatMenu(data.menu3)
+    mapMenuToColumn(footer1),
+    mapMenuToColumn(footer2),
+    mapMenuToColumn(footer3)
   ];
 }
 
@@ -1123,46 +1105,3 @@ export async function getContactInfo() {
   };
 }
 
-export async function getFooterMenus() {
-  const query = `
-    query GetMenus {
-      menus {
-        nodes {
-          name
-          slug
-          menuItems(first: 20) {
-            nodes {
-              label
-              url
-            }
-          }
-        }
-      }
-    }
-  `;
-  const data = await fetchGraphQL(query);
-  const menus = data?.menus?.nodes || [];
-  
-  const footer1 = menus.find((m: any) => m.slug === 'footer-1');
-  const footer2 = menus.find((m: any) => m.slug === 'footer-2');
-  const footer3 = menus.find((m: any) => m.slug === 'footer-3');
-  
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const mapMenuToColumn = (menu: any) => {
-    if (!menu) return null;
-    return {
-      title: menu.name,
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      items: (menu.menuItems?.nodes || []).map((item: any) => ({
-        label: item.label,
-        href: item.url === '#' || item.url === 'http://#' ? undefined : item.url,
-      }))
-    };
-  };
-
-  return [
-    mapMenuToColumn(footer1),
-    mapMenuToColumn(footer2),
-    mapMenuToColumn(footer3)
-  ];
-}
