@@ -74,7 +74,7 @@ export default async function RootLayout({
     menuBanners.sanPhamMoi = sanPhamMoiCat?.imageUrl || null;
     menuBanners.lookbook = latestLookbook?.featuredImage?.node?.sourceUrl 
       || latestLookbook?.lookbookFields?.thumbnailImage?.node?.sourceUrl 
-      || null;
+      || "/images/banner-phong-cach-phoi-do.jpeg";
 
   } catch (error) {
     // Bỏ qua lỗi để không làm hỏng trang

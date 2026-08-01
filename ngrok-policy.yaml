@@ -1,0 +1,10 @@
+on_http_request:
+  - name: "Rewrite Host Header"
+    actions:
+      - type: remove-headers
+        config:
+          headers: ["Host"]
+      - type: add-headers
+        config:
+          headers:
+            "Host": "cms.barishidi.local"
