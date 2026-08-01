@@ -61,7 +61,7 @@ export default async function StyleGuideGalleryPage() {
         ) : (
           <div className="relative w-full aspect-[4/3] md:aspect-[21/9] lg:aspect-[2.5/1] overflow-hidden bg-gray-100">
             <Image
-              src="/images/banner-phong-cach-phoi-do.jpeg"
+              src="/images/banner-phong-cach-phoi-do.webp"
               alt="Cẩm nang phối đồ"
               fill
               className="object-cover object-center"
