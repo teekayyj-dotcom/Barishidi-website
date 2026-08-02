@@ -9,7 +9,7 @@ export default async function Home() {
   const products = await getFeaturedProducts();
   const categories = await getAllCategories();
 
-  const allowedSlugs = ['san-pham-moi', 'do-may-san', 'giay', 'do-da', 'phu-kien', 'bo-suu-tap-moi'];
+  const allowedSlugs = ['san-pham-moi', 'do-may-san', 'giay', 'do-da', 'phu-kien'];
 
   // Tạo collections cho slider từ danh mục WordPress có ảnh
   const sliderCollections = categories
