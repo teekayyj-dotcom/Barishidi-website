@@ -29,50 +29,33 @@ export default async function StyleGuideCategoriesPage() {
           </p>
         </div>
 
-        {/* Categories Grid (Chỉ hiển thị các Category lớn) */}
+        {/* Categories Grid (Hiển thị các Danh mục Lookbook từ WordPress dạng Card giống Lookbook) */}
         {categories.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-10">
             {categories.map((category) => (
               <Link 
                 key={category.id || category.slug} 
                 href={`/kham-pha/cam-nang/danh-muc/${category.slug}`}
-                className="group relative flex flex-col overflow-hidden bg-gray-50 border border-gray-100 hover:border-gray-300 transition-all duration-500 shadow-sm hover:shadow-md"
+                className="group flex flex-col cursor-pointer"
               >
-                {/* Category Image Banner */}
-                <div className="relative w-full aspect-[16/10] md:aspect-[4/3] overflow-hidden bg-gray-100">
+                <div className="relative overflow-hidden bg-gray-100 aspect-[3/4]">
                   <Image
-                    src={category.imageUrl || "https://images.unsplash.com/photo-1594938298596-8809ff8f9a94?q=80&w=800&h=600&auto=format&fit=crop"}
+                    src={category.imageUrl || "https://images.unsplash.com/photo-1594938298596-8809ff8f9a94?q=80&w=600&h=800&auto=format&fit=crop"}
                     alt={category.name}
                     fill
                     className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
-                  {/* Subtle gradient overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+                  {/* Dark overlay that deepens on hover */}
+                  <div className="absolute inset-0 bg-black/20 group-hover:bg-black/50 transition-colors duration-500"></div>
                   
-                  {/* Top Badge */}
-                  <div className="absolute top-4 left-4 z-10">
-                    <span className="bg-black/60 backdrop-blur-sm text-[#fffaf2] text-[10px] uppercase tracking-[0.2em] px-3 py-1.5 font-medium border border-white/10">
-                      Danh mục
-                    </span>
-                  </div>
-
-                  {/* Title and Action inside Banner Bottom */}
-                  <div className="absolute bottom-0 left-0 right-0 p-6 md:p-8 text-white z-10">
-                    <h2 className="font-serif text-2xl md:text-3xl lg:text-4xl mb-2 drop-shadow-md group-hover:translate-x-1 transition-transform duration-300">
+                  {/* Text inside image */}
+                  <div className="absolute inset-0 flex flex-col items-center justify-center text-center text-white p-6 z-10">
+                    <h3 className="font-serif text-2xl md:text-3xl mb-4 drop-shadow-md group-hover:scale-105 transition-transform duration-500">
                       {category.name}
-                    </h2>
-                    {category.description && (
-                      <p className="text-gray-200 text-sm md:text-[15px] line-clamp-2 mb-4 drop-shadow font-light max-w-xl">
-                        {category.description}
-                      </p>
-                    )}
-                    
-                    <div className="flex items-center gap-3 text-[12px] uppercase tracking-[0.15em] font-medium text-white/90 group-hover:text-white pt-2">
-                      <span className="border-b border-white pb-0.5">Khám phá bộ sưu tập</span>
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="group-hover:translate-x-1.5 transition-transform duration-300">
-                        <path d="M5 12h14M12 5l7 7-7 7"/>
-                      </svg>
-                    </div>
+                    </h3>
+                    <span className="text-[11px] uppercase tracking-[0.15em] border-b border-transparent group-hover:border-white pb-1 transition-all duration-500 opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0">
+                      Khám phá ngay
+                    </span>
                   </div>
                 </div>
               </Link>

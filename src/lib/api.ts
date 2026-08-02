@@ -398,7 +398,6 @@ export async function getLookbooks(): Promise<any[]> {
 }
 
 export async function getLookbookCategories(): Promise<LookbookCategory[]> {
-  // 1. Thử lấy từ GraphQL taxonomy lookbookCategories nếu đã đăng ký trên WP
   const query = `
     query GetLookbookCategories {
       lookbookCategories(first: 50) {
@@ -408,16 +407,6 @@ export async function getLookbookCategories(): Promise<LookbookCategory[]> {
           slug
           description
           count
-          image {
-            sourceUrl
-          }
-          lookbookCategoryFields {
-            thumbnail {
-              node {
-                sourceUrl
-              }
-            }
-          }
         }
       }
     }
@@ -427,18 +416,15 @@ export async function getLookbookCategories(): Promise<LookbookCategory[]> {
     const data = await fetchGraphQL(query);
     if (data?.lookbookCategories?.nodes && data.lookbookCategories.nodes.length > 0) {
       const allLookbooks = await getLookbooks();
-      return data.lookbookCategories.nodes.map((node: any) => {
-        const acfImage = node.lookbookCategoryFields?.thumbnail?.node?.sourceUrl;
-        const directImage = node.image?.sourceUrl;
-        
-        let fallbackImage = null;
-        if (!acfImage && !directImage) {
-          const matchingLookbook = allLookbooks.find((lb: any) => 
-            lb.lookbookCategories?.nodes?.some((c: any) => c.slug === node.slug)
-          );
-          fallbackImage = matchingLookbook?.featuredImage?.node?.sourceUrl || 
-                          matchingLookbook?.lookbookFields?.thumbnailImage?.node?.sourceUrl || null;
-        }
+      return data.lookbookCategories.nodes.map((node: any, idx: number) => {
+        // Tìm ảnh từ bài lookbook thuộc danh mục này
+        const matchingLookbook = allLookbooks.find((lb: any) => 
+          lb.lookbookCategories?.nodes?.some((c: any) => c.slug === node.slug)
+        );
+        const lookbookImage = matchingLookbook?.featuredImage?.node?.sourceUrl || 
+                              matchingLookbook?.lookbookFields?.thumbnailImage?.node?.sourceUrl ||
+                              allLookbooks[idx % allLookbooks.length]?.lookbookFields?.thumbnailImage?.node?.sourceUrl ||
+                              allLookbooks[idx % allLookbooks.length]?.featuredImage?.node?.sourceUrl;
 
         return {
           id: node.databaseId?.toString() || node.slug,
@@ -446,37 +432,16 @@ export async function getLookbookCategories(): Promise<LookbookCategory[]> {
           slug: node.slug,
           description: node.description || null,
           count: node.count || 0,
-          imageUrl: acfImage || directImage || fallbackImage || "https://images.unsplash.com/photo-1594938298596-8809ff8f9a94?q=80&w=800&h=600&auto=format&fit=crop",
+          imageUrl: lookbookImage || "https://images.unsplash.com/photo-1594938298596-8809ff8f9a94?q=80&w=600&h=800&auto=format&fit=crop",
         };
       });
     }
   } catch (err) {
-    // Taxonomy chưa được tạo hoặc query lỗi -> dùng fallback bên dưới
+    console.error("Error fetching lookbookCategories:", err);
   }
 
-  // 2. Fallback: Nếu backend chưa tạo taxonomy, tạo danh mục mặc định từ các lookbooks hiện có
-  const allLookbooks = await getLookbooks();
-  if (allLookbooks.length === 0) return [];
-
-  // Gom thành các danh mục lớn mặc định
-  return [
-    {
-      id: "cat-cong-so",
-      name: "Thời trang Công sở & Sự kiện",
-      slug: "thoi-trang-cong-so",
-      description: "Phong cách quý ông lịch lãm, chỉn chu trong mọi cuộc gặp gỡ và sự kiện quan trọng.",
-      count: allLookbooks.length,
-      imageUrl: allLookbooks[0]?.featuredImage?.node?.sourceUrl || allLookbooks[0]?.lookbookFields?.thumbnailImage?.node?.sourceUrl || "https://images.unsplash.com/photo-1594938298596-8809ff8f9a94?q=80&w=800&h=600&auto=format&fit=crop",
-    },
-    {
-      id: "cat-dao-pho",
-      name: "Phong cách Dạo phố & Casual",
-      slug: "phong-cach-dao-pho",
-      description: "Tự do, phóng khoáng nhưng vẫn toát lên khí chất thượng lưu đặc trưng của Barishidi Paris.",
-      count: allLookbooks.length,
-      imageUrl: allLookbooks[1]?.featuredImage?.node?.sourceUrl || allLookbooks[1]?.lookbookFields?.thumbnailImage?.node?.sourceUrl || "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=800&h=600&auto=format&fit=crop",
-    }
-  ];
+  // Fallback nếu chưa có danh mục nào trên WP
+  return [];
 }
 
 export async function getLookbooksByCategorySlug(categorySlug: string): Promise<any[]> {
