@@ -407,6 +407,13 @@ export async function getLookbookCategories(): Promise<LookbookCategory[]> {
           slug
           description
           count
+          lookbookCategoryFields {
+            thumbnail {
+              node {
+                sourceUrl
+              }
+            }
+          }
         }
       }
     }
@@ -417,7 +424,10 @@ export async function getLookbookCategories(): Promise<LookbookCategory[]> {
     if (data?.lookbookCategories?.nodes && data.lookbookCategories.nodes.length > 0) {
       const allLookbooks = await getLookbooks();
       return data.lookbookCategories.nodes.map((node: any, idx: number) => {
-        // Tìm ảnh từ bài lookbook thuộc danh mục này
+        // Ưu tiên 1: Thumbnail do Admin upload trực tiếp trong ACF của Danh mục
+        const acfThumbnail = node.lookbookCategoryFields?.thumbnail?.node?.sourceUrl;
+
+        // Ưu tiên 2: Ảnh của bài Lookbook đầu tiên thuộc danh mục này
         const matchingLookbook = allLookbooks.find((lb: any) => 
           lb.lookbookCategories?.nodes?.some((c: any) => c.slug === node.slug)
         );
@@ -432,7 +442,7 @@ export async function getLookbookCategories(): Promise<LookbookCategory[]> {
           slug: node.slug,
           description: node.description || null,
           count: node.count || 0,
-          imageUrl: lookbookImage || "https://images.unsplash.com/photo-1594938298596-8809ff8f9a94?q=80&w=600&h=800&auto=format&fit=crop",
+          imageUrl: acfThumbnail || lookbookImage || "https://images.unsplash.com/photo-1594938298596-8809ff8f9a94?q=80&w=600&h=800&auto=format&fit=crop",
         };
       });
     }
