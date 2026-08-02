@@ -635,17 +635,29 @@ function extractProductAttributes(node: any) {
 
   if (node.attributes?.nodes) {
     node.attributes.nodes.forEach((attr: any) => {
-      const name = attr.name?.toLowerCase();
-      if (!name) return;
+      const name = (attr.name || '').toLowerCase();
+      const label = (attr.label || '').toLowerCase();
+      if (!name && !label) return;
 
-      if (['size', 'kích thước', 'kich thuoc', 'pa_size', 'pa_kich-thuoc'].includes(name)) {
-        if (attr.terms?.nodes) {
+      const isSizeAttr = [
+        'size', 'kích thước', 'kich thuoc', 'kích cỡ', 'kich co', 
+        'pa_size', 'pa_kich-thuoc', 'pa_kich-co', 'pa_size-giay', 'pa_co-ao', 'cỡ'
+      ].some(k => name.includes(k) || label.includes(k));
+
+      if (isSizeAttr) {
+        if (attr.terms?.nodes && attr.terms.nodes.length > 0) {
           sizes = attr.terms.nodes.map((t: any) => t.name);
+        } else if (attr.options && attr.options.length > 0) {
+          sizes = attr.options;
         }
       }
 
-      if (['màu sắc', 'mau sac', 'màu', 'color', 'pa_color', 'pa_mau-sac', 'pa_mau-sach', 'pa_màu-sắc'].includes(name)) {
-        if (attr.terms?.nodes) {
+      const isColorAttr = [
+        'màu sắc', 'mau sac', 'màu', 'color', 'pa_color', 'pa_mau-sac', 'pa_mau-sach', 'pa_màu-sắc'
+      ].some(k => name.includes(k) || label.includes(k));
+
+      if (isColorAttr) {
+        if (attr.terms?.nodes && attr.terms.nodes.length > 0) {
           colors = attr.terms.nodes.map((t: any) => {
             let code = "#000000"; // Default
             // Parse Hex code from description (e.g. "#FF0000") or slug (e.g. "red-ff0000")
@@ -659,6 +671,8 @@ function extractProductAttributes(node: any) {
             }
             return { name: t.name, code };
           });
+        } else if (attr.options && attr.options.length > 0) {
+          colors = attr.options.map((opt: string) => ({ name: opt, code: "#000000" }));
         }
       }
     });

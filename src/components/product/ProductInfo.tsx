@@ -9,6 +9,7 @@ import { ProductDetail } from "@/lib/api";
 import { useCart } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext";
 import { HeartIcon, ChevronRightIcon, MapPinIcon, MailIcon } from "@/components/common/icons";
+import { SizeDrawer } from "./SizeDrawer";
 
 interface ProductInfoProps {
   product: ProductDetail;
@@ -23,12 +24,31 @@ export function ProductInfo({ product, title, price, description }: ProductInfoP
   const isWishlisted = isInWishlist(product.id || product.name);
 
   // Parse colors & sizes from product if available
-  const sizes = product.sizes && product.sizes.length > 0 ? product.sizes : ["Free size"];
+  const sizes = product.sizes && product.sizes.length > 0 ? product.sizes : [];
   const colors = product.colors && product.colors.length > 0 ? product.colors : [];
 
   const [selectedSize, setSelectedSize] = useState<string | null>(sizes.length === 1 ? sizes[0] : null);
   const [selectedColor, setSelectedColor] = useState<string | null>(colors.length > 0 ? colors[0].name : null);
+  const [isSizeDrawerOpen, setIsSizeDrawerOpen] = useState(false);
+  const [isAddedFeedback, setIsAddedFeedback] = useState(false);
+
   const defaultImage = product.gallery && product.gallery.length > 0 ? product.gallery[0] : "/images/placeholder.png";
+
+  const handleAddToCart = () => {
+    if (product.stockStatus === 'OUT_OF_STOCK') return;
+
+    // If product has multiple sizes and none selected yet, open Size Drawer for customer to choose
+    if (sizes.length > 0 && !selectedSize) {
+      setIsSizeDrawerOpen(true);
+      return;
+    }
+
+    addToCart(product, 1, selectedSize || undefined, selectedColor || undefined);
+    setIsAddedFeedback(true);
+    setTimeout(() => {
+      setIsAddedFeedback(false);
+    }, 2000);
+  };
 
   return (
     <div className="flex flex-col h-full px-4 md:px-0 py-8 md:py-12 w-full lg:w-[500px] xl:w-[600px] shrink-0">
@@ -83,32 +103,46 @@ export function ProductInfo({ product, title, price, description }: ProductInfoP
 
         <hr className="border-t border-gray-200 mb-0" />
 
-        {/* Size Selection */}
-        <button className="w-full flex items-center justify-between py-7 group">
-           <span className="text-[13px] font-medium uppercase tracking-[0.2em] text-gray-900">Chọn kích cỡ</span>
-           <ChevronRightIcon className="w-6 h-6 text-gray-500 group-hover:text-gray-900 transition-colors" />
+        {/* Size Selection Button */}
+        <button 
+          type="button"
+          onClick={() => setIsSizeDrawerOpen(true)}
+          className="w-full flex items-center justify-between py-7 group hover:opacity-80 transition-all text-left"
+        >
+          <div className="flex items-center gap-3">
+            <span className="text-[13px] font-medium uppercase tracking-[0.2em] text-gray-900">
+              {selectedSize ? `Kích cỡ: ${selectedSize}` : "Chọn kích cỡ"}
+            </span>
+            {selectedSize && (
+              <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-medium bg-black text-white rounded-none tracking-wider">
+                {selectedSize}
+              </span>
+            )}
+          </div>
+          <ChevronRightIcon className="w-6 h-6 text-gray-500 group-hover:text-gray-900 group-hover:translate-x-1 transition-all" />
         </button>
 
         <hr className="border-t border-gray-200 mb-8" />
 
-
-
         {/* Add to Cart */}
         <button 
-          onClick={() => {
-            if (product.stockStatus !== 'OUT_OF_STOCK') {
-              addToCart(product);
-            }
-          }}
+          type="button"
+          onClick={handleAddToCart}
           disabled={product.stockStatus === 'OUT_OF_STOCK'}
           className={cn(
-            "w-full h-16 text-white uppercase tracking-[0.2em] font-medium text-[13px] transition-colors mb-5",
+            "w-full h-16 text-white uppercase tracking-[0.2em] font-medium text-[13px] transition-all mb-5 flex items-center justify-center gap-2",
             product.stockStatus === 'OUT_OF_STOCK'
               ? "bg-gray-400 cursor-not-allowed"
-              : "bg-black hover:bg-[#101826]"
+              : isAddedFeedback
+                ? "bg-emerald-800"
+                : "bg-black hover:bg-[#101826]"
           )}
         >
-          {product.stockStatus === 'OUT_OF_STOCK' ? "Hết hàng" : "Thêm vào giỏ"}
+          {product.stockStatus === 'OUT_OF_STOCK' 
+            ? "Hết hàng" 
+            : isAddedFeedback 
+              ? "✓ Đã thêm vào giỏ" 
+              : "Thêm vào giỏ"}
         </button>
 
         {/* Shipping info */}
@@ -119,7 +153,6 @@ export function ProductInfo({ product, title, price, description }: ProductInfoP
 
         {/* Footer Actions */}
         <div className="flex items-center justify-start gap-8">
-
           <Link href="/dich-vu" className="flex items-center gap-2 text-[12px] font-medium uppercase tracking-widest group">
             <MailIcon className="w-4 h-4 text-gray-600" />
             <span className="border-b border-gray-900 pb-0.5 group-hover:border-transparent transition-colors text-gray-600">Bạn cần hỗ trợ?</span>
@@ -127,6 +160,18 @@ export function ProductInfo({ product, title, price, description }: ProductInfoP
         </div>
 
       </div>
+
+      {/* Size Selection Drawer (Matching SearchBar sliding box) */}
+      <SizeDrawer 
+        isOpen={isSizeDrawerOpen}
+        onClose={() => setIsSizeDrawerOpen(false)}
+        product={product}
+        sizes={sizes}
+        selectedSize={selectedSize}
+        onSelectSize={(size) => {
+          setSelectedSize(size);
+        }}
+      />
     </div>
   );
 }

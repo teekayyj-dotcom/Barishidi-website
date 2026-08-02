@@ -169,7 +169,17 @@ export default function CartPage() {
                           </Link>
                           <p className="text-[12px] md:text-sm text-gray-500 mt-2">{item.price}</p>
                           <p className="text-[12px] md:text-sm text-gray-500 mt-1">{item.material}</p>
-                          {item.colors && item.colors.length > 0 && <p className="text-[12px] md:text-sm text-gray-500 mt-1">Màu: {item.colors[0].name}</p>}
+                          {item.selectedSize && (
+                            <p className="text-[12px] md:text-sm text-gray-700 mt-1 font-medium">
+                              Kích cỡ: <span className="text-black uppercase">{item.selectedSize}</span>
+                            </p>
+                          )}
+                          {item.selectedColor && (
+                            <p className="text-[12px] md:text-sm text-gray-500 mt-1">Màu: {item.selectedColor}</p>
+                          )}
+                          {item.colors && item.colors.length > 0 && !item.selectedColor && (
+                            <p className="text-[12px] md:text-sm text-gray-500 mt-1">Màu: {item.colors[0].name}</p>
+                          )}
                           {isOutOfStock && (
                             <p className="text-red-500 text-[11px] font-medium mt-2 uppercase tracking-wider">
                               Đã hết hàng

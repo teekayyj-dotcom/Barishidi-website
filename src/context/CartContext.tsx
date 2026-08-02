@@ -12,7 +12,7 @@ export interface CartItem extends Product {
 
 interface CartContextType {
   cart: CartItem[];
-  addToCart: (product: Product, quantity?: number) => void;
+  addToCart: (product: Product, quantity?: number, selectedSize?: string, selectedColor?: string) => void;
   removeFromCart: (cartItemId: string) => void;
   updateQuantity: (cartItemId: string, quantity: number) => void;
   clearCart: () => void;
@@ -50,17 +50,37 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     }
   }, [cart, isMounted]);
 
-  const addToCart = (product: Product, quantity = 1) => {
+  const addToCart = (
+    product: Product,
+    quantity = 1,
+    selectedSize?: string,
+    selectedColor?: string
+  ) => {
     setCart((prev) => {
-      // Check if product is already in cart (matching ID)
-      const existingItemIndex = prev.findIndex((item) => item.id === product.id);
-      
+      // Match by product ID, size, and color
+      const existingItemIndex = prev.findIndex(
+        (item) =>
+          item.id === product.id &&
+          item.selectedSize === selectedSize &&
+          item.selectedColor === selectedColor
+      );
+
       if (existingItemIndex >= 0) {
         const newCart = [...prev];
         newCart[existingItemIndex].quantity += quantity;
         return newCart;
       } else {
-        return [...prev, { ...product, cartItemId: `${product.id}-${Date.now()}`, quantity }];
+        const uniqueId = `${product.id || 'item'}-${selectedSize || 'default'}-${selectedColor || 'default'}-${Date.now()}`;
+        return [
+          ...prev,
+          {
+            ...product,
+            cartItemId: uniqueId,
+            quantity,
+            selectedSize,
+            selectedColor,
+          },
+        ];
       }
     });
   };
