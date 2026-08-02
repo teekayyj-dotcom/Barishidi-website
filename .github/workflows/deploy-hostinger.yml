@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     concurrency:
       group: "deploy-hostinger"
-      cancel-in-progress: false
+      cancel-in-progress: true
 
     steps:
       - name: Checkout code
@@ -40,4 +40,4 @@ jobs:
 
       - name: Sync files to Hostinger via lftp
         run: |
-          lftp -c "set ssl:verify-certificate no; open -u ${{ secrets.FTP_USERNAME }},${{ secrets.FTP_PASSWORD }} ${{ secrets.FTP_SERVER }}; mirror -R ./out/ ./ --parallel=10 --ignore-time"
+          lftp -c "set ssl:verify-certificate no; open -u ${{ secrets.FTP_USERNAME }},${{ secrets.FTP_PASSWORD }} ${{ secrets.FTP_SERVER }}; mirror -R --overwrite --delete ./out/ ./ --parallel=10"
