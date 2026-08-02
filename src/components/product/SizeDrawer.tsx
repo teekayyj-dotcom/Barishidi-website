@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useRef, useEffect, useState } from 'react';
-import { XIcon, CheckIcon, RulerIcon } from 'lucide-react';
+import Link from 'next/link';
+import { XIcon, CheckIcon, RulerIcon, ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 import gsap from 'gsap';
 import { ProductDetail } from '@/lib/api';
@@ -220,10 +221,20 @@ export function SizeDrawer({
             )}
 
             {/* Note & Consultation */}
-            <div className="mt-8 p-4 bg-gray-50 border border-gray-100 rounded-none space-y-2">
+            <div className="mt-8 p-4 bg-[#faf9f6] border border-gray-200 rounded-none space-y-3">
               <p className="text-[12px] text-gray-600 leading-relaxed">
-                * Nếu quý khách chưa chắc chắn về kích cỡ phù hợp, chuyên viên Barishidi Paris sẽ liên hệ hỗ trợ đo dáng chuẩn xác khi xác nhận đơn hàng.
+                * Chưa chắc chắn về kích cỡ phù hợp hoặc muốn trải nghiệm thử đồ trực tiếp?
               </p>
+              <Link
+                href="/dich-vu#dat-lich-tu-van"
+                onClick={onClose}
+                className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-widest text-black hover:text-gray-600 transition-colors group"
+              >
+                <span className="border-b border-black group-hover:border-gray-600 pb-0.5 transition-colors">
+                  Đặt lịch tư vấn & đo dáng tại Showroom
+                </span>
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+              </Link>
             </div>
           </div>
 

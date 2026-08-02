@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
-import { PlusIcon, Share2Icon, PackageIcon } from "lucide-react";
+import { PlusIcon, Share2Icon, PackageIcon, Calendar, ArrowRight } from "lucide-react";
 import { ProductDetail } from "@/lib/api";
 import { useCart } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext";
@@ -146,16 +146,43 @@ export function ProductInfo({ product, title, price, description }: ProductInfoP
         </button>
 
         {/* Shipping info */}
-        <div className="flex items-center gap-3 text-[13px] font-medium text-gray-900 mb-12">
+        <div className="flex items-center gap-3 text-[13px] font-medium text-gray-900 mb-6">
           <PackageIcon className="w-5 h-5" strokeWidth={1.5} />
           <span>*Miễn phí giao hàng và đổi trả trong 30 ngày</span>
         </div>
 
+        {/* Booking Consultation Box */}
+        <div className="p-5 border border-[#e8e6e1] bg-[#faf9f6] mb-8 transition-colors hover:border-gray-400">
+          <div className="flex items-center justify-between mb-2">
+            <div className="flex items-center gap-2 text-gray-900">
+              <Calendar className="w-4 h-4 text-gray-800" strokeWidth={1.5} />
+              <span className="text-[12px] font-semibold uppercase tracking-[0.15em]">Đặt lịch tư vấn & thử đồ</span>
+            </div>
+            <span className="text-[11px] text-gray-500 uppercase tracking-wider">Miễn phí</span>
+          </div>
+          <p className="text-[13px] text-gray-600 leading-relaxed mb-3">
+            Trải nghiệm dịch vụ đo dáng và tư vấn phong cách riêng từ chuyên viên Barishidi Paris tại Showroom.
+          </p>
+          <Link 
+            href="/dich-vu#dat-lich-tu-van" 
+            className="inline-flex items-center gap-2 text-[12px] font-medium uppercase tracking-widest text-black hover:text-gray-600 transition-colors group"
+          >
+            <span className="border-b border-black group-hover:border-gray-600 pb-0.5 transition-colors">
+              Đặt lịch hẹn ngay
+            </span>
+            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+          </Link>
+        </div>
+
         {/* Footer Actions */}
-        <div className="flex items-center justify-start gap-8">
+        <div className="flex flex-wrap items-center justify-start gap-6 pt-4 border-t border-gray-200">
+          <Link href="/dich-vu#dat-lich-tu-van" className="flex items-center gap-2 text-[12px] font-medium uppercase tracking-widest group">
+            <MapPinIcon className="w-4 h-4 text-gray-600 group-hover:text-black transition-colors" />
+            <span className="border-b border-gray-900 pb-0.5 group-hover:border-transparent transition-colors text-gray-600 group-hover:text-black">Đặt lịch tư vấn</span>
+          </Link>
           <Link href="/dich-vu" className="flex items-center gap-2 text-[12px] font-medium uppercase tracking-widest group">
-            <MailIcon className="w-4 h-4 text-gray-600" />
-            <span className="border-b border-gray-900 pb-0.5 group-hover:border-transparent transition-colors text-gray-600">Bạn cần hỗ trợ?</span>
+            <MailIcon className="w-4 h-4 text-gray-600 group-hover:text-black transition-colors" />
+            <span className="border-b border-gray-900 pb-0.5 group-hover:border-transparent transition-colors text-gray-600 group-hover:text-black">Bạn cần hỗ trợ?</span>
           </Link>
         </div>
 

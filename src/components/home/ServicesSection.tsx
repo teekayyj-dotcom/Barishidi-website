@@ -20,11 +20,11 @@ const SERVICES: ServiceCard[] = [
   },
   {
     icon: <MapPinIcon className="w-6 h-6" />,
-    title: "Hệ thống Cửa hàng",
+    title: "Hệ thống Cửa hàng & Đặt lịch",
     description:
-      "Trải nghiệm sự đẳng cấp của Barishidi trực tiếp tại không gian sang trọng. Hãy để chúng tôi hướng dẫn bạn đến cửa hàng gần nhất.",
-    href: "/dich-vu",
-    linkText: "Tìm cửa hàng",
+      "Trải nghiệm sự đẳng cấp của Barishidi trực tiếp tại không gian sang trọng. Đặt lịch tư vấn và đo dáng tại showroom gần nhất.",
+    href: "/dich-vu#dat-lich-tu-van",
+    linkText: "Đặt lịch & Ghé thăm",
   },
   {
     icon: <MailIcon className="w-6 h-6" />,
