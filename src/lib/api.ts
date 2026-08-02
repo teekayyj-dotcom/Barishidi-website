@@ -1186,3 +1186,51 @@ export async function getContactInfo() {
   };
 }
 
+export interface OrderCustomerInfo {
+  first_name: string;
+  last_name?: string;
+  phone: string;
+  email: string;
+  address: string;
+  city: string;
+  district: string;
+}
+
+export interface OrderItemPayload {
+  id?: string | number;
+  name: string;
+  quantity: number;
+  price: number;
+  size?: string;
+  color?: string;
+}
+
+export interface CreateOrderPayload {
+  customer: OrderCustomerInfo;
+  items: OrderItemPayload[];
+  payment_method: 'cod' | 'bacs';
+  notes?: string;
+}
+
+export async function createWooCommerceOrder(payload: CreateOrderPayload) {
+  const WP_URL = process.env.WORDPRESS_API_URL || process.env.NEXT_PUBLIC_WORDPRESS_API_URL || "https://cms.barishidi.com.vn/graphql";
+  const baseUrl = WP_URL.replace(/\/graphql\/?$/, '');
+  const endpoint = `${baseUrl}/wp-json/barishidi/v1/create-order`;
+
+  const res = await fetch(endpoint, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "ngrok-skip-browser-warning": "true",
+    },
+    body: JSON.stringify(payload),
+  });
+
+  const data = await res.json();
+  if (!res.ok || (data.code && data.message)) {
+    throw new Error(data.message || "Không thể tạo đơn hàng, vui lòng thử lại sau.");
+  }
+
+  return data;
+}
+

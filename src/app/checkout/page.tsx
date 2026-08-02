@@ -3,16 +3,33 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { useCart } from "@/context/CartContext";
-import { getProductsBySlugs } from "@/lib/api";
+import { getProductsBySlugs, createWooCommerceOrder } from "@/lib/api";
 import { cn } from "@/lib/utils";
 import { Skeleton } from "@/components/ui/Skeleton";
+import { Loader2, Check, ShieldCheck, Truck, CreditCard } from "lucide-react";
 
 export default function CheckoutPage() {
-  const { cart, cartTotal, removeFromCart, updateQuantity } = useCart();
+  const router = useRouter();
+  const { cart, cartTotal, removeFromCart, updateQuantity, clearCart } = useCart();
   const [isClient, setIsClient] = useState(false);
   const [outOfStockItems, setOutOfStockItems] = useState<string[]>([]);
   const [isValidating, setIsValidating] = useState(true);
+
+  // Form State
+  const [formData, setFormData] = useState({
+    fullName: "",
+    phone: "",
+    email: "",
+    address: "",
+    district: "",
+    city: "",
+    notes: "",
+    paymentMethod: "cod" as "cod" | "bacs",
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   useEffect(() => {
     setIsClient(true);
@@ -25,7 +42,6 @@ export default function CheckoutPage() {
       }
       
       const slugs = cart.map(item => {
-        // extract slug from href e.g., /product/ao-so-mi
         if (!item.href) return '';
         const parts = item.href.split('/');
         return parts[parts.length - 1];
@@ -127,13 +143,69 @@ export default function CheckoutPage() {
 
   const hasOutOfStock = outOfStockItems.length > 0;
 
-  const handleCheckout = (e: React.FormEvent) => {
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleCheckout = async (e: React.FormEvent) => {
     e.preventDefault();
+    setErrorMessage(null);
+
     if (hasOutOfStock) {
       alert("Giỏ hàng của bạn chứa sản phẩm đã hết hàng. Vui lòng xoá sản phẩm đó trước khi thanh toán.");
       return;
     }
-    alert("Tính năng thanh toán sẽ được tích hợp với WooCommerce API trong giai đoạn tiếp theo.");
+
+    if (cart.length === 0) {
+      alert("Giỏ hàng của bạn đang trống.");
+      return;
+    }
+
+    try {
+      setIsSubmitting(true);
+
+      // Helper to parse price string to number
+      const parsePriceNumber = (priceStr: string) => {
+        const numeric = priceStr.replace(/[^0-9]/g, "");
+        return numeric ? parseInt(numeric, 10) : 0;
+      };
+
+      const payload = {
+        customer: {
+          first_name: formData.fullName.trim(),
+          phone: formData.phone.trim(),
+          email: formData.email.trim(),
+          address: formData.address.trim(),
+          district: formData.district.trim(),
+          city: formData.city.trim(),
+        },
+        items: cart.map((item) => ({
+          id: item.id || "",
+          name: item.name,
+          quantity: item.quantity || 1,
+          price: parsePriceNumber(item.price),
+          size: item.selectedSize || undefined,
+          color: item.selectedColor || undefined,
+        })),
+        payment_method: formData.paymentMethod,
+        notes: formData.notes.trim() || undefined,
+      };
+
+      const result = await createWooCommerceOrder(payload);
+
+      // Đặt hàng thành công
+      clearCart();
+      const orderId = result.order_id || result.order_number || Date.now();
+      router.push(`/checkout/success?orderId=${orderId}`);
+    } catch (err: any) {
+      console.error("Order submission failed:", err);
+      setErrorMessage(
+        err?.message || "Có lỗi xảy ra trong quá trình đặt hàng. Vui lòng kiểm tra lại kết nối hoặc liên hệ hotline để được hỗ trợ."
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   if (cart.length === 0) {
@@ -156,68 +228,221 @@ export default function CheckoutPage() {
   return (
     <main className="min-h-screen bg-[#F9F9F7] pt-24 pb-24">
       <div className="max-w-[1200px] mx-auto px-6 md:px-12 lg:px-20">
-        <h1 className="text-3xl font-serif text-gray-900 mb-10 text-center">Thanh Toán</h1>
+        <div className="text-center mb-10">
+          <span className="text-[11px] uppercase tracking-[0.25em] text-[#888] font-medium mb-2 block">
+            Barishidi Paris
+          </span>
+          <h1 className="text-3xl md:text-4xl font-serif text-gray-900">
+            Thông tin thanh toán
+          </h1>
+        </div>
+
+        {errorMessage && (
+          <div className="max-w-[1200px] mx-auto mb-8 bg-red-50 border border-red-200 text-red-700 px-6 py-4 text-sm">
+            <strong>Thông báo:</strong> {errorMessage}
+          </div>
+        )}
         
         <div className="flex flex-col lg:flex-row gap-12 items-start">
           
           {/* Checkout Form */}
-          <div className="w-full lg:w-3/5 bg-white p-8 md:p-10 shadow-sm">
-            <h2 className="text-xl font-serif text-gray-900 mb-6">Thông tin giao hàng</h2>
+          <div className="w-full lg:w-3/5 bg-white p-8 md:p-10 shadow-sm border border-gray-100">
+            <h2 className="text-xl font-serif text-gray-900 mb-6 pb-3 border-b border-gray-100">
+              1. Thông tin người nhận
+            </h2>
             <form onSubmit={handleCheckout} className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Họ và tên *</label>
-                  <input type="text" required className="w-full border border-gray-300 p-3 outline-none focus:border-gray-900 transition-colors" />
+                  <label className="block text-xs uppercase tracking-wider font-medium text-gray-700 mb-2">Họ và tên *</label>
+                  <input 
+                    type="text" 
+                    name="fullName"
+                    required 
+                    value={formData.fullName}
+                    onChange={handleInputChange}
+                    placeholder="Nguyễn Văn A"
+                    className="w-full border border-gray-300 p-3 text-sm outline-none focus:border-gray-900 transition-colors" 
+                  />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Số điện thoại *</label>
-                  <input type="tel" required className="w-full border border-gray-300 p-3 outline-none focus:border-gray-900 transition-colors" />
+                  <label className="block text-xs uppercase tracking-wider font-medium text-gray-700 mb-2">Số điện thoại *</label>
+                  <input 
+                    type="tel" 
+                    name="phone"
+                    required 
+                    value={formData.phone}
+                    onChange={handleInputChange}
+                    placeholder="0912 345 678"
+                    className="w-full border border-gray-300 p-3 text-sm outline-none focus:border-gray-900 transition-colors" 
+                  />
                 </div>
               </div>
               
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Email *</label>
-                <input type="email" required className="w-full border border-gray-300 p-3 outline-none focus:border-gray-900 transition-colors" />
+                <label className="block text-xs uppercase tracking-wider font-medium text-gray-700 mb-2">Email *</label>
+                <input 
+                  type="email" 
+                  name="email"
+                  required 
+                  value={formData.email}
+                  onChange={handleInputChange}
+                  placeholder="example@gmail.com"
+                  className="w-full border border-gray-300 p-3 text-sm outline-none focus:border-gray-900 transition-colors" 
+                />
               </div>
               
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Địa chỉ giao hàng *</label>
-                <input type="text" required className="w-full border border-gray-300 p-3 outline-none focus:border-gray-900 transition-colors mb-4" placeholder="Số nhà, Tên đường..." />
+                <label className="block text-xs uppercase tracking-wider font-medium text-gray-700 mb-2">Địa chỉ nhận hàng *</label>
+                <input 
+                  type="text" 
+                  name="address"
+                  required 
+                  value={formData.address}
+                  onChange={handleInputChange}
+                  className="w-full border border-gray-300 p-3 text-sm outline-none focus:border-gray-900 transition-colors mb-4" 
+                  placeholder="Số nhà, tên đường, toà nhà..." 
+                />
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <input type="text" required className="w-full border border-gray-300 p-3 outline-none focus:border-gray-900 transition-colors" placeholder="Quận / Huyện" />
-                  <input type="text" required className="w-full border border-gray-300 p-3 outline-none focus:border-gray-900 transition-colors" placeholder="Tỉnh / Thành phố" />
+                  <div>
+                    <label className="block text-xs uppercase tracking-wider font-medium text-gray-700 mb-2">Quận / Huyện *</label>
+                    <input 
+                      type="text" 
+                      name="district"
+                      required 
+                      value={formData.district}
+                      onChange={handleInputChange}
+                      className="w-full border border-gray-300 p-3 text-sm outline-none focus:border-gray-900 transition-colors" 
+                      placeholder="Quận Hai Bà Trưng" 
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs uppercase tracking-wider font-medium text-gray-700 mb-2">Tỉnh / Thành phố *</label>
+                    <input 
+                      type="text" 
+                      name="city"
+                      required 
+                      value={formData.city}
+                      onChange={handleInputChange}
+                      className="w-full border border-gray-300 p-3 text-sm outline-none focus:border-gray-900 transition-colors" 
+                      placeholder="Hà Nội" 
+                    />
+                  </div>
                 </div>
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">Ghi chú đơn hàng (Tùy chọn)</label>
-                <textarea rows={4} className="w-full border border-gray-300 p-3 outline-none focus:border-gray-900 transition-colors"></textarea>
+                <label className="block text-xs uppercase tracking-wider font-medium text-gray-700 mb-2">Ghi chú đơn hàng (Tùy chọn)</label>
+                <textarea 
+                  rows={3} 
+                  name="notes"
+                  value={formData.notes}
+                  onChange={handleInputChange}
+                  placeholder="Ví dụ: Giao hàng giờ hành chính..."
+                  className="w-full border border-gray-300 p-3 text-sm outline-none focus:border-gray-900 transition-colors"
+                ></textarea>
               </div>
 
-              <div className="pt-6">
+              {/* Payment Methods */}
+              <div className="pt-4 border-t border-gray-100">
+                <h2 className="text-xl font-serif text-gray-900 mb-4">
+                  2. Phương thức thanh toán
+                </h2>
+                
+                <div className="space-y-3">
+                  <label 
+                    className={cn(
+                      "flex items-center gap-4 p-4 border cursor-pointer transition-all",
+                      formData.paymentMethod === "cod" ? "border-gray-900 bg-gray-50/50" : "border-gray-200 hover:border-gray-300"
+                    )}
+                  >
+                    <input 
+                      type="radio" 
+                      name="paymentMethod" 
+                      value="cod" 
+                      checked={formData.paymentMethod === "cod"}
+                      onChange={() => setFormData(prev => ({ ...prev, paymentMethod: "cod" }))}
+                      className="accent-black w-4 h-4"
+                    />
+                    <div className="flex-1">
+                      <div className="flex items-center gap-2 font-medium text-sm text-gray-900">
+                        <Truck className="w-4 h-4 text-gray-700" />
+                        Thanh toán khi nhận hàng (COD)
+                      </div>
+                      <p className="text-xs text-gray-500 mt-1">
+                        Quý khách kiểm tra hàng trước khi thanh toán cho nhân viên giao hàng.
+                      </p>
+                    </div>
+                  </label>
+
+                  <label 
+                    className={cn(
+                      "flex items-center gap-4 p-4 border cursor-pointer transition-all",
+                      formData.paymentMethod === "bacs" ? "border-gray-900 bg-gray-50/50" : "border-gray-200 hover:border-gray-300"
+                    )}
+                  >
+                    <input 
+                      type="radio" 
+                      name="paymentMethod" 
+                      value="bacs" 
+                      checked={formData.paymentMethod === "bacs"}
+                      onChange={() => setFormData(prev => ({ ...prev, paymentMethod: "bacs" }))}
+                      className="accent-black w-4 h-4"
+                    />
+                    <div className="flex-1">
+                      <div className="flex items-center gap-2 font-medium text-sm text-gray-900">
+                        <CreditCard className="w-4 h-4 text-gray-700" />
+                        Chuyển khoản ngân hàng trực tiếp
+                      </div>
+                      <p className="text-xs text-gray-500 mt-1">
+                        Chuyên viên CSKH Barishidi sẽ gửi thông tin tài khoản và xác nhận thanh toán sau khi bạn đặt đơn.
+                      </p>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <div className="pt-4">
                 <button 
                   type="submit"
-                  disabled={isValidating || hasOutOfStock}
+                  disabled={isValidating || hasOutOfStock || isSubmitting}
                   className={cn(
-                    "w-full text-white text-[13px] uppercase tracking-widest font-medium py-4 transition-colors",
-                    (isValidating || hasOutOfStock) ? "bg-gray-400 cursor-not-allowed" : "bg-black hover:bg-[#101826]"
+                    "w-full text-white text-[13px] uppercase tracking-widest font-medium py-4 transition-all flex items-center justify-center gap-2",
+                    (isValidating || hasOutOfStock || isSubmitting) ? "bg-gray-400 cursor-not-allowed" : "bg-black hover:bg-[#101826]"
                   )}
                 >
-                  {isValidating ? "Đang kiểm tra..." : hasOutOfStock ? "Vui lòng xoá sản phẩm hết hàng" : "Xác nhận đặt hàng"}
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      Đang xử lý đơn hàng...
+                    </>
+                  ) : isValidating ? (
+                    "Đang kiểm tra tồn kho..."
+                  ) : hasOutOfStock ? (
+                    "Vui lòng xoá sản phẩm hết hàng"
+                  ) : (
+                    "Xác nhận đặt hàng"
+                  )}
                 </button>
+              </div>
+
+              <div className="flex items-center justify-center gap-2 text-xs text-gray-400 pt-2">
+                <ShieldCheck className="w-4 h-4 text-emerald-600" />
+                <span>Bảo mật thông tin khách hàng tuyệt đối</span>
               </div>
             </form>
           </div>
 
           {/* Order Summary */}
-          <div className="w-full lg:w-2/5 bg-white p-8 shadow-sm lg:sticky lg:top-32">
-            <h2 className="text-xl font-serif text-gray-900 mb-6">Tóm tắt đơn hàng</h2>
+          <div className="w-full lg:w-2/5 bg-white p-8 shadow-sm border border-gray-100 lg:sticky lg:top-32">
+            <h2 className="text-xl font-serif text-gray-900 mb-6 pb-3 border-b border-gray-100">
+              Đơn hàng của bạn ({cart.reduce((c, i) => c + i.quantity, 0)})
+            </h2>
             
-            <div className="space-y-6 max-h-[50vh] overflow-y-auto pr-2 mb-6">
-              {cart.map((item, index) => {
+            <div className="space-y-6 max-h-[45vh] overflow-y-auto pr-2 mb-6 divide-y divide-gray-100">
+              {cart.map((item) => {
                 const isOutOfStock = outOfStockItems.includes(item.id || item.name);
                 return (
-                  <div key={item.cartItemId} className={cn("flex gap-4 relative", isOutOfStock && "opacity-50 grayscale")}>
+                  <div key={item.cartItemId} className={cn("flex gap-4 pt-4 first:pt-0 relative", isOutOfStock && "opacity-50 grayscale")}>
                     <div className="w-20 h-28 relative bg-[#f8f8f8] flex-shrink-0">
                       <Image 
                         src={item.image} 
@@ -238,7 +463,9 @@ export default function CheckoutPage() {
                           Kích thước: {item.selectedSize}
                         </p>
                       )}
-                      <p className="text-[12px] text-gray-500 mt-1">{formatPrice(parseInt(item.price.replace(/\D/g, '')) * (item.quantity || 1))}</p>
+                      <p className="text-[12px] text-gray-600 mt-1 font-medium">
+                        {formatPrice(parseInt(item.price.replace(/\D/g, '')) * (item.quantity || 1))}
+                      </p>
                       {isOutOfStock && (
                         <p className="text-red-500 text-[11px] font-medium mt-1 uppercase tracking-wider">
                           Đã hết hàng
@@ -252,7 +479,7 @@ export default function CheckoutPage() {
                             className="px-2 py-0.5 text-gray-500 hover:text-black pointer-events-auto"
                             disabled={isOutOfStock}
                           >-</button>
-                          <span className="px-2 text-xs">{item.quantity}</span>
+                          <span className="px-2 text-xs font-medium">{item.quantity}</span>
                           <button 
                             type="button"
                             onClick={() => updateQuantity(item.cartItemId, item.quantity + 1)}
@@ -281,13 +508,13 @@ export default function CheckoutPage() {
               </div>
               <div className="flex justify-between items-center text-[13px] text-gray-600">
                 <span>Phí vận chuyển</span>
-                <span>Miễn phí</span>
+                <span className="text-emerald-600 font-medium">Miễn phí toàn quốc</span>
               </div>
               
               <div className="pt-4 border-t border-gray-200">
                 <div className="flex justify-between items-center">
-                  <span className="text-[15px] font-medium text-gray-900">Tổng cộng</span>
-                  <span className="text-xl font-medium text-gray-900">{formatPrice(cartTotal)}</span>
+                  <span className="text-[15px] font-medium text-gray-900">Tổng thanh toán</span>
+                  <span className="text-xl font-semibold text-gray-900">{formatPrice(cartTotal)}</span>
                 </div>
               </div>
             </div>
