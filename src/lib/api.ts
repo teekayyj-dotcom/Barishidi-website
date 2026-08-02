@@ -77,15 +77,7 @@ export async function fetchGraphQL(query: string, variables = {}, nextOptions?: 
   }
 
   try {
-    const jsonString = await res.text();
-    // Đưa link ảnh về dạng relative (/wp-content/...) để Netlify Edge Function xử lý bypass Ngrok
-    const replacedJsonString = jsonString
-      .replace(/https?:\\?\/\\?\/barishidilocal\.local(:10003)?/g, '')
-      .replace(/https?:\\?\/\\?\/barishidi\.local(:10003)?/g, '')
-      .replace(/https?:\\?\/\\?\/grey-mystery\.localsite\.io/g, '')
-      .replace(/https?:\\?\/\\?\/gluten-pope-cucumber\.ngrok-free\.dev/g, '');
-      
-    const json = JSON.parse(replacedJsonString);
+    const json = await res.json();
     if (json.errors) {
       console.error("GraphQL Errors:", json.errors);
       return null;
