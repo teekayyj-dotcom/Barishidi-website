@@ -30,16 +30,12 @@ export function formatVndPrice(priceHtml: string): string {
 }
 
 export async function fetchGraphQL(query: string, variables = {}, nextOptions?: RequestInit) {
-  const WP_URL = process.env.WORDPRESS_API_URL || process.env.NEXT_PUBLIC_WORDPRESS_API_URL || "https://gluten-pope-cucumber.ngrok-free.dev/graphql";
+  const WP_URL = process.env.WORDPRESS_API_URL || process.env.NEXT_PUBLIC_WORDPRESS_API_URL || "https://cms.barishidi.com.vn/graphql";
   
   let fetchUrl = WP_URL;
   const headers: Record<string, string> = { 
     "Content-Type": "application/json",
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
   };
-  if (WP_URL.includes('ngrok')) {
-    headers["ngrok-skip-browser-warning"] = "true";
-  }
 
   try {
     const urlObj = new URL(WP_URL);
