@@ -1,12 +1,14 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { ProductCard, Product, ProductColor } from "@/components/product/ProductCard";
-import Link from "next/link";
+import { ProductCard, Product } from "@/components/product/ProductCard";
 import { cn } from "@/lib/utils";
+import { getPinnedSlugs } from "@/config/pinnedProducts";
 
 interface CollectionProductGridProps {
   products: Product[];
+  categorySlug?: string;
+  pinnedSlugs?: string[];
 }
 
 type SortOption = 'newest' | 'oldest' | 'price-desc' | 'price-asc';
@@ -18,12 +20,15 @@ const SORT_OPTIONS: { value: SortOption; label: string }[] = [
   { value: 'price-asc', label: 'Giá: Thấp - Cao' },
 ];
 
-export function CollectionProductGrid({ products }: CollectionProductGridProps) {
+export function CollectionProductGrid({ products, categorySlug, pinnedSlugs }: CollectionProductGridProps) {
   const [isSortOpen, setIsSortOpen] = useState(false);
   const [sortOption, setSortOption] = useState<SortOption>('newest');
 
+  // Lấy danh sách slug ghim (nếu có cấu hình)
+  const targetPinnedSlugs = pinnedSlugs || (categorySlug ? getPinnedSlugs(categorySlug) : []);
+
   // Sort products
-  const sortedAndFilteredProducts = useMemo(() => {
+  const sortedProducts = useMemo(() => {
     return [...products].sort((a, b) => {
       if (sortOption === 'newest') {
         return Number(b.id || 0) - Number(a.id || 0);
@@ -50,13 +55,59 @@ export function CollectionProductGrid({ products }: CollectionProductGridProps) 
     });
   }, [products, sortOption]);
 
+  // Phân chia: 2 sản phẩm đầu (Highlight Grid) & Các sản phẩm còn lại
+  const { topFeaturedProducts, remainingProducts } = useMemo(() => {
+    if (sortedProducts.length <= 2) {
+      return {
+        topFeaturedProducts: sortedProducts,
+        remainingProducts: [],
+      };
+    }
+
+    // Helper extract slug from product
+    const getSlug = (p: Product) => {
+      const parts = p.href.split('/');
+      return parts[parts.length - 1] || '';
+    };
+
+    if (targetPinnedSlugs && targetPinnedSlugs.length > 0) {
+      const pinned: Product[] = [];
+      const rest: Product[] = [];
+
+      sortedProducts.forEach((product) => {
+        const slug = getSlug(product);
+        if (targetPinnedSlugs.includes(slug) && pinned.length < 2) {
+          pinned.push(product);
+        } else {
+          rest.push(product);
+        }
+      });
+
+      // Nếu số lượng ghim chưa đủ 2, bổ sung từ danh sách rest
+      while (pinned.length < 2 && rest.length > 0) {
+        pinned.push(rest.shift()!);
+      }
+
+      return {
+        topFeaturedProducts: pinned,
+        remainingProducts: rest,
+      };
+    }
+
+    // Mặc định lấy 2 sản phẩm đầu tiên làm Highlight Grid
+    return {
+      topFeaturedProducts: sortedProducts.slice(0, 2),
+      remainingProducts: sortedProducts.slice(2),
+    };
+  }, [sortedProducts, targetPinnedSlugs]);
+
   return (
     <div className="max-w-[1600px] mx-auto w-full px-6 md:px-12 lg:px-20 mt-12">
       {/* Toolbar (Sort Only) */}
-      <div className="flex justify-between items-center py-6 border-b border-[#e5e5e5] mb-6">
+      <div className="flex justify-between items-center py-6 border-b border-[#e5e5e5] mb-8">
         <div className="flex items-center gap-6">
           <span className="text-gray-900 text-[13px] font-medium tracking-widest uppercase">
-            {sortedAndFilteredProducts.length} sản phẩm
+            {sortedProducts.length} sản phẩm
           </span>
         </div>
         
@@ -96,14 +147,31 @@ export function CollectionProductGrid({ products }: CollectionProductGridProps) 
         </div>
       </div>
 
-      {/* Product Grid or Empty State */}
-      {sortedAndFilteredProducts.length > 0 ? (
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 md:gap-x-6 gap-y-12 pb-24">
-          {sortedAndFilteredProducts.map((product, index) => (
-            <ProductCard key={`${product.id || product.name}-${index}`} product={product} />
+      {/* Top 2 Highlight Grid */}
+      {topFeaturedProducts.length > 0 && (
+        <div className={cn(
+          "grid grid-cols-1 sm:grid-cols-2 gap-x-6 md:gap-x-10 gap-y-12",
+          remainingProducts.length > 0 ? "mb-16 pb-14 border-b border-[#eee]" : "pb-24"
+        )}>
+          {topFeaturedProducts.map((product, index) => (
+            <div key={`featured-${product.id || product.name}-${index}`} className="relative">
+              <ProductCard product={product} />
+            </div>
           ))}
         </div>
-      ) : (
+      )}
+
+      {/* Remaining Products Grid */}
+      {remainingProducts.length > 0 && (
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 md:gap-x-6 gap-y-12 pb-24">
+          {remainingProducts.map((product, index) => (
+            <ProductCard key={`remaining-${product.id || product.name}-${index}`} product={product} />
+          ))}
+        </div>
+      )}
+
+      {/* Empty State */}
+      {sortedProducts.length === 0 && (
         <div className="py-24 text-center pb-32">
           <h3 className="text-xl font-serif text-gray-900 mb-4">Không tìm thấy sản phẩm nào.</h3>
         </div>
@@ -112,3 +180,4 @@ export function CollectionProductGrid({ products }: CollectionProductGridProps) 
     </div>
   );
 }
+

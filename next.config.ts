@@ -7,7 +7,6 @@ const nextConfig: NextConfig = {
     ignoreBuildErrors: true,
   },
   experimental: {
-    cpucount: 1,
     workerThreads: false,
   },
   images: {

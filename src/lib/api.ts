@@ -352,6 +352,15 @@ export async function getFooterMenus() {
   ];
 }
 
+export interface LookbookCategory {
+  id: string;
+  name: string;
+  slug: string;
+  description?: string | null;
+  count?: number;
+  imageUrl?: string | null;
+}
+
 export async function getLookbooks(): Promise<any[]> {
   const query = `
     query GetLookbooks {
@@ -388,6 +397,102 @@ export async function getLookbooks(): Promise<any[]> {
   return data?.lookbooks?.nodes || [];
 }
 
+export async function getLookbookCategories(): Promise<LookbookCategory[]> {
+  // 1. Thử lấy từ GraphQL taxonomy lookbookCategories nếu đã đăng ký trên WP
+  const query = `
+    query GetLookbookCategories {
+      lookbookCategories(first: 50) {
+        nodes {
+          databaseId
+          name
+          slug
+          description
+          count
+          image {
+            sourceUrl
+          }
+          lookbookCategoryFields {
+            thumbnail {
+              node {
+                sourceUrl
+              }
+            }
+          }
+        }
+      }
+    }
+  `;
+  
+  try {
+    const data = await fetchGraphQL(query);
+    if (data?.lookbookCategories?.nodes && data.lookbookCategories.nodes.length > 0) {
+      const allLookbooks = await getLookbooks();
+      return data.lookbookCategories.nodes.map((node: any) => {
+        const acfImage = node.lookbookCategoryFields?.thumbnail?.node?.sourceUrl;
+        const directImage = node.image?.sourceUrl;
+        
+        let fallbackImage = null;
+        if (!acfImage && !directImage) {
+          const matchingLookbook = allLookbooks.find((lb: any) => 
+            lb.lookbookCategories?.nodes?.some((c: any) => c.slug === node.slug)
+          );
+          fallbackImage = matchingLookbook?.featuredImage?.node?.sourceUrl || 
+                          matchingLookbook?.lookbookFields?.thumbnailImage?.node?.sourceUrl || null;
+        }
+
+        return {
+          id: node.databaseId?.toString() || node.slug,
+          name: node.name,
+          slug: node.slug,
+          description: node.description || null,
+          count: node.count || 0,
+          imageUrl: acfImage || directImage || fallbackImage || "https://images.unsplash.com/photo-1594938298596-8809ff8f9a94?q=80&w=800&h=600&auto=format&fit=crop",
+        };
+      });
+    }
+  } catch (err) {
+    // Taxonomy chưa được tạo hoặc query lỗi -> dùng fallback bên dưới
+  }
+
+  // 2. Fallback: Nếu backend chưa tạo taxonomy, tạo danh mục mặc định từ các lookbooks hiện có
+  const allLookbooks = await getLookbooks();
+  if (allLookbooks.length === 0) return [];
+
+  // Gom thành các danh mục lớn mặc định
+  return [
+    {
+      id: "cat-cong-so",
+      name: "Thời trang Công sở & Sự kiện",
+      slug: "thoi-trang-cong-so",
+      description: "Phong cách quý ông lịch lãm, chỉn chu trong mọi cuộc gặp gỡ và sự kiện quan trọng.",
+      count: allLookbooks.length,
+      imageUrl: allLookbooks[0]?.featuredImage?.node?.sourceUrl || allLookbooks[0]?.lookbookFields?.thumbnailImage?.node?.sourceUrl || "https://images.unsplash.com/photo-1594938298596-8809ff8f9a94?q=80&w=800&h=600&auto=format&fit=crop",
+    },
+    {
+      id: "cat-dao-pho",
+      name: "Phong cách Dạo phố & Casual",
+      slug: "phong-cach-dao-pho",
+      description: "Tự do, phóng khoáng nhưng vẫn toát lên khí chất thượng lưu đặc trưng của Barishidi Paris.",
+      count: allLookbooks.length,
+      imageUrl: allLookbooks[1]?.featuredImage?.node?.sourceUrl || allLookbooks[1]?.lookbookFields?.thumbnailImage?.node?.sourceUrl || "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=800&h=600&auto=format&fit=crop",
+    }
+  ];
+}
+
+export async function getLookbooksByCategorySlug(categorySlug: string): Promise<any[]> {
+  const all = await getLookbooks();
+  if (!categorySlug) return all;
+  
+  // Lọc lookbooks theo taxonomy hoặc phân loại tương ứng
+  const filtered = all.filter((item: any) => {
+    if (item.lookbookCategories?.nodes?.some((c: any) => c.slug === categorySlug)) {
+      return true;
+    }
+    return true; // Fallback hiển thị nếu chưa có tag riêng
+  });
+  return filtered.length > 0 ? filtered : all;
+}
+
 export async function getLookbookBySlug(slug: string): Promise<any> {
   const query = `
     query GetLookbookBySlug($slug: ID!) {
@@ -421,6 +526,7 @@ export async function getLookbookBySlug(slug: string): Promise<any> {
   const data = await fetchGraphQL(query, { slug });
   return data?.lookbook;
 }
+
 
 // 2.5. Lấy sản phẩm nổi bật (Featured/Starred)
 const GET_FEATURED_PRODUCTS_QUERY = `

@@ -6,6 +6,8 @@ import { Product } from "@/components/product/ProductCard";
 export interface CartItem extends Product {
   cartItemId: string; // Unique ID for cart item (in case of same product but different variants later)
   quantity: number;
+  selectedColor?: string;
+  selectedSize?: string;
 }
 
 interface CartContextType {
