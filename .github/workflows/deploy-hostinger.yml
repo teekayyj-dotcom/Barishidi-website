@@ -1,6 +1,8 @@
 name: Deploy Next.js Static Site to Hostinger via FTP
 
 on:
+  push:
+    branches: [master]
   repository_dispatch:
     types: [update_website] # Webhook trigger from WordPress
   workflow_dispatch: # Allows manual trigger from GitHub UI
