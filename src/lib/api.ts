@@ -852,9 +852,12 @@ export function parseCategoryDescriptionAndSlugs(rawDesc: string | null): {
     return { cleanDescription: null, pinnedSlugs: [] };
   }
 
+  // Loại bỏ các thẻ HTML nếu có từ trình soạn thảo WordPress
+  const textWithoutTags = rawDesc.replace(/<[^>]*>/g, ' ').trim();
+
   // 1. Kiểm tra cú pháp [pinned: ...] hoặc pinned: ...
   const pinnedRegex = /(?:\[|\b)(?:pinned|ghim):\s*([^\]\n\r]+)(?:\])?/i;
-  const match = rawDesc.match(pinnedRegex);
+  const match = textWithoutTags.match(pinnedRegex);
 
   let pinnedSlugs: string[] = [];
   let cleanDescription: string | null = rawDesc;
@@ -866,18 +869,27 @@ export function parseCategoryDescriptionAndSlugs(rawDesc: string | null): {
       .map(s => s.trim().replace(/^['"]|['"]$/g, ''))
       .filter(Boolean);
     
-    cleanDescription = rawDesc.replace(match[0], '').trim();
+    // Xóa hoàn toàn phần [pinned: ...] và thẻ HTML bọc ngoài khỏi description
+    cleanDescription = rawDesc
+      .replace(/(?:<p>\s*)?(?:\[|\b)(?:pinned|ghim):\s*[^\]\n\r]+(?:\])?(?:\s*<\/p>)?/gi, '')
+      .replace(/<p>\s*<\/p>/gi, '')
+      .replace(/<[^>]*>/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+
     if (cleanDescription === '') {
       cleanDescription = null;
     }
   } else {
-    // 2. Kiểm tra nếu ô mô tả chỉ chứa danh sách các slug
-    const trimmed = rawDesc.trim();
-    const potentialSlugs = trimmed.split(/[,\s]+/).map(s => s.trim()).filter(Boolean);
+    // 2. Kiểm tra nếu ô mô tả chỉ chứa danh sách các slug thuần
+    const plain = textWithoutTags;
+    const potentialSlugs = plain.split(/[,\s]+/).map(s => s.trim()).filter(Boolean);
     const isOnlySlugs = potentialSlugs.length > 0 && potentialSlugs.length <= 4 && potentialSlugs.every(s => /^[a-z0-9-]+$/i.test(s));
     if (isOnlySlugs) {
       pinnedSlugs = potentialSlugs;
       cleanDescription = null;
+    } else {
+      cleanDescription = plain;
     }
   }
 
