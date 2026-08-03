@@ -34,6 +34,25 @@ export default function CheckoutPage() {
   useEffect(() => {
     setIsClient(true);
     
+    // Tự động điền thông tin khách hàng từ lần mua trước (LocalStorage Autofill)
+    try {
+      const savedInfo = localStorage.getItem("barishidi_customer_info");
+      if (savedInfo) {
+        const parsed = JSON.parse(savedInfo);
+        setFormData((prev) => ({
+          ...prev,
+          fullName: parsed.fullName || prev.fullName,
+          phone: parsed.phone || prev.phone,
+          email: parsed.email || prev.email,
+          address: parsed.address || prev.address,
+          district: parsed.district || prev.district,
+          city: parsed.city || prev.city,
+        }));
+      }
+    } catch (e) {
+      console.warn("Could not load saved customer info from localStorage", e);
+    }
+    
     // Validate stock for items in cart
     const validateStock = async () => {
       if (cart.length === 0) {
@@ -194,6 +213,23 @@ export default function CheckoutPage() {
 
       const result = await createWooCommerceOrder(payload);
 
+      // Lưu thông tin khách hàng vào localStorage để tự động điền (autofill) cho các lần mua sau
+      try {
+        localStorage.setItem(
+          "barishidi_customer_info",
+          JSON.stringify({
+            fullName: formData.fullName.trim(),
+            phone: formData.phone.trim(),
+            email: formData.email.trim(),
+            address: formData.address.trim(),
+            district: formData.district.trim(),
+            city: formData.city.trim(),
+          })
+        );
+      } catch (e) {
+        console.warn("Could not save customer info to localStorage", e);
+      }
+
       // Đặt hàng thành công
       clearCart();
       const orderId = result.order_id || result.order_number || Date.now();
@@ -257,6 +293,7 @@ export default function CheckoutPage() {
                   <input 
                     type="text" 
                     name="fullName"
+                    autoComplete="name"
                     required 
                     value={formData.fullName}
                     onChange={handleInputChange}
@@ -269,6 +306,7 @@ export default function CheckoutPage() {
                   <input 
                     type="tel" 
                     name="phone"
+                    autoComplete="tel"
                     required 
                     value={formData.phone}
                     onChange={handleInputChange}
@@ -283,6 +321,7 @@ export default function CheckoutPage() {
                 <input 
                   type="email" 
                   name="email"
+                  autoComplete="email"
                   required 
                   value={formData.email}
                   onChange={handleInputChange}
@@ -296,6 +335,7 @@ export default function CheckoutPage() {
                 <input 
                   type="text" 
                   name="address"
+                  autoComplete="street-address"
                   required 
                   value={formData.address}
                   onChange={handleInputChange}
@@ -308,6 +348,7 @@ export default function CheckoutPage() {
                     <input 
                       type="text" 
                       name="district"
+                      autoComplete="address-level2"
                       required 
                       value={formData.district}
                       onChange={handleInputChange}
@@ -320,6 +361,7 @@ export default function CheckoutPage() {
                     <input 
                       type="text" 
                       name="city"
+                      autoComplete="address-level1"
                       required 
                       value={formData.city}
                       onChange={handleInputChange}
