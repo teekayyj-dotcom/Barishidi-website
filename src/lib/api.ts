@@ -834,6 +834,57 @@ export interface CategoryData {
   description: string | null;
   parentSlug: string | null;
   imageUrl: string | null;
+  pinnedSlugs?: string[];
+}
+
+/**
+ * Phân tích mô tả danh mục để trích xuất 2 slug ghim được admin cấu hình từ WordPress Admin.
+ * Hỗ trợ các cú pháp:
+ * 1. [pinned: slug-1, slug-2] hoặc [ghim: slug-1, slug-2]
+ * 2. pinned: slug-1, slug-2 hoặc ghim: slug-1, slug-2
+ * 3. Điền trực tiếp các slug cách nhau bởi dấu phẩy: slug-1, slug-2
+ */
+export function parseCategoryDescriptionAndSlugs(rawDesc: string | null): {
+  cleanDescription: string | null;
+  pinnedSlugs: string[];
+} {
+  if (!rawDesc) {
+    return { cleanDescription: null, pinnedSlugs: [] };
+  }
+
+  // 1. Kiểm tra cú pháp [pinned: ...] hoặc pinned: ...
+  const pinnedRegex = /(?:\[|\b)(?:pinned|ghim):\s*([^\]\n\r]+)(?:\])?/i;
+  const match = rawDesc.match(pinnedRegex);
+
+  let pinnedSlugs: string[] = [];
+  let cleanDescription: string | null = rawDesc;
+
+  if (match) {
+    const rawSlugsStr = match[1];
+    pinnedSlugs = rawSlugsStr
+      .split(/[,\s]+/)
+      .map(s => s.trim().replace(/^['"]|['"]$/g, ''))
+      .filter(Boolean);
+    
+    cleanDescription = rawDesc.replace(match[0], '').trim();
+    if (cleanDescription === '') {
+      cleanDescription = null;
+    }
+  } else {
+    // 2. Kiểm tra nếu ô mô tả chỉ chứa danh sách các slug
+    const trimmed = rawDesc.trim();
+    const potentialSlugs = trimmed.split(/[,\s]+/).map(s => s.trim()).filter(Boolean);
+    const isOnlySlugs = potentialSlugs.length > 0 && potentialSlugs.length <= 4 && potentialSlugs.every(s => /^[a-z0-9-]+$/i.test(s));
+    if (isOnlySlugs) {
+      pinnedSlugs = potentialSlugs;
+      cleanDescription = null;
+    }
+  }
+
+  return {
+    cleanDescription,
+    pinnedSlugs,
+  };
 }
 
 export async function getAllCategories(): Promise<CategoryData[]> {
@@ -845,14 +896,19 @@ export async function getAllCategories(): Promise<CategoryData[]> {
     (node: any) => node.slug !== 'uncategorized'
   );
   
-  return validCategories.map((node: any) => ({
-    id: node.databaseId?.toString(),
-    name: node.name,
-    slug: node.slug,
-    description: node.description || null,
-    parentSlug: node.parent?.node?.slug || null,
-    imageUrl: node.image?.sourceUrl || null,
-  }));
+  return validCategories.map((node: any) => {
+    const { cleanDescription, pinnedSlugs } = parseCategoryDescriptionAndSlugs(node.description);
+
+    return {
+      id: node.databaseId?.toString(),
+      name: node.name,
+      slug: node.slug,
+      description: cleanDescription,
+      parentSlug: node.parent?.node?.slug || null,
+      imageUrl: node.image?.sourceUrl || null,
+      pinnedSlugs,
+    };
+  });
 }
 
 // 6.5 Lấy Top 5 Categories (dành cho Search Suggestions)

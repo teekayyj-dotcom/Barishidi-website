@@ -59,7 +59,11 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
         </div>
       </section>
 
-      <CollectionProductGrid products={apiProducts} categorySlug={categorySlug} />
+      <CollectionProductGrid 
+        products={apiProducts} 
+        categorySlug={categorySlug} 
+        pinnedSlugs={currentCategory?.pinnedSlugs}
+      />
     </main>
   );
 }

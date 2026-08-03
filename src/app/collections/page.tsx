@@ -1,9 +1,11 @@
 import { CollectionProductGrid } from "@/components/collection/CollectionProductGrid";
-import { getProducts } from "@/lib/api";
+import { getProducts, getAllCategories } from "@/lib/api";
 
 export default async function CollectionsPage() {
   // Fetch real products from WordPress API
   const apiProducts = await getProducts();
+  const allCategories = await getAllCategories();
+  const sanPhamMoiCategory = allCategories.find((c) => c.slug === 'san-pham-moi' || c.slug === 'bo-suu-tap-moi');
 
   return (
     <main className="min-h-screen bg-white pt-8">
@@ -19,7 +21,11 @@ export default async function CollectionsPage() {
         </div>
 
         {/* Product Grid */}
-        <CollectionProductGrid products={apiProducts} categorySlug="san-pham-moi" />
+        <CollectionProductGrid 
+          products={apiProducts} 
+          categorySlug="san-pham-moi" 
+          pinnedSlugs={sanPhamMoiCategory?.pinnedSlugs}
+        />
       </div>
     </main>
   );
