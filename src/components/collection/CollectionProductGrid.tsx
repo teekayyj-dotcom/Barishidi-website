@@ -70,7 +70,7 @@ export function CollectionProductGrid({ products, categorySlug, pinnedSlugs }: C
       return parts[parts.length - 1] || '';
     };
 
-    // Cách 1: Ưu tiên danh sách slug ghim cấu hình thủ công trong pinnedProducts.ts
+    // Chỉ tùy chỉnh 2 sản phẩm khi có cấu hình slug trong pinnedProducts.ts
     if (targetPinnedSlugs && targetPinnedSlugs.length > 0) {
       const pinned: Product[] = [];
       const rest: Product[] = [];
@@ -84,7 +84,7 @@ export function CollectionProductGrid({ products, categorySlug, pinnedSlugs }: C
         }
       });
 
-      // Nếu số lượng ghim chưa đủ 2, bổ sung từ danh sách rest
+      // Nếu số lượng ghim chưa đủ 2, bổ sung từ danh sách còn lại
       while (pinned.length < 2 && rest.length > 0) {
         pinned.push(rest.shift()!);
       }
@@ -95,29 +95,7 @@ export function CollectionProductGrid({ products, categorySlug, pinnedSlugs }: C
       };
     }
 
-    // Cách 2: Tự động ghim 2 sản phẩm có tích chọn "Nổi bật" (Featured ⭐) trên WordPress WooCommerce
-    const featuredFromWp: Product[] = [];
-    const regularProducts: Product[] = [];
-
-    sortedProducts.forEach((product) => {
-      if (product.isFeatured && featuredFromWp.length < 2) {
-        featuredFromWp.push(product);
-      } else {
-        regularProducts.push(product);
-      }
-    });
-
-    if (featuredFromWp.length > 0) {
-      while (featuredFromWp.length < 2 && regularProducts.length > 0) {
-        featuredFromWp.push(regularProducts.shift()!);
-      }
-      return {
-        topFeaturedProducts: featuredFromWp,
-        remainingProducts: regularProducts,
-      };
-    }
-
-    // Cách 3: Mặc định lấy 2 sản phẩm mới nhất làm Highlight Grid
+    // Mặc định: Lấy 2 sản phẩm đầu tiên theo thứ tự sắp xếp
     return {
       topFeaturedProducts: sortedProducts.slice(0, 2),
       remainingProducts: sortedProducts.slice(2),
