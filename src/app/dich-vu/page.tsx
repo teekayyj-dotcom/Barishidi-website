@@ -11,12 +11,17 @@ export default async function ServicesPage() {
   // Lấy danh sách dịch vụ động từ WordPress (Chuyên mục: Dịch vụ)
   const services = await getPostsByCategorySlug('dich-vu');
 
+  // Lấy ảnh thumbnail dịch vụ do admin thiết lập trong WordPress làm banner chính
+  const heroImage = services.find(s => s.image && !s.image.includes('unsplash'))?.image 
+    || services[0]?.image 
+    || "/images/hero-banner.png";
+
   return (
     <main className="min-h-screen bg-background">
       {/* Hero Section */}
       <div className="relative w-full h-[100vh] overflow-hidden">
         <Image
-          src="/images/hero-banner.png"
+          src={heroImage}
           alt="Barishidi Services"
           fill
           className="object-cover object-center"

@@ -10,13 +10,14 @@ interface MegaMenuProps {
   onMouseLeave: () => void;
   categories?: CategoryData[];
   posts?: PostData[];
+  services?: PostData[];
   hoveredSlug?: string;
   initialCategoryProducts?: Record<string, any[]>;
   menuBanners?: { sale: string | null, lookbook: string | null, sanPhamMoi: string | null };
   onClick?: () => void;
 }
 
-export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], posts = [], hoveredSlug, initialCategoryProducts = {}, menuBanners, onClick }: MegaMenuProps) {
+export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], posts = [], services = [], hoveredSlug, initialCategoryProducts = {}, menuBanners, onClick }: MegaMenuProps) {
   const [hoveredSubSlug, setHoveredSubSlug] = useState<string | null>(null);
   const [fetchedProducts, setFetchedProducts] = useState<Record<string, any[]>>({});
 
@@ -127,7 +128,7 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
     || "https://images.unsplash.com/photo-1594938298596-8809ff8f9a94?q=80&w=600&h=800&auto=format&fit=crop";
   const displayName = activeCategory?.name || (hoveredSlug === 'san-pham-moi' ? "Sản phẩm mới" : "Khám phá");
 
-  const dichVuItems = [
+  const fallbackDichVuItems = [
     {
       id: 'dv-1',
       title: "Các dịch vụ độc quyền",
@@ -147,6 +148,15 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
       image: "/images/hero-banner.png"
     }
   ];
+
+  const dichVuItems = services && services.length > 0
+    ? services.slice(0, 3).map(s => ({
+        id: s.id,
+        title: s.title,
+        href: s.href,
+        image: s.image || "/images/care-repair.png"
+      }))
+    : fallbackDichVuItems;
 
   return (
     <div

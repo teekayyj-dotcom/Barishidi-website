@@ -3,7 +3,7 @@ import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
-import { getAllCategories, getAllPosts } from "@/lib/api";
+import { getAllCategories, getAllPosts, getPostsByCategorySlug } from "@/lib/api";
 import { AppProviders } from "@/components/providers/AppProviders";
 
 
@@ -29,6 +29,7 @@ export default async function RootLayout({
 }>) {
   const categories = await getAllCategories();
   const posts = await getAllPosts();
+  const services = await getPostsByCategorySlug('dich-vu');
 
   // Tải trước (pre-fetch) sản phẩm của TẤT CẢ danh mục ngay từ server (tối ưu tốc độ 0s delay cho Mega Menu)
   let initialCategoryProducts: Record<string, any[]> = {};
@@ -89,7 +90,14 @@ export default async function RootLayout({
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <AppProviders>
           <SmoothScroll>
-            <Header categories={categories} posts={posts.slice(0, 4)} initialCategoryProducts={initialCategoryProducts} menuBanners={menuBanners} searchData={searchData} />
+            <Header 
+              categories={categories} 
+              posts={posts.slice(0, 4)} 
+              services={services}
+              initialCategoryProducts={initialCategoryProducts} 
+              menuBanners={menuBanners} 
+              searchData={searchData} 
+            />
             <main className="flex-1">{children}</main>
             <Footer menus={footerMenus} />
           </SmoothScroll>
