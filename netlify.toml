@@ -1,0 +1,7 @@
+[[edge_functions]]
+  path = "/wp-content/*"
+  function = "ngrok-bypass"
+
+[build]
+  command = "npm run build"
+  publish = "out"

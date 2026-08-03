@@ -18,6 +18,7 @@ export interface Product {
   href: string;
   colors?: ProductColor[];
   stockStatus?: string;
+  isFeatured?: boolean;
 }
 
 interface ProductCardProps {

@@ -746,10 +746,12 @@ const GET_PRODUCTS_BY_CATEGORY = `
         ... on SimpleProduct {
           stockStatus
           price
+          featured
         }
         ... on VariableProduct {
           stockStatus
           price
+          featured
         }
         ... on ProductWithAttributes {
           attributes {
@@ -798,6 +800,7 @@ export async function getProductsByCategory(categorySlug: string): Promise<Produ
       href: `/product/${node.slug}`,
       colors,
       stockStatus: node.stockStatus,
+      isFeatured: Boolean(node.featured),
     };
   });
 }
