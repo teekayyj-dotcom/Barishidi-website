@@ -403,6 +403,17 @@ export async function getHeaderMenu() {
     }
   });
 
+  // Ensure 'Dịch vụ' and 'Khám phá' are always present
+  const hasDichVu = tree.some(item => item.slug === 'dich-vu' || item.href.includes('/dich-vu'));
+  const hasKhamPha = tree.some(item => item.slug === 'kham-pha' || item.href.includes('/kham-pha'));
+
+  if (!hasDichVu) {
+    tree.push({ label: 'Dịch vụ', href: '/dich-vu', slug: 'dich-vu', subcategories: [] });
+  }
+  if (!hasKhamPha) {
+    tree.push({ label: 'Khám phá', href: '/kham-pha', slug: 'kham-pha', subcategories: [] });
+  }
+
   return tree;
 }
 
