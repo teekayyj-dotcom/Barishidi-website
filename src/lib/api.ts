@@ -1065,6 +1065,27 @@ export interface PostData {
   href: string;
 }
 
+export function cleanExcerpt(rawExcerpt?: string | null): string {
+  if (!rawExcerpt) return 'Đang cập nhật...';
+  return rawExcerpt
+    .replace(/<[^>]*>?/gm, '')
+    .replace(/\[&hellip;\]/gi, '...')
+    .replace(/\[\.\.\.\]/gi, '...')
+    .replace(/&hellip;/gi, '...')
+    .replace(/&#8211;/g, '–')
+    .replace(/&#8212;/g, '—')
+    .replace(/&#8216;/g, '‘')
+    .replace(/&#8217;/g, '’')
+    .replace(/&#8220;/g, '“')
+    .replace(/&#8221;/g, '”')
+    .replace(/&quot;/g, '"')
+    .replace(/&#038;/g, '&')
+    .replace(/&amp;/g, '&')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 export async function getAllPosts(): Promise<PostData[]> {
   const data = await fetchGraphQL(GET_ALL_POSTS);
   
@@ -1088,13 +1109,10 @@ export async function getAllPosts(): Promise<PostData[]> {
       day: 'numeric'
     });
 
-    // Remove HTML tags from excerpt
-    const plainExcerpt = node.excerpt ? node.excerpt.replace(/<[^>]*>?/gm, '') : 'Đang cập nhật...';
-
     return {
       id: node.databaseId?.toString() || Math.random().toString(),
       title: node.title,
-      excerpt: plainExcerpt,
+      excerpt: cleanExcerpt(node.excerpt),
       date: formattedDate,
       category: node.categories?.nodes?.[0]?.name || 'Tin Tức',
       image: node.featuredImage?.node?.sourceUrl || "https://images.unsplash.com/photo-1497339100210-9e87df79c218?q=80&w=1600&auto=format&fit=crop",
@@ -1137,12 +1155,10 @@ export async function getPostsByCategorySlug(categorySlug: string): Promise<Post
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   return data.posts.nodes.map((node: any) => {
-    const plainExcerpt = node.excerpt ? node.excerpt.replace(/<[^>]*>?/gm, '').trim() : 'Đang cập nhật...';
-
     return {
       id: node.databaseId?.toString() || Math.random().toString(),
       title: node.title,
-      excerpt: plainExcerpt,
+      excerpt: cleanExcerpt(node.excerpt),
       date: node.date,
       category: node.categories?.nodes?.[0]?.name || 'Dịch vụ',
       image: node.featuredImage?.node?.sourceUrl || "https://images.unsplash.com/photo-1497339100210-9e87df79c218?q=80&w=1600&auto=format&fit=crop",
