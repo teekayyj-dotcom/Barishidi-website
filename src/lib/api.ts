@@ -29,6 +29,23 @@ export function formatVndPrice(priceHtml: string): string {
   });
 }
 
+function normalizeData<T>(obj: T): T {
+  if (typeof obj === "string") {
+    return obj.normalize("NFC") as unknown as T;
+  }
+  if (Array.isArray(obj)) {
+    return obj.map(normalizeData) as unknown as T;
+  }
+  if (obj !== null && typeof obj === "object") {
+    const res: Record<string, unknown> = {};
+    for (const [key, value] of Object.entries(obj as Record<string, unknown>)) {
+      res[key] = normalizeData(value);
+    }
+    return res as unknown as T;
+  }
+  return obj;
+}
+
 export async function fetchGraphQL(query: string, variables = {}, nextOptions?: RequestInit) {
   const WP_URL = process.env.WORDPRESS_API_URL || process.env.NEXT_PUBLIC_WORDPRESS_API_URL || "https://cms.barishidi.com.vn/graphql";
   
@@ -82,7 +99,7 @@ export async function fetchGraphQL(query: string, variables = {}, nextOptions?: 
       console.error("GraphQL Errors:", json.errors);
       return null;
     }
-    return json.data;
+    return normalizeData(json.data);
   } catch (error) {
     console.error("Failed to fetch from WordPress API:", error);
     return null; 

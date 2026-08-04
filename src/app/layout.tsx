@@ -1,10 +1,23 @@
 import type { Metadata } from "next";
+import { DM_Sans, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { getAllCategories, getAllPosts, getPostsByCategorySlug } from "@/lib/api";
 import { AppProviders } from "@/components/providers/AppProviders";
+
+const dmSans = DM_Sans({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const playfairDisplay = Playfair_Display({
+  subsets: ["latin", "vietnamese"],
+  variable: "--font-serif",
+  display: "swap",
+});
 
 
 export const metadata: Metadata = {
@@ -84,10 +97,10 @@ export default async function RootLayout({
 
   return (
     <html
-      lang="en"
-      className="antialiased font-sans"
+      lang="vi"
+      className={`${dmSans.variable} ${playfairDisplay.variable} antialiased font-sans`}
     >
-      <body className="min-h-full flex flex-col" suppressHydrationWarning>
+      <body className="min-h-full flex flex-col font-sans" suppressHydrationWarning>
         <AppProviders>
           <SmoothScroll>
             <Header 
