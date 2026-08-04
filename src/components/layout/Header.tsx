@@ -43,9 +43,10 @@ interface HeaderProps {
   initialCategoryProducts?: Record<string, any[]>;
   menuBanners?: { sale: string | null, lookbook: string | null, sanPhamMoi: string | null };
   searchData?: { featuredProducts: any[], topCategories: any[] };
+  mainMenu?: { label: string, href: string, slug: string }[] | null;
 }
 
-export function Header({ transparentOnTop = true, categories = [], posts = [], services = [], initialCategoryProducts = {}, menuBanners, searchData = { featuredProducts: [], topCategories: [] } }: HeaderProps) {
+export function Header({ transparentOnTop = true, categories = [], posts = [], services = [], initialCategoryProducts = {}, menuBanners, searchData = { featuredProducts: [], topCategories: [] }, mainMenu }: HeaderProps) {
   const pathname = usePathname();
   const isHomePage = pathname === '/';
   const isCategoryPage = pathname.startsWith('/collections/') && pathname !== '/collections';
@@ -66,6 +67,8 @@ export function Header({ transparentOnTop = true, categories = [], posts = [], s
   
   const [prevCartCount, setPrevCartCount] = useState(cartCount);
   const [prevWishlistCount, setPrevWishlistCount] = useState(wishlistCount);
+  
+  const navLinks = mainMenu && mainMenu.length > 0 ? mainMenu : NAVIGATION_LINKS;
 
   // Show header when cart or wishlist count increases
   useEffect(() => {
@@ -286,7 +289,7 @@ export function Header({ transparentOnTop = true, categories = [], posts = [], s
           "hidden md:flex items-center justify-center gap-8 relative transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] overflow-hidden",
           isNavHidden ? "h-0 opacity-0 pb-0" : "h-[40px] opacity-100 pb-3"
         )}>
-          {NAVIGATION_LINKS.map((link) => (
+          {navLinks.map((link) => (
             <Link
               key={link.label}
               href={link.href}
@@ -327,7 +330,7 @@ export function Header({ transparentOnTop = true, categories = [], posts = [], s
       </header>
 
       {/* Mobile Menu Overlay */}
-      <MobileMenu isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
+      <MobileMenu isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} mainMenu={navLinks} />
 
       {/* Search Drawer Overlay */}
       <SearchBar 

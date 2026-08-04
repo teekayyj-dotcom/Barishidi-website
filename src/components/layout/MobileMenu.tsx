@@ -8,6 +8,7 @@ import { CloseIcon, ChevronDownIcon } from "@/components/common/icons";
 interface MobileMenuProps {
   isOpen: boolean;
   onClose: () => void;
+  mainMenu?: any[] | null;
 }
 
 interface NavCategory {
@@ -65,8 +66,17 @@ const NAV_CATEGORIES: NavCategory[] = [
   { title: "Khám phá", href: "/kham-pha" },
 ];
 
-export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
+export function MobileMenu({ isOpen, onClose, mainMenu }: MobileMenuProps) {
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
+  
+  // Normalize menu to format expected by MobileMenu
+  const navCategories = mainMenu && mainMenu.length > 0 
+    ? mainMenu.map(item => ({
+        title: item.label,
+        href: item.href,
+        subcategories: item.subcategories?.length > 0 ? item.subcategories : undefined
+      }))
+    : NAV_CATEGORIES;
 
   const toggleExpand = (index: number) => {
     setExpandedIndex(expandedIndex === index ? null : index);
@@ -111,7 +121,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
 
         {/* Category List */}
         <ul className="py-4">
-          {NAV_CATEGORIES.map((category, index) => (
+          {navCategories.map((category, index) => (
             <li key={category.title}>
               {category.subcategories ? (
                 <div>

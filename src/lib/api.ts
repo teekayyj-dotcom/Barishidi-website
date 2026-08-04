@@ -311,6 +311,101 @@ export async function getProductsBySlugs(slugs: string[], first: number = 20): P
 
 // --- Cẩm nang phối đồ (Lookbooks) ---
 
+const GET_HEADER_MENU = `
+  query GetHeaderMenu {
+    menus {
+      nodes {
+        name
+        slug
+        locations
+        menuItems(first: 50) {
+          nodes {
+            id
+            parentId
+            label
+            url
+            path
+          }
+        }
+      }
+    }
+  }
+`;
+
+export async function getHeaderMenu() {
+  const data = await fetchGraphQL(GET_HEADER_MENU);
+  const menus = data?.menus?.nodes || [];
+  
+  // Try to find by location PRIMARY, or fallback to slug 'header-menu' or 'menu-chinh'
+  let headerMenu = menus.find((m: any) => m.locations?.includes('PRIMARY'));
+  if (!headerMenu) {
+    headerMenu = menus.find((m: any) => m.slug === 'header-menu' || m.slug === 'menu-chinh');
+  }
+
+  if (!headerMenu) return null;
+
+  const rawItems = headerMenu.menuItems?.nodes || [];
+  
+  // Create a map to easily find items
+  const itemsMap: Record<string, any> = {};
+  
+  rawItems.forEach((item: any) => {
+    let slug = '';
+    let href = item.url;
+    
+    if (item.path) {
+       href = item.path.endsWith('/') && item.path !== '/' ? item.path.slice(0, -1) : item.path;
+       const parts = href.split('/').filter(Boolean);
+       slug = parts[parts.length - 1] || '';
+    } else {
+       try {
+           const urlObj = new URL(item.url);
+           href = urlObj.pathname;
+           href = href.endsWith('/') && href !== '/' ? href.slice(0, -1) : href;
+           const parts = href.split('/').filter(Boolean);
+           slug = parts[parts.length - 1] || '';
+       } catch (e) {
+           href = item.url;
+           const parts = href.split('/').filter(Boolean);
+           slug = parts[parts.length - 1] || '';
+       }
+    }
+
+    // Map WP product category paths to Next.js collection paths
+    if (href.includes('/product-category/') || href.includes('/danh-muc-san-pham/')) {
+      href = `/collections/${slug}`;
+    }
+
+    if (href === '/collections' && item.label.toLowerCase().includes('mới')) {
+      slug = 'san-pham-moi';
+    }
+
+    itemsMap[item.id] = {
+      id: item.id,
+      parentId: item.parentId,
+      label: item.label,
+      href: href,
+      slug: slug,
+      subcategories: []
+    };
+  });
+
+  // Build tree
+  const tree: any[] = [];
+  Object.values(itemsMap).forEach((item) => {
+    if (item.parentId && itemsMap[item.parentId]) {
+      itemsMap[item.parentId].subcategories.push({
+        title: item.label,
+        href: item.href
+      });
+    } else {
+      tree.push(item);
+    }
+  });
+
+  return tree;
+}
+
 const GET_FOOTER_MENUS = `
   query GetFooterMenus {
     menus {
