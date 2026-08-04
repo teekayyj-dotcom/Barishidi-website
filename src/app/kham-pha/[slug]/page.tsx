@@ -43,7 +43,7 @@ export default async function PostDetailPage({ params }: { params: Promise<{ slu
       </header>
 
       {/* Featured Image */}
-      <div className="max-w-[1400px] mx-auto px-6 mb-16">
+      <div className="max-w-[1400px] mx-auto px-6 md:px-12 mb-16">
         <div className="relative w-full aspect-[16/9] md:aspect-[21/9] overflow-hidden bg-muted">
           <Image
             src={post.image}
@@ -55,7 +55,7 @@ export default async function PostDetailPage({ params }: { params: Promise<{ slu
       </div>
 
       {/* Article Content */}
-      <article className="max-w-[1200px] mx-auto px-6 md:px-12 text-primary">
+      <article className="max-w-[1400px] mx-auto px-6 md:px-12 text-primary">
         {/* Render HTML content from WordPress */}
         <div 
           className="post-content leading-[1.8] text-[15px] md:text-[16px] text-muted-foreground"
