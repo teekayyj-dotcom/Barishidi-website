@@ -1450,7 +1450,7 @@ export async function getHomeVideo(): Promise<string | null> {
     query GetHomeVideo {
       mediaItems(where: {search: "home-video"}) {
         nodes {
-          sourceUrl
+          mediaItemUrl
           mimeType
           title
         }
@@ -1465,7 +1465,7 @@ export async function getHomeVideo(): Promise<string | null> {
       (node.mimeType && node.mimeType.includes('video')) || 
       (node.title && node.title.toLowerCase().includes('home-video'))
     );
-    return video?.sourceUrl || null;
+    return video?.mediaItemUrl || null;
   } catch (error) {
     console.error("Error fetching home video:", error);
     return null;
