@@ -40,7 +40,7 @@ export function HomeVideo({ videoUrl }: HomeVideoProps) {
 
   return (
     <section ref={containerRef} className="w-full relative bg-[var(--barishidi-header-bg)]">
-      <div className="w-full h-[60vh] md:h-[80vh] min-h-[400px] relative overflow-hidden">
+      <div className="w-full h-[100vh] relative overflow-hidden">
         <video
           ref={videoRef}
           src={videoUrl}
