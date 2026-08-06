@@ -1388,15 +1388,8 @@ export async function getContactInfo() {
     const isPhone = href.includes('tel:');
     const isZalo = href.includes('zalo.me');
 
-    // Khôi phục mailto nếu bị WP đổi thành link google
-    if (isEmail && !href.startsWith('mailto:')) {
-      const emailMatch = attrs.match(/data-id=["'](mailto:[^"']*)["']/i);
-      if (emailMatch) {
-        href = emailMatch[1];
-      } else if (text.includes('@')) {
-        href = `mailto:${text}`;
-      }
-    }
+    // Không ép khôi phục mailto nữa để cho phép link Google Mail hoạt động nếu user cố tình chèn hoặc WP tự tạo
+    // (Giữ nguyên href ban đầu)
 
     if (!text) {
       if (isPhone) text = href.replace('tel:', '');
@@ -1412,7 +1405,10 @@ export async function getContactInfo() {
 
   // Get description by removing a tags completely then stripping HTML
   const descriptionHtml = content.replace(/<a\b[^>]*>(.*?)<\/a>/gi, '');
-  const description = descriptionHtml.replace(/<[^>]*>?/gm, '').replace(/&nbsp;/g, ' ').trim();
+  let description = descriptionHtml.replace(/<[^>]*>?/gm, '').replace(/&nbsp;/g, ' ').trim();
+  
+  // Dọn dẹp các rác text bị thừa do WP sinh ra (như "tel:", "mailto:") ở cuối đoạn mô tả
+  description = description.replace(/(tel:|mailto:)\s*/gi, '').trim();
 
   return {
     title: page?.title || "Liên hệ trực tiếp",
