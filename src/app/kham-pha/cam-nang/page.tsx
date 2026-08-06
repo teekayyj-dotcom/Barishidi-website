@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getLookbookCategories } from "@/lib/api";
 
 export const metadata = {
-  title: "Cẩm nang phối đồ | Barishidi Paris",
+  title: "Cẩm nang phối đồ | BARISHIDI PARIS",
   description: "Khám phá các danh mục phong cách phối đồ và bộ sưu tập thời trang nam thượng lưu từ Barishidi Paris.",
 };
 

@@ -21,7 +21,10 @@ const playfairDisplay = Playfair_Display({
 
 
 export const metadata: Metadata = {
-  title: "Barishidi Paris",
+  title: {
+    default: "BARISHIDI PARIS",
+    template: "%s | BARISHIDI PARIS"
+  },
   description:
     "Discover Barishidi's luxury collection of men's shoes, ready-to-wear, leather goods, and accessories. Master of Elegance, Artisans of Allure since 1895.",
   keywords: [
@@ -33,6 +36,9 @@ export const metadata: Metadata = {
     "Venezia leather",
     "patina",
   ],
+  openGraph: {
+    siteName: "BARISHIDI PARIS",
+  }
 };
 
 export default async function RootLayout({

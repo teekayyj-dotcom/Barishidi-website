@@ -304,7 +304,7 @@ export function Header({ transparentOnTop = true, categories = [], posts = [], s
                     : "text-white/80 border-transparent hover:text-white"
                   : (hoveredMenu as any)?.label === link.label 
                     ? "text-[var(--barishidi-header-fg)] border-[var(--barishidi-header-fg)]"
-                    : "text-[var(--barishidi-text-secondary)] border-transparent hover:text-[var(--barishidi-header-fg)]"
+                    : "text-[var(--barishidi-header-fg)] border-transparent opacity-80 hover:opacity-100 hover:border-[var(--barishidi-header-fg)]"
               )}
             >
               {link.label}

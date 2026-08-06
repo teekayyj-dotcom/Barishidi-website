@@ -2,6 +2,7 @@ import { ProductCard, Product } from "@/components/product/ProductCard";
 import { CollectionProductGrid } from "@/components/collection/CollectionProductGrid";
 import { getCategorySlugs, getProductsByCategory, getAllCategories } from "@/lib/api";
 import Link from "next/link";
+import type { Metadata } from "next";
 
 // Next.js SSR real-time rendering
 
@@ -13,6 +14,24 @@ export async function generateStaticParams() {
   return slugs.map((slug) => ({
     category: slug,
   }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ category: string }> }): Promise<Metadata> {
+  const resolvedParams = await params;
+  const categorySlug = resolvedParams.category;
+  
+  const allCategories = await getAllCategories();
+  const currentCategory = allCategories.find((c: any) => c.slug === categorySlug);
+  
+  const rawCatName = currentCategory?.name || categorySlug.replace(/-/g, ' ');
+  const catName = rawCatName.normalize('NFC');
+  const rawCatDesc = currentCategory?.description || `Khám phá bộ sưu tập ${catName} đẳng cấp từ BARISHIDI PARIS, được chế tác thủ công bằng kỹ thuật truyền thống kết hợp cùng thiết kế hiện đại.`;
+  const catDesc = rawCatDesc.normalize('NFC');
+  
+  return {
+    title: { absolute: catName },
+    description: catDesc,
+  };
 }
 
 export default async function CategoryPage({ params }: { params: Promise<{ category: string }> }) {

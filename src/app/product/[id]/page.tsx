@@ -4,6 +4,7 @@ import { ProductDetailsSection } from "@/components/product/ProductDetailsSectio
 import { ProductCarousel } from "@/components/home/ProductCarousel";
 import { getAllProductIds, getProductById, getProducts } from "@/lib/api";
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 
 // Next.js SSR real-time rendering
 
@@ -16,6 +17,26 @@ export async function generateStaticParams() {
   return ids.map((id) => ({
     id,
   }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const resolvedParams = await params;
+  const product = await getProductById(resolvedParams.id);
+  
+  if (!product) {
+    return {
+      title: "Sản phẩm không tồn tại | BARISHIDI PARIS",
+    };
+  }
+
+  const plainDescription = product.description 
+    ? product.description.replace(/<[^>]*>?/gm, '').substring(0, 160) 
+    : "Khám phá sản phẩm cao cấp từ BARISHIDI PARIS.";
+
+  return {
+    title: product.name,
+    description: plainDescription,
+  };
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ id: string }> }) {
