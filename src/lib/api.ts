@@ -1445,3 +1445,29 @@ export async function createWooCommerceOrder(payload: CreateOrderPayload) {
   return data;
 }
 
+export async function getHomeVideo(): Promise<string | null> {
+  const query = `
+    query GetHomeVideo {
+      mediaItems(where: {search: "home-video"}) {
+        nodes {
+          sourceUrl
+          mimeType
+          title
+        }
+      }
+    }
+  `;
+  try {
+    const data = await fetchGraphQL(query);
+    const nodes = data?.mediaItems?.nodes || [];
+    // Tìm video có MIME type là video/mp4 hoặc tên là home-video
+    const video = nodes.find((node: any) => 
+      (node.mimeType && node.mimeType.includes('video')) || 
+      (node.title && node.title.toLowerCase().includes('home-video'))
+    );
+    return video?.sourceUrl || null;
+  } catch (error) {
+    console.error("Error fetching home video:", error);
+    return null;
+  }
+}

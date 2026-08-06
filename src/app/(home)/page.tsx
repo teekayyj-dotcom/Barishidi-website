@@ -3,12 +3,14 @@ import { CollectionSlider } from "@/components/home/CollectionSlider";
 import { ProductCarousel } from "@/components/home/ProductCarousel";
 import { ServicesSection } from "@/components/home/ServicesSection";
 import { HomeParallaxHandler } from "@/components/home/HomeParallaxHandler";
-import { getFeaturedProducts, getAllCategories, getHeaderMenu } from "@/lib/api";
+import { HomeVideo } from "@/components/home/HomeVideo";
+import { getFeaturedProducts, getAllCategories, getHeaderMenu, getHomeVideo } from "@/lib/api";
 
 export default async function Home() {
   const products = await getFeaturedProducts();
   const categories = await getAllCategories();
   const headerMenu = await getHeaderMenu();
+  const homeVideoUrl = await getHomeVideo();
 
   // Đồng bộ Collection Slider với Header Menu (chỉ lấy các mục có ảnh từ danh mục)
   let sliderCollections: any[] = [];
@@ -49,6 +51,7 @@ export default async function Home() {
     <main className="relative w-full">
       <HomeParallaxHandler />
       <HeroSection />
+      <HomeVideo videoUrl={homeVideoUrl} />
       
       <div className="relative z-10 bg-white">
         {sliderCollections.length > 0 && <CollectionSlider collections={sliderCollections} />}
