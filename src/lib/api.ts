@@ -1374,16 +1374,41 @@ export async function getContactInfo() {
   const content = page?.content || "";
   
   // Extract all links from content
-  const links: { url: string; label: string }[] = [];
-  const regex = /<a\s+(?:[^>]*?\s+)?href=["']([^"']*)["'][^>]*>(.*?)<\/a>/gi;
+  const links: any[] = [];
+  const regex = /<a\s+([^>]*)>(.*?)<\/a>/gi;
   let match;
   while ((match = regex.exec(content)) !== null) {
-    links.push({ url: match[1], label: match[2].replace(/<[^>]*>?/gm, '').trim() });
+    const attrs = match[1];
+    let text = match[2].replace(/<[^>]*>?/gm, '').trim();
+    
+    const hrefMatch = attrs.match(/href=["']([^"']*)["']/i);
+    let href = hrefMatch ? hrefMatch[1] : '';
+
+    const isEmail = href.includes('mailto:') || href.includes('mail.google.com') || attrs.includes('mailto:');
+    const isPhone = href.includes('tel:');
+    const isZalo = href.includes('zalo.me');
+
+    // Khôi phục mailto nếu bị WP đổi thành link google
+    if (isEmail && !href.startsWith('mailto:')) {
+      const emailMatch = attrs.match(/data-id=["'](mailto:[^"']*)["']/i);
+      if (emailMatch) {
+        href = emailMatch[1];
+      } else if (text.includes('@')) {
+        href = `mailto:${text}`;
+      }
+    }
+
+    if (!text) {
+      if (isPhone) text = href.replace('tel:', '');
+      if (isEmail) text = href.replace('mailto:', '');
+    }
+
+    links.push({ url: href, label: text, isEmail, isPhone, isZalo });
   }
 
-  const phoneLink = links.find(l => l.url.includes('tel:'));
-  const emailLink = links.find(l => l.url.includes('mailto:'));
-  const zaloLink = links.find(l => l.url.includes('zalo.me'));
+  const phoneLink = links.find(l => l.isPhone && l.url);
+  const emailLink = links.find(l => l.isEmail && l.url);
+  const zaloLink = links.find(l => l.isZalo && l.url);
 
   // Get description by removing a tags completely then stripping HTML
   const descriptionHtml = content.replace(/<a\b[^>]*>(.*?)<\/a>/gi, '');
