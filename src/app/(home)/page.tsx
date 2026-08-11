@@ -1,8 +1,8 @@
 import { HeroSection } from "@/components/home/HeroSection";
 import { CollectionSlider } from "@/components/home/CollectionSlider";
 import { ProductCarousel } from "@/components/home/ProductCarousel";
+
 import { ServicesSection } from "@/components/home/ServicesSection";
-import { HomeParallaxHandler } from "@/components/home/HomeParallaxHandler";
 import { HomeVideo } from "@/components/home/HomeVideo";
 import { getFeaturedProducts, getAllCategories, getHeaderMenu, getHomeVideo, getExclusiveServices } from "@/lib/api";
 
@@ -50,7 +50,6 @@ export default async function Home() {
 
   return (
     <main className="relative w-full">
-      <HomeParallaxHandler />
       <HeroSection />
       <HomeVideo videoUrl={homeVideoUrl} />
       
