@@ -463,6 +463,41 @@ export async function getFooterMenus() {
   ];
 }
 
+export async function getExclusiveServices() {
+  const GET_EXCLUSIVE_MENU = `
+    query GetExclusiveMenu {
+      menus(where: {slug: "dich-vu-dac-quyen"}) {
+        nodes {
+          menuItems(first: 3) {
+            nodes {
+              label
+              description
+              url
+              title
+            }
+          }
+        }
+      }
+    }
+  `;
+  try {
+    const data = await fetchGraphQL(GET_EXCLUSIVE_MENU);
+    const menu = data?.menus?.nodes?.[0];
+    if (!menu) return null;
+    
+    return menu.menuItems?.nodes?.map((item: any) => ({
+      title: item.label || "",
+      description: item.description || "",
+      href: item.url || "#",
+      linkText: item.title || undefined // Dùng thuộc tính title của WP Menu để lưu custom linkText nếu muốn
+    })) || null;
+  } catch (error) {
+    console.error("Error fetching exclusive services menu:", error);
+    return null;
+  }
+}
+
+
 export interface LookbookCategory {
   id: string;
   name: string;

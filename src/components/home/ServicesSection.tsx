@@ -6,7 +6,16 @@ interface ServiceCard {
   title: string;
   description: string;
   href: string;
-  linkText: string;
+  linkText?: string;
+}
+
+interface ServicesSectionProps {
+  services?: {
+    title: string;
+    description: string;
+    href: string;
+    linkText?: string;
+  }[];
 }
 
 const SERVICES: ServiceCard[] = [
@@ -36,7 +45,16 @@ const SERVICES: ServiceCard[] = [
   },
 ];
 
-export function ServicesSection() {
+export function ServicesSection({ services }: ServicesSectionProps) {
+  // Use provided services or fallback to hardcoded SERVICES
+  const displayServices = services && services.length > 0 
+    ? services.map((s, idx) => ({
+        ...s,
+        icon: SERVICES[idx]?.icon || <PhoneIcon className="w-6 h-6" />, // Fallback to icon by index
+        linkText: s.linkText || SERVICES[idx]?.linkText || "Tìm hiểu thêm"
+      }))
+    : SERVICES;
+
   return (
     <section id="services-section" className="berluti-section-spacing bg-[#171717] text-secondary-foreground">
       <div className="text-center mb-12 md:mb-16 px-6">
@@ -46,9 +64,9 @@ export function ServicesSection() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-secondary-foreground/20 mx-6 md:mx-12 lg:mx-20">
-        {SERVICES.map((service) => (
+        {displayServices.map((service, index) => (
           <div
-            key={service.title}
+            key={index}
             className="bg-[#171717] flex flex-col items-center text-center px-8 py-12 md:py-16"
           >
             <div className="mb-6 text-white">{service.icon}</div>

@@ -4,13 +4,14 @@ import { ProductCarousel } from "@/components/home/ProductCarousel";
 import { ServicesSection } from "@/components/home/ServicesSection";
 import { HomeParallaxHandler } from "@/components/home/HomeParallaxHandler";
 import { HomeVideo } from "@/components/home/HomeVideo";
-import { getFeaturedProducts, getAllCategories, getHeaderMenu, getHomeVideo } from "@/lib/api";
+import { getFeaturedProducts, getAllCategories, getHeaderMenu, getHomeVideo, getExclusiveServices } from "@/lib/api";
 
 export default async function Home() {
   const products = await getFeaturedProducts();
   const categories = await getAllCategories();
   const headerMenu = await getHeaderMenu();
   const homeVideoUrl = await getHomeVideo();
+  const exclusiveServices = await getExclusiveServices();
 
   // Đồng bộ Collection Slider với Header Menu (chỉ lấy các mục có ảnh từ danh mục)
   let sliderCollections: any[] = [];
@@ -58,9 +59,8 @@ export default async function Home() {
         {products.filter(p => p.stockStatus !== 'OUT_OF_STOCK').length > 0 && (
           <ProductCarousel products={products.filter(p => p.stockStatus !== 'OUT_OF_STOCK')} />
         )}
-        <ServicesSection />
+        <ServicesSection services={exclusiveServices || undefined} />
       </div>
     </main>
   );
 }
-
