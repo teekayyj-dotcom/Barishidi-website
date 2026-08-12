@@ -13,6 +13,19 @@ interface MapSectionProps {
 export function MapSection({ showrooms = [] }: MapSectionProps) {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [locationType, setLocationType] = useState<"private" | "showroom">("showroom");
+  const formRef = React.useRef<HTMLFormElement>(null);
+
+  const handleStoreClick = (index: number) => {
+    setSelectedIndex(index);
+    setLocationType("showroom");
+    
+    // Auto scroll to form
+    if (formRef.current) {
+      // Offset a bit for the fixed header
+      const y = formRef.current.getBoundingClientRect().top + window.scrollY - 120;
+      window.scrollTo({ top: y, behavior: "smooth" });
+    }
+  };
 
   if (!showrooms || showrooms.length === 0) return null;
 
@@ -55,7 +68,7 @@ export function MapSection({ showrooms = [] }: MapSectionProps) {
             Đặt lịch tư vấn
           </h2>
 
-          <form className="space-y-6">
+          <form ref={formRef} className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
                 <input 
@@ -169,57 +182,74 @@ export function MapSection({ showrooms = [] }: MapSectionProps) {
         </div>
       </div>
 
-      {/* New 2-column section for Store Info and Image */}
-      {selectedShowroom && (
-        <div className="mt-20 lg:mt-32 border-t border-gray-200 pt-16">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-24 items-center">
-            {/* Column 1: Store Info */}
-            <div className="flex flex-col">
-              <span className="text-[15px] uppercase tracking-[0.2em] text-gray-500 mb-6 block">
-                / Thông tin cửa hàng /
-              </span>
-              <h3 className="text-3xl md:text-4xl lg:text-[44px] font-serif text-gray-900 leading-tight mb-8">
-                {selectedShowroom.name}
-              </h3>
-              
-              <div className="space-y-6 text-gray-600">
-                <div>
-                  <h4 className="text-[14px] uppercase tracking-[0.1em] font-medium text-gray-900 mb-2">
-                    Địa chỉ
-                  </h4>
-                  <p className="text-[19px] leading-relaxed">
-                    {selectedShowroom.address}
-                  </p>
-                </div>
+      {/* List all showrooms as boxes */}
+      <div className="mt-20 lg:mt-32 border-t border-gray-200 pt-16">
+        <div className="text-center mb-16">
+          <h2 className="text-3xl md:text-4xl font-serif text-gray-900 mb-4">Hệ thống cửa hàng</h2>
+          <p className="text-[17px] text-gray-500">Khám phá không gian mua sắm sang trọng của Barishidi</p>
+        </div>
+        
+        <div className="space-y-20 lg:space-y-32">
+          {showrooms.map((showroom, idx) => (
+            <div 
+              key={idx} 
+              className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-24 items-center cursor-pointer group"
+              onClick={() => handleStoreClick(idx)}
+            >
+              {/* Column 1: Store Info */}
+              <div className={cn("flex flex-col", idx % 2 === 1 ? "md:order-2" : "")}>
+                <span className="text-[15px] uppercase tracking-[0.2em] text-gray-500 mb-6 block group-hover:text-black transition-colors">
+                  / Cửa hàng {idx + 1} /
+                </span>
+                <h3 className="text-3xl md:text-4xl lg:text-[44px] font-serif text-gray-900 leading-tight mb-8 group-hover:text-accent transition-colors">
+                  {showroom.name}
+                </h3>
                 
-                <div>
-                  <h4 className="text-[14px] uppercase tracking-[0.1em] font-medium text-gray-900 mb-2">
-                    Số điện thoại
-                  </h4>
-                  <p className="text-[20px] font-bold text-gray-900">
-                    {selectedShowroom.phoneNumber}
-                  </p>
+                <div className="space-y-6 text-gray-600">
+                  <div>
+                    <h4 className="text-[14px] uppercase tracking-[0.1em] font-medium text-gray-900 mb-2">
+                      Địa chỉ
+                    </h4>
+                    <p className="text-[19px] leading-relaxed">
+                      {showroom.address}
+                    </p>
+                  </div>
+                  
+                  <div>
+                    <h4 className="text-[14px] uppercase tracking-[0.1em] font-medium text-gray-900 mb-2">
+                      Số điện thoại
+                    </h4>
+                    <p className="text-[20px] font-bold text-gray-900">
+                      {showroom.phoneNumber}
+                    </p>
+                  </div>
+                  
+                  <div className="pt-6">
+                    <span className="inline-block border-b border-gray-900 text-gray-900 text-[14px] font-medium uppercase tracking-[0.1em] pb-1 group-hover:text-accent group-hover:border-accent transition-all">
+                      Chọn cửa hàng này để đặt lịch
+                    </span>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            {/* Column 2: Store Image */}
-            <div className="relative aspect-[4/3] w-full bg-[#f8f8f8] overflow-hidden">
-              {selectedShowroom.imageUrl ? (
-                <img 
-                  src={selectedShowroom.imageUrl} 
-                  alt={selectedShowroom.name}
-                  className="absolute inset-0 w-full h-full object-cover"
-                />
-              ) : (
-                <div className="absolute inset-0 flex items-center justify-center text-gray-400 text-[18px]">
-                  Chưa có ảnh cửa hàng
-                </div>
-              )}
+              {/* Column 2: Store Image */}
+              <div className={cn("relative aspect-[4/3] w-full bg-[#f8f8f8] overflow-hidden", idx % 2 === 1 ? "md:order-1" : "")}>
+                {showroom.imageUrl ? (
+                  <img 
+                    src={showroom.imageUrl} 
+                    alt={showroom.name}
+                    className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                  />
+                ) : (
+                  <div className="absolute inset-0 flex items-center justify-center text-gray-400 text-[18px]">
+                    Chưa có ảnh cửa hàng
+                  </div>
+                )}
+              </div>
             </div>
-          </div>
+          ))}
         </div>
-      )}
+      </div>
     </section>
   );
 }
