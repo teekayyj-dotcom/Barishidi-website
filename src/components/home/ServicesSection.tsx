@@ -21,27 +21,27 @@ interface ServicesSectionProps {
 const SERVICES: ServiceCard[] = [
   {
     icon: <PhoneIcon className="w-6 h-6" />,
-    title: "Chăm sóc & Bảo dưỡng",
+    title: "Liên hệ chuyên gia tư vấn",
     description:
-      "Khám phá các dịch vụ bảo dưỡng độc quyền tại cửa hàng giúp duy trì và kéo dài vẻ đẹp cho những sản phẩm của bạn.",
-    href: "/dich-vu",
-    linkText: "Tìm hiểu thêm",
-  },
-  {
-    icon: <MapPinIcon className="w-6 h-6" />,
-    title: "Hệ thống Cửa hàng & Đặt lịch",
-    description:
-      "Trải nghiệm sự đẳng cấp của Barishidi trực tiếp tại không gian sang trọng. Đặt lịch tư vấn và đo dáng tại showroom gần nhất.",
-    href: "/dich-vu#dat-lich-tu-van",
-    linkText: "Đặt lịch & Ghé thăm",
+      "Liên hệ những chuyên gia sẵn sàng hỗ trợ với những gợi ý phối đồ chuẩn mực, được cá nhân hóa theo nhu cầu của mỗi khách hàng.",
+    href: "/lien-he-truc-tiep",
+    linkText: "TÌM HIỂU THÊM",
   },
   {
     icon: <MailIcon className="w-6 h-6" />,
-    title: "Khám phá Barishidi",
+    title: "Dịch vụ bảo dưỡng đồ da",
     description:
-      "Biểu tượng của sự lịch lãm, đẳng cấp và kỹ nghệ thủ công tinh xảo. Tìm hiểu thêm về câu chuyện thương hiệu Barishidi Paris.",
-    href: "/kham-pha",
-    linkText: "Khám phá",
+      "Dịch vụ bảo dưỡng giúp những món đồ da của khách hàng luôn được nâng tầm giá trị và trường tồn với thời gian.",
+    href: "/dich-vu",
+    linkText: "TÌM HIỂU THÊM",
+  },
+  {
+    icon: <MapPinIcon className="w-6 h-6" />,
+    title: "Hệ thống cửa hàng",
+    description:
+      "Trải nghiệm sự đẳng cấp của Barishidi trực tiếp tại không gian sang trọng. Đặt lịch tư vấn và đo dáng tại showroom gần nhất.",
+    href: "/dich-vu#dat-lich-tu-van",
+    linkText: "ĐẶT LỊCH & GHÉ THĂM",
   },
 ];
 
