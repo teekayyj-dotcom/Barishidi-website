@@ -64,7 +64,7 @@ export function MapSection({ showrooms = [] }: MapSectionProps) {
         {/* Right Column: Booking Form */}
         <div className="order-1 lg:order-2 flex flex-col justify-center lg:col-span-5">
           <span className="text-[11px] uppercase tracking-[0.2em] text-gray-500 mb-6 block">/ Liên hệ /</span>
-          <h2 className="text-3xl md:text-4xl font-serif text-gray-900 leading-[1.3] mb-8">
+          <h2 className="text-5xl md:text-6xl font-serif text-gray-900 leading-[1.3] mb-8">
             Đặt lịch tư vấn
           </h2>
 
@@ -185,7 +185,7 @@ export function MapSection({ showrooms = [] }: MapSectionProps) {
       {/* List all showrooms as boxes */}
       <div className="mt-20 lg:mt-32 border-t border-gray-200 pt-16">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-serif text-gray-900 mb-4">Hệ thống cửa hàng</h2>
+          <h2 className="text-5xl md:text-6xl font-serif text-gray-900 mb-4">Hệ thống cửa hàng</h2>
           <p className="text-[17px] text-gray-500">Khám phá không gian mua sắm sang trọng của Barishidi</p>
         </div>
         
@@ -201,7 +201,7 @@ export function MapSection({ showrooms = [] }: MapSectionProps) {
                 <span className="text-[15px] uppercase tracking-[0.2em] text-gray-500 mb-6 block group-hover:text-black transition-colors">
                   / Cửa hàng {idx + 1} /
                 </span>
-                <h3 className="text-3xl md:text-4xl lg:text-[44px] font-serif text-gray-900 leading-tight mb-8 group-hover:text-accent transition-colors">
+                <h3 className="text-5xl md:text-6xl lg:text-[44px] font-serif text-gray-900 leading-tight mb-8 group-hover:text-accent transition-colors">
                   {showroom.name}
                 </h3>
                 

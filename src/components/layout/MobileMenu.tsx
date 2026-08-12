@@ -104,7 +104,7 @@ export function MobileMenu({ isOpen, onClose, mainMenu }: MobileMenuProps) {
       >
         {/* Close Button */}
         <div className="flex items-center justify-between h-[60px] px-6">
-          <span className="font-serif text-lg tracking-[0.2em] uppercase font-light">
+          <span className="font-serif text-2xl tracking-[0.2em] uppercase font-light">
             Menu
           </span>
           <button

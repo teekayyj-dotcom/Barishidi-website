@@ -58,7 +58,7 @@ export function ServicesSection({ services }: ServicesSectionProps) {
   return (
     <section id="services-section" className="berluti-section-spacing bg-[#171717] text-secondary-foreground">
       <div className="text-center mb-12 md:mb-16 px-6">
-        <h2 className="font-serif text-2xl md:text-3xl lg:text-4xl font-light tracking-[0.03em]">
+        <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl font-light tracking-[0.03em]">
           Dịch vụ Đặc quyền
         </h2>
       </div>

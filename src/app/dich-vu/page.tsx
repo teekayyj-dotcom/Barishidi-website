@@ -43,7 +43,7 @@ export default async function ServicesPage() {
       {services.length > 0 && (
         <section id="cac-dich-vu-doc-quyen" className="max-w-[1600px] mx-auto px-6 md:px-12 lg:px-20 py-20 lg:py-28 scroll-mt-[100px]">
           <div className="text-center mb-16">
-            <h2 className="font-serif text-3xl md:text-4xl text-primary font-normal tracking-wide mb-6">
+            <h2 className="font-serif text-5xl md:text-6xl text-primary font-normal tracking-wide mb-6">
               Các dịch vụ độc quyền
             </h2>
             <div className="w-12 h-px bg-primary/30 mx-auto"></div>
@@ -60,7 +60,7 @@ export default async function ServicesPage() {
                     className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
                 </div>
-                <h3 className="text-2xl font-serif text-primary mb-4 group-hover:text-primary/70 transition-colors">
+                <h3 className="text-4xl font-serif text-primary mb-4 group-hover:text-primary/70 transition-colors">
                   {service.title}
                 </h3>
                 <p className="text-[14px] leading-relaxed text-muted-foreground line-clamp-3 mb-8 px-2 md:px-4">

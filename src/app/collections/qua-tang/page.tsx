@@ -34,7 +34,7 @@ export default async function GiftsPage() {
 
       {/* Intro text */}
       <section className="py-20 px-6 max-w-4xl mx-auto text-center">
-        <h2 className="text-2xl md:text-3xl font-serif text-primary mb-6">
+        <h2 className="text-4xl md:text-5xl font-serif text-primary mb-6">
           Dấu Ấn Của Sự Đẳng Cấp
         </h2>
         <p className="text-muted-foreground leading-relaxed text-[15px]">
@@ -50,7 +50,7 @@ export default async function GiftsPage() {
           <div className="text-[13px] uppercase tracking-widest font-medium text-primary">
             Bộ sưu tập Quà Tặng
           </div>
-          <span className="text-muted-foreground text-sm">{products.length} gợi ý</span>
+          <span className="text-muted-foreground text-lg">{products.length} gợi ý</span>
         </div>
 
         {products.length > 0 ? (
@@ -61,7 +61,7 @@ export default async function GiftsPage() {
           </div>
         ) : (
           <div className="py-24 text-center pb-32">
-            <h3 className="text-xl font-serif text-primary mb-4">Danh mục quà tặng đang được cập nhật.</h3>
+            <h3 className="text-3xl font-serif text-primary mb-4">Danh mục quà tặng đang được cập nhật.</h3>
             <p className="text-muted-foreground mb-8">Vui lòng quay lại sau hoặc liên hệ với chuyên viên tư vấn của chúng tôi.</p>
             <Link 
               href="/collections"

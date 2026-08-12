@@ -19,7 +19,7 @@ export function Newsletter() {
       className="bg-[#1a1a1a] text-white berluti-section-spacing"
     >
       <div className="max-w-2xl mx-auto text-center px-6">
-        <h2 className="font-serif text-2xl md:text-3xl lg:text-4xl font-light tracking-[0.03em] mb-4">
+        <h2 className="font-serif text-4xl md:text-5xl lg:text-6xl font-light tracking-[0.03em] mb-4">
           Barishidi News
         </h2>
         <p className="text-[13px] md:text-[14px] leading-[1.8] text-white/70 mb-10 max-w-lg mx-auto">

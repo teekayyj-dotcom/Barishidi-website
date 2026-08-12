@@ -71,10 +71,10 @@ export function ProductInfo({ product, title, price, description }: ProductInfoP
         </div>
 
         {/* Title & Price */}
-        <h1 className="text-2xl md:text-[28px] font-sans font-medium text-gray-900 mb-6 leading-snug">
+        <h1 className="text-4xl md:text-[28px] font-sans font-medium text-gray-900 mb-6 leading-snug">
           {title}
         </h1>
-        <p className="text-xl md:text-[22px] text-gray-600 mb-8 font-medium">
+        <p className="text-3xl md:text-[22px] text-gray-600 mb-8 font-medium">
           {price}
         </p>
 

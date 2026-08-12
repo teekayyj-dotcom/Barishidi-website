@@ -78,7 +78,7 @@ export default async function PostDetailPage({ params }: { params: Promise<{ slu
       {relatedPosts.length > 0 && (
         <section className="max-w-[1600px] mx-auto px-6 md:px-12 lg:px-20 mt-20 pt-16 border-t border-border">
           <div className="flex justify-between items-center mb-12">
-            <h2 className="text-2xl font-serif text-primary">Có thể bạn quan tâm</h2>
+            <h2 className="text-4xl font-serif text-primary">Có thể bạn quan tâm</h2>
             <Link href="/kham-pha" className="text-[11px] uppercase tracking-widest font-medium text-primary hover:text-accent transition-colors">
               Xem tất cả
             </Link>
@@ -100,7 +100,7 @@ export default async function PostDetailPage({ params }: { params: Promise<{ slu
                   <span>•</span>
                   <span>{article.date}</span>
                 </div>
-                <h3 className="text-xl font-serif text-primary mb-3 leading-snug group-hover:text-primary/70 transition-colors">
+                <h3 className="text-3xl font-serif text-primary mb-3 leading-snug group-hover:text-primary/70 transition-colors">
                   {article.title}
                 </h3>
                 <p className="text-[14px] leading-relaxed text-muted-foreground line-clamp-3 mb-6">

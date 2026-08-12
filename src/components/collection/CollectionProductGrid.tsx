@@ -174,7 +174,7 @@ export function CollectionProductGrid({ products, categorySlug, pinnedSlugs }: C
       {/* Empty State */}
       {sortedProducts.length === 0 && (
         <div className="py-24 text-center pb-32">
-          <h3 className="text-xl font-serif text-gray-900 mb-4">Không tìm thấy sản phẩm nào.</h3>
+          <h3 className="text-3xl font-serif text-gray-900 mb-4">Không tìm thấy sản phẩm nào.</h3>
         </div>
       )}
 

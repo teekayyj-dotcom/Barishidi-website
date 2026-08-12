@@ -39,7 +39,7 @@ export default async function LookbookCategoryDetailPage({
         <div className="mb-8">
           <Link
             href="/kham-pha/cam-nang"
-            className="inline-flex items-center text-xs uppercase tracking-[0.15em] text-gray-500 hover:text-gray-900 transition-colors"
+            className="inline-flex items-center text-base uppercase tracking-[0.15em] text-gray-500 hover:text-gray-900 transition-colors"
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
             Tất cả danh mục Cẩm nang
@@ -51,11 +51,11 @@ export default async function LookbookCategoryDetailPage({
           <span className="text-[11px] uppercase tracking-[0.25em] text-[#888] font-medium mb-3 block">
             Bộ sưu tập theo chủ đề
           </span>
-          <h1 className="font-serif text-3xl md:text-5xl text-gray-900 capitalize leading-[1.2] mb-6">
+          <h1 className="font-serif text-5xl md:text-7xl text-gray-900 capitalize leading-[1.2] mb-6">
             {currentCategory.name}
           </h1>
           {currentCategory.description && (
-            <p className="max-w-2xl mx-auto text-[15px] md:text-base text-gray-600 leading-relaxed">
+            <p className="max-w-2xl mx-auto text-[15px] md:text-xl text-gray-600 leading-relaxed">
               {currentCategory.description}
             </p>
           )}
@@ -82,7 +82,7 @@ export default async function LookbookCategoryDetailPage({
                   
                   {/* Text inside image */}
                   <div className="absolute inset-0 flex flex-col items-center justify-center text-center text-white p-6 z-10">
-                    <h3 className="font-serif text-2xl md:text-3xl mb-4 drop-shadow-md group-hover:scale-105 transition-transform duration-500">
+                    <h3 className="font-serif text-4xl md:text-5xl mb-4 drop-shadow-md group-hover:scale-105 transition-transform duration-500">
                       {guide.title}
                     </h3>
                     <span className="text-[11px] uppercase tracking-[0.15em] border-b border-transparent group-hover:border-white pb-1 transition-all duration-500 opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0">
@@ -95,8 +95,8 @@ export default async function LookbookCategoryDetailPage({
           </div>
         ) : (
           <div className="py-20 text-center border border-dashed border-gray-200">
-            <h3 className="font-serif text-xl text-gray-800 mb-2">Chưa có bài viết nào trong danh mục này.</h3>
-            <p className="text-gray-500 text-sm">Các bộ sưu tập mới sẽ sớm được cập nhật.</p>
+            <h3 className="font-serif text-3xl text-gray-800 mb-2">Chưa có bài viết nào trong danh mục này.</h3>
+            <p className="text-gray-500 text-lg">Các bộ sưu tập mới sẽ sớm được cập nhật.</p>
           </div>
         )}
 

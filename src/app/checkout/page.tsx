@@ -248,7 +248,7 @@ export default function CheckoutPage() {
     return (
       <main className="min-h-screen bg-white pt-32 pb-24">
         <div className="max-w-[800px] mx-auto px-6 text-center">
-          <h1 className="text-3xl font-serif text-gray-900 mb-6">Thanh Toán</h1>
+          <h1 className="text-5xl font-serif text-gray-900 mb-6">Thanh Toán</h1>
           <p className="text-gray-500 mb-8">Giỏ hàng của bạn đang trống.</p>
           <Link 
             href="/collections"
@@ -268,13 +268,13 @@ export default function CheckoutPage() {
           <span className="text-[11px] uppercase tracking-[0.25em] text-[#888] font-medium mb-2 block">
             Barishidi Paris
           </span>
-          <h1 className="text-3xl md:text-4xl font-serif text-gray-900">
+          <h1 className="text-5xl md:text-6xl font-serif text-gray-900">
             Thông tin thanh toán
           </h1>
         </div>
 
         {errorMessage && (
-          <div className="max-w-[1200px] mx-auto mb-8 bg-red-50 border border-red-200 text-red-700 px-6 py-4 text-sm">
+          <div className="max-w-[1200px] mx-auto mb-8 bg-red-50 border border-red-200 text-red-700 px-6 py-4 text-lg">
             <strong>Thông báo:</strong> {errorMessage}
           </div>
         )}
@@ -283,13 +283,13 @@ export default function CheckoutPage() {
           
           {/* Checkout Form */}
           <div className="w-full lg:w-3/5 bg-white p-8 md:p-10 shadow-sm border border-gray-100">
-            <h2 className="text-xl font-serif text-gray-900 mb-6 pb-3 border-b border-gray-100">
+            <h2 className="text-3xl font-serif text-gray-900 mb-6 pb-3 border-b border-gray-100">
               1. Thông tin người nhận
             </h2>
             <form onSubmit={handleCheckout} className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-xs uppercase tracking-wider font-medium text-gray-700 mb-2">Họ và tên *</label>
+                  <label className="block text-base uppercase tracking-wider font-medium text-gray-700 mb-2">Họ và tên *</label>
                   <input 
                     type="text" 
                     name="fullName"
@@ -298,11 +298,11 @@ export default function CheckoutPage() {
                     value={formData.fullName}
                     onChange={handleInputChange}
                     placeholder="Nguyễn Văn A"
-                    className="w-full border border-gray-300 p-3 text-sm outline-none focus:border-gray-900 transition-colors" 
+                    className="w-full border border-gray-300 p-3 text-lg outline-none focus:border-gray-900 transition-colors" 
                   />
                 </div>
                 <div>
-                  <label className="block text-xs uppercase tracking-wider font-medium text-gray-700 mb-2">Số điện thoại *</label>
+                  <label className="block text-base uppercase tracking-wider font-medium text-gray-700 mb-2">Số điện thoại *</label>
                   <input 
                     type="tel" 
                     name="phone"
@@ -311,13 +311,13 @@ export default function CheckoutPage() {
                     value={formData.phone}
                     onChange={handleInputChange}
                     placeholder="0912 345 678"
-                    className="w-full border border-gray-300 p-3 text-sm outline-none focus:border-gray-900 transition-colors" 
+                    className="w-full border border-gray-300 p-3 text-lg outline-none focus:border-gray-900 transition-colors" 
                   />
                 </div>
               </div>
               
               <div>
-                <label className="block text-xs uppercase tracking-wider font-medium text-gray-700 mb-2">Email *</label>
+                <label className="block text-base uppercase tracking-wider font-medium text-gray-700 mb-2">Email *</label>
                 <input 
                   type="email" 
                   name="email"
@@ -326,12 +326,12 @@ export default function CheckoutPage() {
                   value={formData.email}
                   onChange={handleInputChange}
                   placeholder="example@gmail.com"
-                  className="w-full border border-gray-300 p-3 text-sm outline-none focus:border-gray-900 transition-colors" 
+                  className="w-full border border-gray-300 p-3 text-lg outline-none focus:border-gray-900 transition-colors" 
                 />
               </div>
               
               <div>
-                <label className="block text-xs uppercase tracking-wider font-medium text-gray-700 mb-2">Địa chỉ nhận hàng *</label>
+                <label className="block text-base uppercase tracking-wider font-medium text-gray-700 mb-2">Địa chỉ nhận hàng *</label>
                 <input 
                   type="text" 
                   name="address"
@@ -339,12 +339,12 @@ export default function CheckoutPage() {
                   required 
                   value={formData.address}
                   onChange={handleInputChange}
-                  className="w-full border border-gray-300 p-3 text-sm outline-none focus:border-gray-900 transition-colors mb-4" 
+                  className="w-full border border-gray-300 p-3 text-lg outline-none focus:border-gray-900 transition-colors mb-4" 
                   placeholder="Số nhà, tên đường, toà nhà..." 
                 />
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <label className="block text-xs uppercase tracking-wider font-medium text-gray-700 mb-2">Quận / Huyện *</label>
+                    <label className="block text-base uppercase tracking-wider font-medium text-gray-700 mb-2">Quận / Huyện *</label>
                     <input 
                       type="text" 
                       name="district"
@@ -352,12 +352,12 @@ export default function CheckoutPage() {
                       required 
                       value={formData.district}
                       onChange={handleInputChange}
-                      className="w-full border border-gray-300 p-3 text-sm outline-none focus:border-gray-900 transition-colors" 
+                      className="w-full border border-gray-300 p-3 text-lg outline-none focus:border-gray-900 transition-colors" 
                       placeholder="Quận Hai Bà Trưng" 
                     />
                   </div>
                   <div>
-                    <label className="block text-xs uppercase tracking-wider font-medium text-gray-700 mb-2">Tỉnh / Thành phố *</label>
+                    <label className="block text-base uppercase tracking-wider font-medium text-gray-700 mb-2">Tỉnh / Thành phố *</label>
                     <input 
                       type="text" 
                       name="city"
@@ -365,7 +365,7 @@ export default function CheckoutPage() {
                       required 
                       value={formData.city}
                       onChange={handleInputChange}
-                      className="w-full border border-gray-300 p-3 text-sm outline-none focus:border-gray-900 transition-colors" 
+                      className="w-full border border-gray-300 p-3 text-lg outline-none focus:border-gray-900 transition-colors" 
                       placeholder="Hà Nội" 
                     />
                   </div>
@@ -373,20 +373,20 @@ export default function CheckoutPage() {
               </div>
 
               <div>
-                <label className="block text-xs uppercase tracking-wider font-medium text-gray-700 mb-2">Ghi chú đơn hàng (Tùy chọn)</label>
+                <label className="block text-base uppercase tracking-wider font-medium text-gray-700 mb-2">Ghi chú đơn hàng (Tùy chọn)</label>
                 <textarea 
                   rows={3} 
                   name="notes"
                   value={formData.notes}
                   onChange={handleInputChange}
                   placeholder="Ví dụ: Giao hàng giờ hành chính..."
-                  className="w-full border border-gray-300 p-3 text-sm outline-none focus:border-gray-900 transition-colors"
+                  className="w-full border border-gray-300 p-3 text-lg outline-none focus:border-gray-900 transition-colors"
                 ></textarea>
               </div>
 
               {/* Payment Methods */}
               <div className="pt-4 border-t border-gray-100">
-                <h2 className="text-xl font-serif text-gray-900 mb-4">
+                <h2 className="text-3xl font-serif text-gray-900 mb-4">
                   2. Phương thức thanh toán
                 </h2>
                 
@@ -406,11 +406,11 @@ export default function CheckoutPage() {
                       className="accent-black w-4 h-4"
                     />
                     <div className="flex-1">
-                      <div className="flex items-center gap-2 font-medium text-sm text-gray-900">
+                      <div className="flex items-center gap-2 font-medium text-lg text-gray-900">
                         <Truck className="w-4 h-4 text-gray-700" />
                         Thanh toán khi nhận hàng (COD)
                       </div>
-                      <p className="text-xs text-gray-500 mt-1">
+                      <p className="text-base text-gray-500 mt-1">
                         Quý khách kiểm tra hàng trước khi thanh toán cho nhân viên giao hàng.
                       </p>
                     </div>
@@ -431,11 +431,11 @@ export default function CheckoutPage() {
                       className="accent-black w-4 h-4"
                     />
                     <div className="flex-1">
-                      <div className="flex items-center gap-2 font-medium text-sm text-gray-900">
+                      <div className="flex items-center gap-2 font-medium text-lg text-gray-900">
                         <CreditCard className="w-4 h-4 text-gray-700" />
                         Chuyển khoản ngân hàng trực tiếp
                       </div>
-                      <p className="text-xs text-gray-500 mt-1">
+                      <p className="text-base text-gray-500 mt-1">
                         Chuyên viên CSKH Barishidi sẽ gửi thông tin tài khoản và xác nhận thanh toán sau khi bạn đặt đơn.
                       </p>
                     </div>
@@ -467,7 +467,7 @@ export default function CheckoutPage() {
                 </button>
               </div>
 
-              <div className="flex items-center justify-center gap-2 text-xs text-gray-400 pt-2">
+              <div className="flex items-center justify-center gap-2 text-base text-gray-400 pt-2">
                 <ShieldCheck className="w-4 h-4 text-emerald-600" />
                 <span>Bảo mật thông tin khách hàng tuyệt đối</span>
               </div>
@@ -476,7 +476,7 @@ export default function CheckoutPage() {
 
           {/* Order Summary */}
           <div className="w-full lg:w-2/5 bg-white p-8 shadow-sm border border-gray-100 lg:sticky lg:top-32">
-            <h2 className="text-xl font-serif text-gray-900 mb-6 pb-3 border-b border-gray-100">
+            <h2 className="text-3xl font-serif text-gray-900 mb-6 pb-3 border-b border-gray-100">
               Đơn hàng của bạn ({cart.reduce((c, i) => c + i.quantity, 0)})
             </h2>
             
@@ -521,7 +521,7 @@ export default function CheckoutPage() {
                             className="px-2 py-0.5 text-gray-500 hover:text-black pointer-events-auto"
                             disabled={isOutOfStock}
                           >-</button>
-                          <span className="px-2 text-xs font-medium">{item.quantity}</span>
+                          <span className="px-2 text-base font-medium">{item.quantity}</span>
                           <button 
                             type="button"
                             onClick={() => updateQuantity(item.cartItemId, item.quantity + 1)}

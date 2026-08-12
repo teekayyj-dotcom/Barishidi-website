@@ -32,7 +32,7 @@ export function ProductCarousel({ products, hideDescription = false }: ProductCa
       {/* Section Header */}
       {!hideDescription && (
         <div className="px-6 md:px-12 lg:px-20 mb-10">
-          <p className="font-serif text-xl md:text-2xl lg:text-3xl font-light tracking-[0.02em] text-center max-w-2xl mx-auto leading-relaxed">
+          <p className="font-serif text-3xl md:text-4xl lg:text-5xl font-light tracking-[0.02em] text-center max-w-2xl mx-auto leading-relaxed">
             A selection of Barishidi&apos;s finest pieces, exclusively tailored for
             your wardrobe.
           </p>

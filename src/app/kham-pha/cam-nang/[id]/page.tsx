@@ -43,13 +43,13 @@ export default async function StyleGuideDetailPage({ params }: { params: Promise
         
         {/* Cột trái: Thông tin và Sản phẩm */}
         <div className="w-full lg:w-1/2 flex flex-col justify-start px-6 md:px-16 lg:px-24 pt-12 lg:pt-16 pb-16 lg:pb-24 order-2 lg:order-1 border-r border-gray-100 bg-[#fafafa] lg:bg-white">
-          <Link href="/kham-pha/cam-nang" className="inline-flex items-center text-sm font-sans text-gray-500 hover:text-gray-900 transition-colors mb-6">
+          <Link href="/kham-pha/cam-nang" className="inline-flex items-center text-lg font-sans text-gray-500 hover:text-gray-900 transition-colors mb-6">
             <ArrowLeft className="w-4 h-4 mr-2" />
             Trở lại Lookbook
           </Link>
 
           <span className="text-[11px] uppercase tracking-[0.2em] text-gray-500 mb-6 block">/ Bộ trang phục /</span>
-          <h1 className="font-serif text-3xl md:text-4xl lg:text-5xl text-gray-900 leading-[1.2] mb-6">
+          <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl text-gray-900 leading-[1.2] mb-6">
             {guide.title}
           </h1>
           <p className="text-[15px] text-gray-600 leading-relaxed mb-12 max-w-lg">
@@ -79,7 +79,7 @@ export default async function StyleGuideDetailPage({ params }: { params: Promise
                       />
                     </div>
                     <div className="flex flex-col">
-                      <h4 className="font-sans text-base text-gray-900 mb-2 group-hover:text-black transition-colors line-clamp-2">
+                      <h4 className="font-sans text-xl text-gray-900 mb-2 group-hover:text-black transition-colors line-clamp-2">
                         {product.name}
                       </h4>
                       <p className="text-[14px] text-gray-500 font-medium">
@@ -100,7 +100,7 @@ export default async function StyleGuideDetailPage({ params }: { params: Promise
                 );
               })
             ) : (
-              <p className="text-gray-500 text-sm">Hiện chưa có sản phẩm nào cho bộ trang phục này.</p>
+              <p className="text-gray-500 text-lg">Hiện chưa có sản phẩm nào cho bộ trang phục này.</p>
             )}
           </div>
         </div>
@@ -122,7 +122,7 @@ export default async function StyleGuideDetailPage({ params }: { params: Promise
       {/* Phần dưới: Gợi ý khác */}
       <div className="max-w-[1400px] mx-auto px-6 md:px-12 lg:px-20 py-24 md:py-32">
         <div className="flex items-center justify-between mb-12">
-          <h2 className="font-serif text-2xl md:text-3xl text-gray-900">Gợi ý khác</h2>
+          <h2 className="font-serif text-4xl md:text-5xl text-gray-900">Gợi ý khác</h2>
           <Link href="/kham-pha/cam-nang" className="text-[11px] uppercase tracking-[0.1em] text-gray-500 hover:text-gray-900 border-b border-gray-300 hover:border-gray-900 pb-1 transition-all">
             Xem tất cả
           </Link>
@@ -144,7 +144,7 @@ export default async function StyleGuideDetailPage({ params }: { params: Promise
                 />
               </div>
               <div className="flex flex-col items-center text-center">
-                <h3 className="font-serif text-lg md:text-xl text-gray-900 mb-2 group-hover:text-black transition-colors">
+                <h3 className="font-serif text-2xl md:text-3xl text-gray-900 mb-2 group-hover:text-black transition-colors">
                   {other.title}
                 </h3>
               </div>

@@ -20,13 +20,13 @@ function SuccessContent() {
           <span className="text-[11px] uppercase tracking-[0.25em] text-[#888] font-medium mb-2 block">
             Đặt hàng thành công
           </span>
-          <h1 className="text-2xl md:text-4xl font-serif text-gray-900 mb-4">
+          <h1 className="text-4xl md:text-6xl font-serif text-gray-900 mb-4">
             Cảm ơn quý khách đã tin tưởng
           </h1>
           
           {orderId && (
             <div className="inline-block bg-[#F9F9F7] px-5 py-2.5 my-4 border border-gray-200">
-              <span className="text-xs uppercase tracking-widest text-gray-500 mr-2">Mã đơn hàng:</span>
+              <span className="text-base uppercase tracking-widest text-gray-500 mr-2">Mã đơn hàng:</span>
               <span className="font-semibold text-gray-900 tracking-wider">#{orderId}</span>
             </div>
           )}
@@ -35,7 +35,7 @@ function SuccessContent() {
             Đơn hàng của quý khách đã được chuyển tới bộ phận chăm sóc khách hàng của <strong>Barishidi Paris</strong>. Chuyên viên của chúng tôi sẽ sớm liên hệ xác nhận và giao hàng trong thời gian sớm nhất.
           </p>
 
-          <div className="border-t border-b border-gray-100 py-6 mb-8 text-left space-y-3 text-xs text-gray-500">
+          <div className="border-t border-b border-gray-100 py-6 mb-8 text-left space-y-3 text-base text-gray-500">
             <div className="flex justify-between">
               <span>Hotline hỗ trợ 24/7:</span>
               <a href="tel:0916684166" className="text-gray-900 font-medium hover:underline">0916 684 166</a>

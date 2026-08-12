@@ -25,7 +25,7 @@ export function DirectContactSection({ contactInfo }: DirectContactSectionProps)
     <section id="lien-he-truc-tiep" className="bg-white px-6 md:px-12 lg:px-20 py-24 md:py-32 border-t border-gray-200 scroll-mt-[100px]">
       <div className="max-w-[1200px] mx-auto text-center flex flex-col items-center">
         <span className="text-[11px] uppercase tracking-[0.2em] text-gray-500 mb-6 block">/ Hỗ trợ /</span>
-        <h2 className="text-3xl md:text-4xl font-serif text-gray-900 leading-[1.3] mb-6">
+        <h2 className="text-5xl md:text-6xl font-serif text-gray-900 leading-[1.3] mb-6">
           {title}
         </h2>
         <p className="max-w-2xl text-[15px] text-gray-600 mb-16 leading-relaxed">

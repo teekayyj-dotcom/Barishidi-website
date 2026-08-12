@@ -36,7 +36,7 @@ export default async function ExplorePage() {
             </div>
             <div className="w-full lg:w-2/5 flex flex-col justify-center">
               <div className="text-accent text-[11px] uppercase tracking-widest font-medium mb-4">Bài Viết Nổi Bật</div>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif text-primary leading-tight mb-6 group-hover:text-primary/70 transition-colors">
+              <h2 className="text-5xl md:text-6xl lg:text-7xl font-serif text-primary leading-tight mb-6 group-hover:text-primary/70 transition-colors">
                 {featuredArticle.title}
               </h2>
               <p className="text-muted-foreground leading-relaxed mb-8 text-[15px] line-clamp-4">
@@ -74,7 +74,7 @@ export default async function ExplorePage() {
                 <span>•</span>
                 <span>{article.date}</span>
               </div>
-              <h3 className="text-xl font-serif text-primary mb-3 leading-snug group-hover:text-primary/70 transition-colors">
+              <h3 className="text-3xl font-serif text-primary mb-3 leading-snug group-hover:text-primary/70 transition-colors">
                 {article.title}
               </h3>
               <p className="text-[14px] leading-relaxed text-muted-foreground line-clamp-3 mb-6">

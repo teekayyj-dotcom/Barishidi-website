@@ -194,7 +194,7 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
               </Link>
             ))}
             {hoveredSlug === 'kham-pha' && posts.length === 0 && (
-              <div className="col-span-full py-12 text-center text-[var(--barishidi-text-secondary)] text-sm">
+              <div className="col-span-full py-12 text-center text-[var(--barishidi-text-secondary)] text-lg">
                 Chưa có bài viết khám phá nào.
               </div>
             )}
