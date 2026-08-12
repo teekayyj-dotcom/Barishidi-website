@@ -18,10 +18,10 @@ export function CareRepairSection() {
 
           {/* Content */}
           <div className="absolute inset-0 flex flex-col items-center justify-end pb-16 md:pb-24 px-6 text-center text-white">
-            <h2 className="font-serif text-2xl md:text-4xl lg:text-5xl font-light tracking-[0.03em] mb-4">
+            <h2 className="font-serif text-6xl md:text-6xl lg:text-6xl font-light tracking-[0.03em] mb-4">
               Explore the Care & Repair
             </h2>
-            <span className="berluti-link text-white border-b border-white/60 hover:border-white pb-1 text-[12px] no-underline">
+            <span className="berluti-link text-white border-b border-white/60 hover:border-white pb-1 text-[16px] no-underline">
               Discover our expertise
             </span>
           </div>

@@ -187,14 +187,14 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
                 />
                 <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors duration-500"></div>
                 <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-white">
-                  <h2 className="font-serif text-[18px] md:text-[22px] tracking-wide uppercase drop-shadow-md">
+                  <h2 className="font-serif text-[22px] md:text-[26px] tracking-wide uppercase drop-shadow-md">
                     {post.title}
                   </h2>
                 </div>
               </Link>
             ))}
             {hoveredSlug === 'kham-pha' && posts.length === 0 && (
-              <div className="col-span-full py-12 text-center text-[var(--barishidi-text-secondary)] text-sm">
+              <div className="col-span-full py-12 text-center text-[var(--barishidi-text-secondary)] text-6xl">
                 Chưa có bài viết khám phá nào.
               </div>
             )}
@@ -204,12 +204,12 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
           
           {/* Column 1 */}
           <div>
-            <h3 className="text-[11px] font-sans tracking-[0.15em] text-[var(--barishidi-text-tertiary)] uppercase mb-6">
+            <h3 className="text-[15px] font-sans tracking-[0.15em] text-[var(--barishidi-text-tertiary)] uppercase mb-6">
               Khám phá theo danh mục
             </h3>
             <ul className="space-y-4">
               <li onMouseEnter={() => setHoveredSubSlug(null)}>
-                <Link href={hoveredSlug === 'san-pham-moi' ? '/collections' : `/collections/${hoveredSlug}`} className="text-[14px] font-sans text-[var(--barishidi-text-secondary)] hover:text-[var(--barishidi-header-fg)] transition-colors">
+                <Link href={hoveredSlug === 'san-pham-moi' ? '/collections' : `/collections/${hoveredSlug}`} className="text-[18px] font-sans text-[var(--barishidi-text-secondary)] hover:text-[var(--barishidi-header-fg)] transition-colors">
                   Xem tất cả
                 </Link>
               </li>
@@ -218,7 +218,7 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
                   key={category.id}
                   onMouseEnter={() => setHoveredSubSlug(category.slug)}
                 >
-                  <Link href={`/collections/${category.slug}`} className="text-[14px] font-sans text-[var(--barishidi-text-secondary)] hover:text-[var(--barishidi-header-fg)] transition-colors">
+                  <Link href={`/collections/${category.slug}`} className="text-[18px] font-sans text-[var(--barishidi-text-secondary)] hover:text-[var(--barishidi-header-fg)] transition-colors">
                     {category.name}
                   </Link>
                 </li>
@@ -228,7 +228,7 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
   
           {/* Column 2 */}
           <div className="min-h-[400px]">
-            <h3 className="text-[11px] font-sans tracking-[0.15em] text-[var(--barishidi-text-tertiary)] uppercase mb-6">
+            <h3 className="text-[15px] font-sans tracking-[0.15em] text-[var(--barishidi-text-tertiary)] uppercase mb-6">
               Sản phẩm mới nhất
             </h3>
             <div className="space-y-6">
@@ -242,10 +242,10 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
                     />
                   </div>
                   <div className="flex flex-col justify-center">
-                    <span className="text-[14px] font-sans text-[var(--barishidi-header-fg)] mb-2 line-clamp-2">
+                    <span className="text-[18px] font-sans text-[var(--barishidi-header-fg)] mb-2 line-clamp-2">
                       {product.name}
                     </span>
-                    <span className="text-[11px] font-sans text-[var(--barishidi-text-secondary)] uppercase tracking-wider border-b border-[#e5e5e5] group-hover:border-[var(--barishidi-header-fg)] group-hover:text-[var(--barishidi-header-fg)] transition-all inline-block w-fit pb-0.5">
+                    <span className="text-[15px] font-sans text-[var(--barishidi-text-secondary)] uppercase tracking-wider border-b border-[#e5e5e5] group-hover:border-[var(--barishidi-header-fg)] group-hover:text-[var(--barishidi-header-fg)] transition-all inline-block w-fit pb-0.5">
                       Khám phá thêm
                     </span>
                   </div>
@@ -261,7 +261,7 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
               <img src={menuBanners?.sale || "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?q=80&w=400&h=500&auto=format&fit=crop"} alt="End of season sale" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
               <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors duration-500"></div>
               <div className="absolute inset-0 flex flex-col items-center justify-center p-4 text-center text-white">
-                <h2 className="font-serif text-[18px] lg:text-[22px] uppercase drop-shadow-md">
+                <h2 className="font-serif text-[22px] lg:text-[26px] uppercase drop-shadow-md">
                   End of<br/>season sale
                 </h2>
               </div>
@@ -272,7 +272,7 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
               <img src={menuBanners?.lookbook || "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=400&h=500&auto=format&fit=crop"} alt="Cẩm nang phối đồ" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
               <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors duration-500"></div>
               <div className="absolute inset-0 flex flex-col items-center justify-center p-4 text-center text-white">
-                <h2 className="font-serif text-[18px] lg:text-[22px] uppercase drop-shadow-md">
+                <h2 className="font-serif text-[22px] lg:text-[26px] uppercase drop-shadow-md">
                   Cẩm nang<br/>phối đồ
                 </h2>
               </div>
@@ -289,12 +289,12 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
             />
             <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors duration-500"></div>
             <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-white">
-              <h2 className="font-serif text-[26px] md:text-[30px] lg:text-[34px] tracking-[0.05em] uppercase mb-6 drop-shadow-md leading-tight">
+              <h2 className="font-serif text-[30px] md:text-[34px] lg:text-[38px] tracking-[0.05em] uppercase mb-6 drop-shadow-md leading-tight">
                 {displayName.split(' ').map((word, i, arr) => 
                   i === Math.floor(arr.length / 2) ? <span key={i}><br/>{word} </span> : <span key={i}>{word} </span>
                 )}
               </h2>
-              <Link href={activeCategory ? `/collections/${activeCategory.slug}` : "/collections"} className="text-[11px] font-sans uppercase tracking-[0.15em] border border-white/80 px-6 py-3 hover:bg-white hover:text-black transition-colors duration-300">
+              <Link href={activeCategory ? `/collections/${activeCategory.slug}` : "/collections"} className="text-[15px] font-sans uppercase tracking-[0.15em] border border-white/80 px-6 py-3 hover:bg-white hover:text-black transition-colors duration-300">
                 Khám phá ngay
               </Link>
             </div>

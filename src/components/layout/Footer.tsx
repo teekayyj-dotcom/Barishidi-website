@@ -112,7 +112,7 @@ export function Footer({ menus }: { menus?: any[] }) {
 
           {/* Col 1 — Thông tin */}
           <div className="col-span-3">
-            <h4 className="text-[11px] tracking-[0.15em] uppercase font-medium mb-6 text-[#fffaf2]/80">
+            <h4 className="text-[15px] tracking-[0.15em] uppercase font-medium mb-6 text-[#fffaf2]/80">
               {displayColumns[0].title}
             </h4>
             <ul className="space-y-3">
@@ -121,12 +121,12 @@ export function Footer({ menus }: { menus?: any[] }) {
                   {item.href && item.href !== '#' ? (
                     <Link
                       href={item.href}
-                      className="text-[12px] leading-[1.7] tracking-[0.02em] text-[#a3a3a3] hover:text-white transition-colors duration-300"
+                      className="text-[16px] leading-[1.7] tracking-[0.02em] text-[#a3a3a3] hover:text-white transition-colors duration-300"
                     >
                       {item.label}
                     </Link>
                   ) : (
-                    <span className="text-[12px] leading-[1.7] tracking-[0.02em] text-[#a3a3a3]">
+                    <span className="text-[16px] leading-[1.7] tracking-[0.02em] text-[#a3a3a3]">
                       {item.label}
                     </span>
                   )}
@@ -137,7 +137,7 @@ export function Footer({ menus }: { menus?: any[] }) {
 
           {/* Col 2 — Khám phá */}
           <div className="col-span-2">
-            <h4 className="text-[11px] tracking-[0.15em] uppercase font-medium mb-6 text-[#fffaf2]/80">
+            <h4 className="text-[15px] tracking-[0.15em] uppercase font-medium mb-6 text-[#fffaf2]/80">
               {displayColumns[1].title}
             </h4>
             <ul className="space-y-3">
@@ -145,7 +145,7 @@ export function Footer({ menus }: { menus?: any[] }) {
                 <li key={item.label}>
                   <Link
                     href={item.href && item.href !== '#' ? item.href : "#"}
-                    className="text-[12px] leading-[1.7] tracking-[0.02em] text-[#a3a3a3] hover:text-white transition-colors duration-300"
+                    className="text-[16px] leading-[1.7] tracking-[0.02em] text-[#a3a3a3] hover:text-white transition-colors duration-300"
                   >
                     {item.label}
                   </Link>
@@ -156,7 +156,7 @@ export function Footer({ menus }: { menus?: any[] }) {
 
           {/* Col 3 — Dịch vụ */}
           <div className="col-span-2">
-            <h4 className="text-[11px] tracking-[0.15em] uppercase font-medium mb-6 text-[#fffaf2]/80">
+            <h4 className="text-[15px] tracking-[0.15em] uppercase font-medium mb-6 text-[#fffaf2]/80">
               {displayColumns[2].title}
             </h4>
             <ul className="space-y-3">
@@ -164,7 +164,7 @@ export function Footer({ menus }: { menus?: any[] }) {
                 <li key={item.label}>
                   <Link
                     href={item.href && item.href !== '#' ? item.href : "#"}
-                    className="text-[12px] leading-[1.7] tracking-[0.02em] text-[#a3a3a3] hover:text-white transition-colors duration-300"
+                    className="text-[16px] leading-[1.7] tracking-[0.02em] text-[#a3a3a3] hover:text-white transition-colors duration-300"
                   >
                     {item.label}
                   </Link>
@@ -175,10 +175,10 @@ export function Footer({ menus }: { menus?: any[] }) {
 
           {/* Col 4 — Newsletter */}
           <div className="col-span-5">
-            <h4 className="text-[16px] md:text-[18px] font-serif tracking-[0.04em] text-[#fffaf2] mb-3">
+            <h4 className="text-[20px] md:text-[22px] font-serif tracking-[0.04em] text-[#fffaf2] mb-3">
               Đăng ký nhận tin
             </h4>
-            <p className="text-[12px] tracking-[0.02em] text-[#a3a3a3] mb-6 leading-relaxed">
+            <p className="text-[16px] tracking-[0.02em] text-[#a3a3a3] mb-6 leading-relaxed">
               Cập nhật bộ sưu tập mới nhất, câu chuyện thương hiệu và ưu đãi độc quyền từ Barishidi Paris.
             </p>
             <form
@@ -189,12 +189,12 @@ export function Footer({ menus }: { menus?: any[] }) {
                 <input
                   type="email"
                   placeholder="Nhập email của bạn"
-                  className="w-full h-[44px] bg-transparent border border-[#444] px-4 text-[12px] tracking-[0.04em] text-[#fffaf2] placeholder:text-[#666] focus:outline-none focus:border-[#a3a3a3] transition-colors duration-300"
+                  className="w-full h-[44px] bg-transparent border border-[#444] px-4 text-[16px] tracking-[0.04em] text-[#fffaf2] placeholder:text-[#666] focus:outline-none focus:border-[#a3a3a3] transition-colors duration-300"
                 />
               </div>
               <button
                 type="submit"
-                className="h-[44px] px-6 bg-white text-[#171717] text-[11px] tracking-[0.15em] uppercase font-medium hover:bg-[#e5e5e5] transition-colors duration-300 whitespace-nowrap"
+                className="h-[44px] px-6 bg-white text-[#171717] text-[15px] tracking-[0.15em] uppercase font-medium hover:bg-[#e5e5e5] transition-colors duration-300 whitespace-nowrap"
               >
                 Đăng ký
               </button>
@@ -216,7 +216,7 @@ export function Footer({ menus }: { menus?: any[] }) {
                   className="w-full flex items-center justify-between text-left"
                   aria-expanded={isExpanded}
                 >
-                  <span className="text-[11px] tracking-[0.15em] uppercase font-medium text-[#fffaf2]/80">
+                  <span className="text-[15px] tracking-[0.15em] uppercase font-medium text-[#fffaf2]/80">
                     {col.title}
                   </span>
                   <ChevronDownIcon
@@ -238,12 +238,12 @@ export function Footer({ menus }: { menus?: any[] }) {
                         {item.href && item.href !== '#' ? (
                           <Link
                             href={item.href}
-                            className="text-[12px] leading-[1.7] tracking-[0.02em] text-[#a3a3a3]"
+                            className="text-[16px] leading-[1.7] tracking-[0.02em] text-[#a3a3a3]"
                           >
                             {item.label}
                           </Link>
                         ) : (
-                          <span className="text-[12px] leading-[1.7] tracking-[0.02em] text-[#a3a3a3]">
+                          <span className="text-[16px] leading-[1.7] tracking-[0.02em] text-[#a3a3a3]">
                             {item.label}
                           </span>
                         )}
@@ -260,7 +260,7 @@ export function Footer({ menus }: { menus?: any[] }) {
       {/* ── Bottom Bar ── */}
       <div className="border-t border-[#333]">
         <div className="max-w-[1600px] mx-auto px-6 md:px-12 lg:px-20 py-6">
-          <div className="flex flex-col md:flex-row items-center justify-center gap-3 text-[11px] tracking-[0.08em] text-[#a3a3a3]/60">
+          <div className="flex flex-col md:flex-row items-center justify-center gap-3 text-[15px] tracking-[0.08em] text-[#a3a3a3]/60">
             <div className="flex items-center gap-2">
               <Link href="/chinh-sach" className="hover:text-white transition-colors duration-300">
                 Chính sách bảo mật

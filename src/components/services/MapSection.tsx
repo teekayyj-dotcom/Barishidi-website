@@ -42,16 +42,16 @@ export function MapSection({ showrooms = [] }: MapSectionProps) {
 
            {/* Floating Info Card */}
            <div className="absolute bottom-6 left-6 right-6 md:right-auto md:w-fit md:min-w-[400px] md:max-w-[500px] bg-white p-8 shadow-2xl z-10 flex flex-col">
-             <h4 className="text-[14px] uppercase tracking-[0.1em] text-gray-900 font-medium mb-4">{selectedShowroom.name}</h4>
-             <p className="text-[15px] text-gray-600 mb-3 leading-relaxed">{selectedShowroom.address}</p>
-             <p className="text-[16px] text-gray-900 font-bold">{selectedShowroom.phoneNumber}</p>
+             <h4 className="text-[18px] uppercase tracking-[0.1em] text-gray-900 font-medium mb-4">{selectedShowroom.name}</h4>
+             <p className="text-[19px] text-gray-600 mb-3 leading-relaxed">{selectedShowroom.address}</p>
+             <p className="text-[20px] text-gray-900 font-bold">{selectedShowroom.phoneNumber}</p>
            </div>
         </div>
 
         {/* Right Column: Booking Form */}
         <div className="order-1 lg:order-2 flex flex-col justify-center lg:col-span-5">
-          <span className="text-[11px] uppercase tracking-[0.2em] text-gray-500 mb-6 block">/ Liên hệ /</span>
-          <h2 className="text-3xl md:text-4xl font-serif text-gray-900 leading-[1.3] mb-8">
+          <span className="text-[15px] uppercase tracking-[0.2em] text-gray-500 mb-6 block">/ Liên hệ /</span>
+          <h2 className="text-6xl md:text-6xl font-serif text-gray-900 leading-[1.3] mb-8">
             Đặt lịch tư vấn
           </h2>
 
@@ -61,14 +61,14 @@ export function MapSection({ showrooms = [] }: MapSectionProps) {
                 <input 
                   type="text" 
                   placeholder="Họ và tên" 
-                  className="w-full bg-transparent border-b border-gray-300 py-3 text-[14px] text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-gray-900 transition-colors"
+                  className="w-full bg-transparent border-b border-gray-300 py-3 text-[18px] text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-gray-900 transition-colors"
                 />
               </div>
               <div>
                 <input 
                   type="email" 
                   placeholder="Email" 
-                  className="w-full bg-transparent border-b border-gray-300 py-3 text-[14px] text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-gray-900 transition-colors"
+                  className="w-full bg-transparent border-b border-gray-300 py-3 text-[18px] text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-gray-900 transition-colors"
                 />
               </div>
             </div>
@@ -78,32 +78,32 @@ export function MapSection({ showrooms = [] }: MapSectionProps) {
                 <input 
                   type="tel" 
                   placeholder="Số điện thoại" 
-                  className="w-full bg-transparent border-b border-gray-300 py-3 text-[14px] text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-gray-900 transition-colors"
+                  className="w-full bg-transparent border-b border-gray-300 py-3 text-[18px] text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-gray-900 transition-colors"
                 />
               </div>
               <div>
                 <input 
                   type="date" 
-                  className="w-full bg-transparent border-b border-gray-300 py-3 text-[14px] text-gray-400 focus:outline-none focus:border-gray-900 transition-colors"
+                  className="w-full bg-transparent border-b border-gray-300 py-3 text-[18px] text-gray-400 focus:outline-none focus:border-gray-900 transition-colors"
                 />
               </div>
               <div>
                 <input 
                   type="time" 
-                  className="w-full bg-transparent border-b border-gray-300 py-3 text-[14px] text-gray-400 focus:outline-none focus:border-gray-900 transition-colors"
+                  className="w-full bg-transparent border-b border-gray-300 py-3 text-[18px] text-gray-400 focus:outline-none focus:border-gray-900 transition-colors"
                 />
               </div>
             </div>
 
             {/* Location Type Selection */}
             <div className="pt-2">
-              <p className="text-[13px] uppercase tracking-widest text-gray-500 mb-4 font-medium">Địa điểm xem sản phẩm</p>
+              <p className="text-[17px] uppercase tracking-widest text-gray-500 mb-4 font-medium">Địa điểm xem sản phẩm</p>
               <div className="flex gap-4">
                 <button
                   type="button"
                   onClick={() => setLocationType("showroom")}
                   className={cn(
-                    "flex-1 py-3 px-4 border text-[13px] transition-colors",
+                    "flex-1 py-3 px-4 border text-[17px] transition-colors",
                     locationType === "showroom" 
                       ? "border-gray-900 bg-gray-900 text-white" 
                       : "border-gray-300 text-gray-600 hover:border-gray-900 hover:text-gray-900 bg-white"
@@ -115,7 +115,7 @@ export function MapSection({ showrooms = [] }: MapSectionProps) {
                   type="button"
                   onClick={() => setLocationType("private")}
                   className={cn(
-                    "flex-1 py-3 px-4 border text-[13px] transition-colors",
+                    "flex-1 py-3 px-4 border text-[17px] transition-colors",
                     locationType === "private" 
                       ? "border-gray-900 bg-gray-900 text-white" 
                       : "border-gray-300 text-gray-600 hover:border-gray-900 hover:text-gray-900 bg-white"
@@ -133,7 +133,7 @@ export function MapSection({ showrooms = [] }: MapSectionProps) {
                   <select 
                     value={selectedIndex} 
                     onChange={(e) => setSelectedIndex(Number(e.target.value))}
-                    className="w-full bg-transparent border-b border-gray-300 py-3 text-[14px] text-gray-900 focus:outline-none focus:border-gray-900 transition-colors appearance-none cursor-pointer pr-8"
+                    className="w-full bg-transparent border-b border-gray-300 py-3 text-[18px] text-gray-900 focus:outline-none focus:border-gray-900 transition-colors appearance-none cursor-pointer pr-8"
                   >
                     {showrooms.map((showroom, idx) => (
                       <option key={showroom.name} value={idx}>
@@ -151,14 +151,14 @@ export function MapSection({ showrooms = [] }: MapSectionProps) {
                 <input 
                   type="text" 
                   placeholder="Nhập địa chỉ nhà riêng hoặc văn phòng của bạn" 
-                  className="w-full bg-transparent border-b border-gray-300 py-3 text-[14px] text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-gray-900 transition-colors"
+                  className="w-full bg-transparent border-b border-gray-300 py-3 text-[18px] text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-gray-900 transition-colors"
                 />
               )}
             </div>
 
             <button 
               type="button"
-              className="mt-6 bg-black text-white px-8 py-4 text-[12px] uppercase tracking-[0.15em] font-medium hover:bg-[#101826] transition-colors flex items-center justify-center gap-3 w-full sm:w-auto sm:min-w-[240px]"
+              className="mt-6 bg-black text-white px-8 py-4 text-[16px] uppercase tracking-[0.15em] font-medium hover:bg-[#101826] transition-colors flex items-center justify-center gap-3 w-full sm:w-auto sm:min-w-[240px]"
             >
               Gửi yêu cầu
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

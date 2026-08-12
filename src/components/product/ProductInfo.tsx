@@ -56,7 +56,7 @@ export function ProductInfo({ product, title, price, description }: ProductInfoP
         
         {/* Top Header: SKU & Actions */}
         <div className="flex items-center justify-between mb-6 text-gray-500">
-          <div className="text-[12px] uppercase tracking-widest font-normal">
+          <div className="text-[16px] uppercase tracking-widest font-normal">
             {product.sku && <span>SKU: {product.sku}</span>}
           </div>
           <div className="flex items-center gap-4">
@@ -71,10 +71,10 @@ export function ProductInfo({ product, title, price, description }: ProductInfoP
         </div>
 
         {/* Title & Price */}
-        <h1 className="text-2xl md:text-[28px] font-sans font-medium text-gray-900 mb-6 leading-snug">
+        <h1 className="text-6xl md:text-[32px] font-sans font-medium text-gray-900 mb-6 leading-snug">
           {title}
         </h1>
-        <p className="text-xl md:text-[22px] text-gray-600 mb-8 font-medium">
+        <p className="text-6xl md:text-[26px] text-gray-600 mb-8 font-medium">
           {price}
         </p>
 
@@ -83,7 +83,7 @@ export function ProductInfo({ product, title, price, description }: ProductInfoP
         {/* Color Section */}
         {colors.length > 0 && (
           <div className="mb-8 flex items-start gap-12">
-            <span className="text-[12px] font-medium uppercase tracking-[0.2em] mt-10">MÀU SẮC</span>
+            <span className="text-[16px] font-medium uppercase tracking-[0.2em] mt-10">MÀU SẮC</span>
             <div className="flex flex-col items-center">
               <div className="border-2 border-gray-900 p-0.5 mb-3">
                 <div className="relative w-[70px] h-[90px] bg-[#f5f5f5] overflow-hidden cursor-pointer">
@@ -96,7 +96,7 @@ export function ProductInfo({ product, title, price, description }: ProductInfoP
                   />
                 </div>
               </div>
-              <span className="text-[13px] font-medium text-gray-900 tracking-wide">{selectedColor}</span>
+              <span className="text-[17px] font-medium text-gray-900 tracking-wide">{selectedColor}</span>
             </div>
           </div>
         )}
@@ -110,11 +110,11 @@ export function ProductInfo({ product, title, price, description }: ProductInfoP
           className="w-full flex items-center justify-between py-7 group hover:opacity-80 transition-all text-left"
         >
           <div className="flex items-center gap-3">
-            <span className="text-[13px] font-medium uppercase tracking-[0.2em] text-gray-900">
+            <span className="text-[17px] font-medium uppercase tracking-[0.2em] text-gray-900">
               {selectedSize ? `Kích cỡ: ${selectedSize}` : "Chọn kích cỡ"}
             </span>
             {selectedSize && (
-              <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-medium bg-black text-white rounded-none tracking-wider">
+              <span className="inline-flex items-center px-2 py-0.5 text-[15px] font-medium bg-black text-white rounded-none tracking-wider">
                 {selectedSize}
               </span>
             )}
@@ -130,7 +130,7 @@ export function ProductInfo({ product, title, price, description }: ProductInfoP
           onClick={handleAddToCart}
           disabled={product.stockStatus === 'OUT_OF_STOCK'}
           className={cn(
-            "w-full h-16 text-white uppercase tracking-[0.2em] font-medium text-[13px] transition-all mb-5 flex items-center justify-center gap-2",
+            "w-full h-16 text-white uppercase tracking-[0.2em] font-medium text-[17px] transition-all mb-5 flex items-center justify-center gap-2",
             product.stockStatus === 'OUT_OF_STOCK'
               ? "bg-gray-400 cursor-not-allowed"
               : isAddedFeedback
@@ -146,7 +146,7 @@ export function ProductInfo({ product, title, price, description }: ProductInfoP
         </button>
 
         {/* Shipping info */}
-        <div className="flex items-center gap-3 text-[13px] font-medium text-gray-900 mb-6">
+        <div className="flex items-center gap-3 text-[17px] font-medium text-gray-900 mb-6">
           <PackageIcon className="w-5 h-5" strokeWidth={1.5} />
           <span>*Miễn phí giao hàng và đổi trả trong 30 ngày</span>
         </div>
@@ -156,16 +156,16 @@ export function ProductInfo({ product, title, price, description }: ProductInfoP
           <div className="flex items-center justify-between mb-2">
             <div className="flex items-center gap-2 text-gray-900">
               <Calendar className="w-4 h-4 text-gray-800" strokeWidth={1.5} />
-              <span className="text-[12px] font-semibold uppercase tracking-[0.15em]">Đặt lịch tư vấn & thử đồ</span>
+              <span className="text-[16px] font-semibold uppercase tracking-[0.15em]">Đặt lịch tư vấn & thử đồ</span>
             </div>
-            <span className="text-[11px] text-gray-500 uppercase tracking-wider">Miễn phí</span>
+            <span className="text-[15px] text-gray-500 uppercase tracking-wider">Miễn phí</span>
           </div>
-          <p className="text-[13px] text-gray-600 leading-relaxed mb-3">
+          <p className="text-[17px] text-gray-600 leading-relaxed mb-3">
             Trải nghiệm dịch vụ đo dáng và tư vấn phong cách riêng từ chuyên viên Barishidi Paris tại Showroom.
           </p>
           <Link 
             href="/dich-vu#dat-lich-tu-van" 
-            className="inline-flex items-center gap-2 text-[12px] font-medium uppercase tracking-widest text-black hover:text-gray-600 transition-colors group"
+            className="inline-flex items-center gap-2 text-[16px] font-medium uppercase tracking-widest text-black hover:text-gray-600 transition-colors group"
           >
             <span className="border-b border-black group-hover:border-gray-600 pb-0.5 transition-colors">
               Đặt lịch hẹn ngay
@@ -176,11 +176,11 @@ export function ProductInfo({ product, title, price, description }: ProductInfoP
 
         {/* Footer Actions */}
         <div className="flex flex-wrap items-center justify-start gap-6 pt-4 border-t border-gray-200">
-          <Link href="/dich-vu#dat-lich-tu-van" className="flex items-center gap-2 text-[12px] font-medium uppercase tracking-widest group">
+          <Link href="/dich-vu#dat-lich-tu-van" className="flex items-center gap-2 text-[16px] font-medium uppercase tracking-widest group">
             <MapPinIcon className="w-4 h-4 text-gray-600 group-hover:text-black transition-colors" />
             <span className="border-b border-gray-900 pb-0.5 group-hover:border-transparent transition-colors text-gray-600 group-hover:text-black">Đặt lịch tư vấn</span>
           </Link>
-          <Link href="/dich-vu" className="flex items-center gap-2 text-[12px] font-medium uppercase tracking-widest group">
+          <Link href="/dich-vu" className="flex items-center gap-2 text-[16px] font-medium uppercase tracking-widest group">
             <MailIcon className="w-4 h-4 text-gray-600 group-hover:text-black transition-colors" />
             <span className="border-b border-gray-900 pb-0.5 group-hover:border-transparent transition-colors text-gray-600 group-hover:text-black">Bạn cần hỗ trợ?</span>
           </Link>

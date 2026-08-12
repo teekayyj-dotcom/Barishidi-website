@@ -35,13 +35,13 @@ export async function HeroSection() {
       {/* Hero Content (Scrolling Layer) */}
       <div className="relative z-10 -mt-[100vh] w-full h-screen flex flex-col items-start justify-end pb-16 md:pb-24 px-4 md:px-8 lg:px-12 text-left text-white pointer-events-none">
         <div className="pointer-events-auto">
-          <h1 className="font-serif text-xl md:text-3xl lg:text-4xl font-normal tracking-normal mb-4">
+          <h1 className="font-serif text-6xl md:text-6xl lg:text-6xl font-normal tracking-normal mb-4">
             {title}
           </h1>
           <Link
             href={href}
             id="hero-cta"
-            className="berluti-link text-white font-serif text-[18px] md:text-[22px] border-b border-white/80 hover:border-white pb-1 no-underline transition-all duration-300 inline-block w-fit"
+            className="berluti-link text-white font-serif text-[22px] md:text-[26px] border-b border-white/80 hover:border-white pb-1 no-underline transition-all duration-300 inline-block w-fit"
           >
             Khám phá ngay
           </Link>
