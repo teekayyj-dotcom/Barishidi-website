@@ -104,7 +104,7 @@ export function MobileMenu({ isOpen, onClose, mainMenu }: MobileMenuProps) {
       >
         {/* Close Button */}
         <div className="flex items-center justify-between h-[60px] px-6">
-          <span className="font-serif text-lg tracking-[0.2em] uppercase font-light">
+          <span className="font-serif text-6xl tracking-[0.2em] uppercase font-light">
             Menu
           </span>
           <button
@@ -130,7 +130,7 @@ export function MobileMenu({ isOpen, onClose, mainMenu }: MobileMenuProps) {
                     onClick={() => toggleExpand(index)}
                     className="flex items-center justify-between w-full px-6 py-3.5 text-left text-[#fffaf2]"
                   >
-                    <span className="text-[13px] tracking-[0.12em] uppercase font-normal">
+                    <span className="text-[17px] tracking-[0.12em] uppercase font-normal">
                       {category.title}
                     </span>
                     <ChevronDownIcon
@@ -152,7 +152,7 @@ export function MobileMenu({ isOpen, onClose, mainMenu }: MobileMenuProps) {
                       <li key={sub.title}>
                         <Link
                           href={sub.href}
-                          className="block px-10 py-2.5 text-[12px] tracking-[0.08em] text-[#a3a3a3] hover:text-white transition-colors"
+                          className="block px-10 py-2.5 text-[16px] tracking-[0.08em] text-[#a3a3a3] hover:text-white transition-colors"
                           onClick={onClose}
                         >
                           {sub.title}
@@ -164,7 +164,7 @@ export function MobileMenu({ isOpen, onClose, mainMenu }: MobileMenuProps) {
               ) : (
                 <Link
                   href={category.href}
-                  className="block px-6 py-3.5 text-[13px] tracking-[0.12em] uppercase font-normal hover:opacity-60 transition-opacity text-[#fffaf2]"
+                  className="block px-6 py-3.5 text-[17px] tracking-[0.12em] uppercase font-normal hover:opacity-60 transition-opacity text-[#fffaf2]"
                   onClick={onClose}
                 >
                   {category.title}
@@ -180,25 +180,25 @@ export function MobileMenu({ isOpen, onClose, mainMenu }: MobileMenuProps) {
         <div className="px-6 py-6 space-y-4">
           <Link
             href="#"
-            className="block text-[12px] tracking-[0.1em] uppercase text-[#a3a3a3] hover:text-white transition-colors"
+            className="block text-[16px] tracking-[0.1em] uppercase text-[#a3a3a3] hover:text-white transition-colors"
           >
             Sign in / Register
           </Link>
           <Link
             href="#"
-            className="block text-[12px] tracking-[0.1em] uppercase text-[#a3a3a3] hover:text-white transition-colors"
+            className="block text-[16px] tracking-[0.1em] uppercase text-[#a3a3a3] hover:text-white transition-colors"
           >
             Wish List (0)
           </Link>
           <Link
             href="#"
-            className="block text-[12px] tracking-[0.1em] uppercase text-[#a3a3a3] hover:text-white transition-colors"
+            className="block text-[16px] tracking-[0.1em] uppercase text-[#a3a3a3] hover:text-white transition-colors"
           >
             Contact Us
           </Link>
           <Link
             href="#"
-            className="block text-[12px] tracking-[0.1em] uppercase text-[#a3a3a3] hover:text-white transition-colors"
+            className="block text-[16px] tracking-[0.1em] uppercase text-[#a3a3a3] hover:text-white transition-colors"
           >
             Find a Store
           </Link>

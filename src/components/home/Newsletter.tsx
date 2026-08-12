@@ -19,10 +19,10 @@ export function Newsletter() {
       className="bg-[#1a1a1a] text-white berluti-section-spacing"
     >
       <div className="max-w-2xl mx-auto text-center px-6">
-        <h2 className="font-serif text-2xl md:text-3xl lg:text-4xl font-light tracking-[0.03em] mb-4">
+        <h2 className="font-serif text-6xl md:text-6xl lg:text-6xl font-light tracking-[0.03em] mb-4">
           Barishidi News
         </h2>
-        <p className="text-[13px] md:text-[14px] leading-[1.8] text-white/70 mb-10 max-w-lg mx-auto">
+        <p className="text-[17px] md:text-[18px] leading-[1.8] text-white/70 mb-10 max-w-lg mx-auto">
           Let&apos;s keep in touch. Be the first to discover Barishidi&apos;s
           exclusive collections, our new products and hear about our private
           events.
@@ -37,7 +37,7 @@ export function Newsletter() {
             onChange={(e) => setEmail(e.target.value)}
             placeholder="Your email address"
             required
-            className="w-full bg-transparent border-b border-white/30 focus:border-white pb-3 pt-1 text-[14px] tracking-[0.05em] outline-none placeholder:text-white/40 transition-colors pr-10"
+            className="w-full bg-transparent border-b border-white/30 focus:border-white pb-3 pt-1 text-[18px] tracking-[0.05em] outline-none placeholder:text-white/40 transition-colors pr-10"
           />
           <button
             type="submit"
@@ -49,7 +49,7 @@ export function Newsletter() {
           </button>
         </form>
 
-        <p className="text-[11px] text-white/40 tracking-[0.05em]">
+        <p className="text-[15px] text-white/40 tracking-[0.05em]">
           By subscribing, you agree to our{" "}
           <Link
             href="#"

@@ -117,10 +117,10 @@ export function SizeDrawer({
         {/* Header Bar */}
         <div className="flex items-center justify-between px-8 py-6 border-b border-gray-100">
           <div>
-            <span className="text-[11px] font-semibold uppercase tracking-[0.25em] text-gray-500">
+            <span className="text-[15px] font-semibold uppercase tracking-[0.25em] text-gray-500">
               Barishidi Paris
             </span>
-            <h2 className="text-[17px] font-serif font-medium text-gray-900 tracking-wide mt-0.5">
+            <h2 className="text-[21px] font-serif font-medium text-gray-900 tracking-wide mt-0.5">
               Chọn kích cỡ
             </h2>
           </div>
@@ -146,14 +146,14 @@ export function SizeDrawer({
             />
           </div>
           <div className="flex-1 min-w-0">
-            <h3 className="font-serif text-[14px] text-gray-900 font-medium truncate">
+            <h3 className="font-serif text-[18px] text-gray-900 font-medium truncate">
               {product.name}
             </h3>
-            <p className="text-[13px] text-gray-600 font-medium mt-1">
+            <p className="text-[17px] text-gray-600 font-medium mt-1">
               {product.price}
             </p>
             {selectedSize && (
-              <p className="text-[12px] text-gray-900 font-semibold mt-1">
+              <p className="text-[16px] text-gray-900 font-semibold mt-1">
                 Đang chọn: <span className="text-black uppercase tracking-wider">{selectedSize}</span>
               </p>
             )}
@@ -164,10 +164,10 @@ export function SizeDrawer({
         <div className="px-8 py-8 flex-1 overflow-y-auto custom-scrollbar flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-5">
-              <span className="text-[12px] font-medium uppercase tracking-[0.2em] text-gray-900">
+              <span className="text-[16px] font-medium uppercase tracking-[0.2em] text-gray-900">
                 Kích cỡ khả dụng
               </span>
-              <div className="flex items-center gap-1.5 text-[12px] text-gray-500">
+              <div className="flex items-center gap-1.5 text-[16px] text-gray-500">
                 <RulerIcon className="w-3.5 h-3.5" />
                 <span>Bảng quy chuẩn chuẩn quốc tế</span>
               </div>
@@ -183,7 +183,7 @@ export function SizeDrawer({
                       type="button"
                       onClick={() => handleSelect(size)}
                       className={cn(
-                        "h-16 relative flex flex-col items-center justify-center rounded-none border text-[14px] font-medium transition-all duration-200",
+                        "h-16 relative flex flex-col items-center justify-center rounded-none border text-[18px] font-medium transition-all duration-200",
                         isSelected
                           ? "bg-black text-white border-black shadow-sm ring-1 ring-black"
                           : "bg-white text-gray-900 border-gray-300 hover:border-black hover:bg-gray-50"
@@ -199,17 +199,17 @@ export function SizeDrawer({
               </div>
             ) : (
               <div className="py-12 px-6 text-center border border-dashed border-gray-200 bg-gray-50/50">
-                <p className="font-serif text-[14px] text-gray-700 mb-2">
+                <p className="font-serif text-[18px] text-gray-700 mb-2">
                   Sản phẩm này có kích thước tiêu chuẩn (Free size)
                 </p>
-                <p className="text-[12px] text-gray-500 mb-6">
+                <p className="text-[16px] text-gray-500 mb-6">
                   Quý khách có thể lựa chọn Free size để tiếp tục đặt hàng.
                 </p>
                 <button
                   type="button"
                   onClick={() => handleSelect('Free size')}
                   className={cn(
-                    "px-6 py-3 border text-[13px] font-medium uppercase tracking-widest transition-colors",
+                    "px-6 py-3 border text-[17px] font-medium uppercase tracking-widest transition-colors",
                     selectedSize === 'Free size'
                       ? "bg-black text-white border-black"
                       : "bg-white text-gray-900 border-gray-300 hover:border-black"
@@ -222,13 +222,13 @@ export function SizeDrawer({
 
             {/* Note & Consultation */}
             <div className="mt-8 p-4 bg-[#faf9f6] border border-gray-200 rounded-none space-y-3">
-              <p className="text-[12px] text-gray-600 leading-relaxed">
+              <p className="text-[16px] text-gray-600 leading-relaxed">
                 * Chưa chắc chắn về kích cỡ phù hợp hoặc muốn trải nghiệm thử đồ trực tiếp?
               </p>
               <Link
                 href="/dich-vu#dat-lich-tu-van"
                 onClick={onClose}
-                className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-widest text-black hover:text-gray-600 transition-colors group"
+                className="inline-flex items-center gap-2 text-[16px] font-semibold uppercase tracking-widest text-black hover:text-gray-600 transition-colors group"
               >
                 <span className="border-b border-black group-hover:border-gray-600 pb-0.5 transition-colors">
                   Đặt lịch tư vấn & đo dáng tại Showroom
@@ -245,7 +245,7 @@ export function SizeDrawer({
               onClick={handleConfirm}
               disabled={!selectedSize && sizes.length > 0}
               className={cn(
-                "w-full h-14 text-white uppercase tracking-[0.2em] font-medium text-[13px] transition-all flex items-center justify-center gap-2",
+                "w-full h-14 text-white uppercase tracking-[0.2em] font-medium text-[17px] transition-all flex items-center justify-center gap-2",
                 selectedSize || sizes.length === 0
                   ? "bg-black hover:bg-[#101826] cursor-pointer"
                   : "bg-gray-300 text-gray-500 cursor-not-allowed"
