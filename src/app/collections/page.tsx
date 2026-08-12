@@ -12,10 +12,10 @@ export default async function CollectionsPage() {
       <div className="max-w-[1600px] mx-auto w-full px-6 md:px-12 lg:px-20">
         {/* Page Header */}
         <div className="text-center py-12 md:py-20 border-b border-[#e5e5e5]">
-          <h1 className="text-6xl md:text-6xl font-serif text-gray-900 tracking-wide mb-4">
+          <h1 className="text-4xl md:text-5xl font-serif text-gray-900 tracking-wide mb-4">
             {"Tất Cả Sản Phẩm".normalize('NFC')}
           </h1>
-          <p className="text-gray-500 uppercase tracking-widest text-6xl">
+          <p className="text-gray-500 uppercase tracking-widest text-sm">
             Ready To Wear Collection
           </p>
         </div>

@@ -79,7 +79,7 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
       {/* Related Products Section */}
       <section className="py-20 bg-background mt-10">
         <div className="text-center mb-12">
-          <h2 className="text-6xl font-serif text-gray-900 tracking-wide uppercase">CÓ THỂ BẠN SẼ THÍCH</h2>
+          <h2 className="text-2xl font-serif text-gray-900 tracking-wide uppercase">CÓ THỂ BẠN SẼ THÍCH</h2>
           <div className="w-12 h-[1px] bg-gray-300 mx-auto mt-6"></div>
         </div>
         {relatedProducts.length > 0 && <ProductCarousel products={relatedProducts} hideDescription={true} />}

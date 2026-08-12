@@ -18,13 +18,13 @@ export default async function StyleGuideCategoriesPage() {
         
         {/* Page Header */}
         <div className="text-center mb-16 md:mb-24">
-          <span className="text-[15px] uppercase tracking-[0.25em] text-[#888] font-medium mb-3 block">
+          <span className="text-[11px] uppercase tracking-[0.25em] text-[#888] font-medium mb-3 block">
             Barishidi Style Guide
           </span>
-          <h1 className="font-serif text-6xl md:text-6xl lg:text-6xl text-gray-900 leading-[1.2] mb-6">
+          <h1 className="font-serif text-3xl md:text-5xl lg:text-6xl text-gray-900 leading-[1.2] mb-6">
             Cẩm nang phối đồ
           </h1>
-          <p className="max-w-2xl mx-auto text-[19px] md:text-6xl text-gray-600 leading-relaxed">
+          <p className="max-w-2xl mx-auto text-[15px] md:text-base text-gray-600 leading-relaxed">
             Khám phá các chủ đề phong cách thời trang nam đẳng cấp, được tuyển chọn kỹ lưỡng bởi các chuyên gia phong cách của Barishidi Paris.
           </p>
         </div>
@@ -50,10 +50,10 @@ export default async function StyleGuideCategoriesPage() {
                   
                   {/* Text inside image */}
                   <div className="absolute inset-0 flex flex-col items-center justify-center text-center text-white p-6 z-10">
-                    <h3 className="font-serif text-6xl md:text-6xl mb-4 drop-shadow-md group-hover:scale-105 transition-transform duration-500">
+                    <h3 className="font-serif text-2xl md:text-3xl mb-4 drop-shadow-md group-hover:scale-105 transition-transform duration-500">
                       {category.name}
                     </h3>
-                    <span className="text-[15px] uppercase tracking-[0.15em] border-b border-transparent group-hover:border-white pb-1 transition-all duration-500 opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0">
+                    <span className="text-[11px] uppercase tracking-[0.15em] border-b border-transparent group-hover:border-white pb-1 transition-all duration-500 opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0">
                       Khám phá ngay
                     </span>
                   </div>
@@ -71,10 +71,10 @@ export default async function StyleGuideCategoriesPage() {
             />
             <div className="absolute inset-0 bg-black/30"></div>
             <div className="absolute inset-0 flex flex-col items-center justify-center text-center text-white p-6 z-10">
-              <h3 className="font-serif text-6xl md:text-6xl lg:text-6xl mb-4 drop-shadow-md">
+              <h3 className="font-serif text-2xl md:text-3xl lg:text-4xl mb-4 drop-shadow-md">
                 Bộ sưu tập sắp ra mắt
               </h3>
-              <p className="text-6xl md:text-6xl text-gray-200 max-w-lg">
+              <p className="text-sm md:text-base text-gray-200 max-w-lg">
                 Các chuyên gia thời trang của chúng tôi đang chuẩn bị những phong cách mới nhất. Xin vui lòng quay lại sau!
               </p>
             </div>

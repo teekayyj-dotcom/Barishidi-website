@@ -17,7 +17,7 @@ function AccordionItem({ title, children, defaultOpen = false }: AccordionItemPr
     <div className="border-b border-[#e5e5e5] py-6">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex w-full items-center justify-between text-left text-[17px] font-medium uppercase tracking-widest"
+        className="flex w-full items-center justify-between text-left text-[13px] font-medium uppercase tracking-widest"
       >
         {title}
         <span className="ml-4 flex-shrink-0 text-gray-500">
@@ -30,7 +30,7 @@ function AccordionItem({ title, children, defaultOpen = false }: AccordionItemPr
           isOpen ? "max-h-[800px] opacity-100 mt-6" : "max-h-0 opacity-0"
         )}
       >
-        <div className="text-[18px] text-gray-600 leading-relaxed pb-4">
+        <div className="text-[14px] text-gray-600 leading-relaxed pb-4">
           {children}
         </div>
       </div>

@@ -146,7 +146,7 @@ export function SearchBar({ isOpen, onClose, initialFeaturedProducts = [], initi
               }}
               onKeyDown={handleKeyDown}
               placeholder="Enter Keyword or Item No."
-              className="w-full h-12 text-[19px] font-serif tracking-wide text-slate-900 bg-transparent border-b border-slate-900 outline-none placeholder:text-slate-500 pb-2 pr-10"
+              className="w-full h-12 text-[15px] font-serif tracking-wide text-slate-900 bg-transparent border-b border-slate-900 outline-none placeholder:text-slate-500 pb-2 pr-10"
             />
             <button type="submit" className="absolute right-0 bottom-3 text-slate-900 hover:opacity-70 transition-opacity">
               {isLoading ? (
@@ -180,8 +180,8 @@ export function SearchBar({ isOpen, onClose, initialFeaturedProducts = [], initi
                           />
                         </div>
                         <div className="flex flex-col justify-center">
-                          <span className="font-serif text-[19px] text-slate-900 leading-snug">{product.name}</span>
-                          <span className="text-slate-500 text-[17px] mt-1">{product.material}</span>
+                          <span className="font-serif text-[15px] text-slate-900 leading-snug">{product.name}</span>
+                          <span className="text-slate-500 text-[13px] mt-1">{product.material}</span>
                           <span className="text-[14px] font-medium mt-2 text-slate-900">{product.price}</span>
                         </div>
                       </Link>
@@ -195,18 +195,18 @@ export function SearchBar({ isOpen, onClose, initialFeaturedProducts = [], initi
           ) : (
             // Default View
             <div className="flex flex-col animate-in fade-in duration-500">
-              <h3 className="font-serif text-slate-500 text-[20px] mb-5 tracking-wide">Suggestions</h3>
+              <h3 className="font-serif text-slate-500 text-[16px] mb-5 tracking-wide">Suggestions</h3>
               <ul className="flex flex-col gap-4 mb-14">
                 {suggestions.map(sug => (
                   <li key={sug.label}>
-                    <Link href={sug.href} onClick={onClose} className="font-serif text-slate-900 text-[19px] hover:text-slate-500 transition-colors">
+                    <Link href={sug.href} onClick={onClose} className="font-serif text-slate-900 text-[15px] hover:text-slate-500 transition-colors">
                       {sug.label}
                     </Link>
                   </li>
                 ))}
               </ul>
 
-              <h3 className="font-serif text-slate-900 text-[20px] mb-5 tracking-wide">You May Also Like</h3>
+              <h3 className="font-serif text-slate-900 text-[16px] mb-5 tracking-wide">You May Also Like</h3>
               <div className="grid grid-cols-2 gap-x-4 gap-y-8">
                 {featuredProducts.map((product) => (
                   <Link key={product.id} href={product.href} onClick={onClose} className="flex flex-col group cursor-pointer">
@@ -218,8 +218,8 @@ export function SearchBar({ isOpen, onClose, initialFeaturedProducts = [], initi
                         className="object-cover mix-blend-multiply group-hover:scale-105 transition-transform duration-700" 
                       />
                     </div>
-                    <span className="font-serif text-[18px] font-medium text-slate-900 leading-snug line-clamp-2">{product.name}</span>
-                    <span className="text-slate-500 text-[17px] mt-1 line-clamp-1">{product.material}</span>
+                    <span className="font-serif text-[14px] font-medium text-slate-900 leading-snug line-clamp-2">{product.name}</span>
+                    <span className="text-slate-500 text-[13px] mt-1 line-clamp-1">{product.material}</span>
                     <span className="text-[13px] font-medium mt-2 text-slate-900" dangerouslySetInnerHTML={{ __html: product.price }}></span>
                   </Link>
                 ))}
