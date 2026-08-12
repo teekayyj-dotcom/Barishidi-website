@@ -83,23 +83,6 @@ export function ServicesSection({ services }: ServicesSectionProps) {
         ))}
       </div>
 
-      {/* Style Advisors CTA */}
-      <div className="bg-white text-[#171717] py-20 md:py-28 px-6">
-        <div className="max-w-2xl mx-auto text-center">
-          <h2 className="font-serif text-2xl md:text-3xl lg:text-[34px] font-light tracking-[0.03em] mb-6 leading-tight">
-            Gặp gỡ chuyên gia phong cách
-          </h2>
-          <p className="text-[14px] md:text-[15px] leading-[1.9] text-[#6F6A64] mb-10">
-            Chúng tôi sẵn sàng hỗ trợ bạn với những gợi ý phối đồ và cảm hứng được cá nhân hóa riêng cho bạn. Đặt lịch hẹn tại cửa hàng hoặc qua cuộc gọi video để nhận tư vấn phong cách dựa trên sở thích và phong cách riêng của bạn.
-          </p>
-          <Link
-            href="/dich-vu"
-            className="inline-block bg-[#171717] text-white text-[12px] tracking-[0.15em] uppercase font-medium px-10 py-4 hover:bg-[#333] transition-colors duration-300"
-          >
-            Đặt lịch tư vấn
-          </Link>
-        </div>
-      </div>
     </section>
   );
 }
