@@ -37,9 +37,9 @@ const SERVICES: ServiceCard[] = [
   },
   {
     icon: <MapPinIcon className="w-6 h-6" />,
-    title: "Hệ thống cửa hàng",
+    title: "Hệ thống showroom",
     description:
-      "Trải nghiệm sự đẳng cấp của Barishidi trực tiếp tại không gian sang trọng. Đặt lịch tư vấn và đo dáng tại showroom gần nhất.",
+      "Trải nghiệm sự đẳng cấp của Barishidi Paris trực tiếp tại không gian sang trọng. Đặt lịch tư vấn và đo dáng tại showroom gần nhất",
     href: "/dich-vu#dat-lich-tu-van",
     linkText: "ĐẶT LỊCH & GHÉ THĂM",
   },
