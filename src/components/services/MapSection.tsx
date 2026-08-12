@@ -29,24 +29,16 @@ export function MapSection({ showrooms = [] }: MapSectionProps) {
         
         {/* Left Column: Map */}
         <div className="order-2 lg:order-1 lg:col-span-7 relative h-[500px] lg:h-[600px] bg-[#f8f8f8] flex items-center justify-center overflow-hidden">
-           {selectedShowroom.imageUrl ? (
-             <img 
-               src={selectedShowroom.imageUrl} 
-               alt={selectedShowroom.name}
-               className="absolute inset-0 w-full h-full object-cover"
-             />
-           ) : (
-             <iframe 
-               src={getMapUrl(selectedShowroom.address)}
-               width="100%" 
-               height="100%" 
-               style={{ border: 0 }} 
-               allowFullScreen 
-               loading="lazy" 
-               referrerPolicy="no-referrer-when-downgrade"
-               className="absolute inset-0"
-             ></iframe>
-           )}
+           <iframe 
+             src={getMapUrl(selectedShowroom.address)}
+             width="100%" 
+             height="100%" 
+             style={{ border: 0 }} 
+             allowFullScreen 
+             loading="lazy" 
+             referrerPolicy="no-referrer-when-downgrade"
+             className="absolute inset-0"
+           ></iframe>
 
            {/* Floating Info Card */}
            <div className="absolute bottom-6 left-6 right-6 md:right-auto md:w-fit md:min-w-[400px] md:max-w-[500px] bg-white p-8 shadow-2xl z-10 flex flex-col">
@@ -176,6 +168,58 @@ export function MapSection({ showrooms = [] }: MapSectionProps) {
           </form>
         </div>
       </div>
+
+      {/* New 2-column section for Store Info and Image */}
+      {selectedShowroom && (
+        <div className="mt-20 lg:mt-32 border-t border-gray-200 pt-16">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-24 items-center">
+            {/* Column 1: Store Info */}
+            <div className="flex flex-col">
+              <span className="text-[15px] uppercase tracking-[0.2em] text-gray-500 mb-6 block">
+                / Thông tin cửa hàng /
+              </span>
+              <h3 className="text-3xl md:text-4xl lg:text-[44px] font-serif text-gray-900 leading-tight mb-8">
+                {selectedShowroom.name}
+              </h3>
+              
+              <div className="space-y-6 text-gray-600">
+                <div>
+                  <h4 className="text-[14px] uppercase tracking-[0.1em] font-medium text-gray-900 mb-2">
+                    Địa chỉ
+                  </h4>
+                  <p className="text-[19px] leading-relaxed">
+                    {selectedShowroom.address}
+                  </p>
+                </div>
+                
+                <div>
+                  <h4 className="text-[14px] uppercase tracking-[0.1em] font-medium text-gray-900 mb-2">
+                    Số điện thoại
+                  </h4>
+                  <p className="text-[20px] font-bold text-gray-900">
+                    {selectedShowroom.phoneNumber}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Column 2: Store Image */}
+            <div className="relative aspect-[4/3] w-full bg-[#f8f8f8] overflow-hidden">
+              {selectedShowroom.imageUrl ? (
+                <img 
+                  src={selectedShowroom.imageUrl} 
+                  alt={selectedShowroom.name}
+                  className="absolute inset-0 w-full h-full object-cover"
+                />
+              ) : (
+                <div className="absolute inset-0 flex items-center justify-center text-gray-400 text-[18px]">
+                  Chưa có ảnh cửa hàng
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
