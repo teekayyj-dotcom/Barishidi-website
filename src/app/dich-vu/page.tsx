@@ -29,10 +29,10 @@ export default async function ServicesPage() {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
         <div className="absolute inset-0 flex flex-col items-start justify-end pb-16 md:pb-24 px-6 md:px-12 lg:px-20 text-left text-white">
-          <h1 className="font-serif text-6xl md:text-6xl lg:text-6xl font-normal tracking-normal mb-6">
+          <h1 className="font-serif text-3xl md:text-4xl lg:text-5xl font-normal tracking-normal mb-6">
             Dịch Vụ Khách Hàng
           </h1>
-          <p className="max-w-2xl leading-relaxed text-white/90 text-[19px] md:text-6xl">
+          <p className="max-w-2xl leading-relaxed text-white/90 text-[15px] md:text-base">
             Trải nghiệm mua sắm đẳng cấp cùng Barishidi Paris với các dịch vụ chăm sóc khách hàng độc quyền. 
             Từ bảo dưỡng sản phẩm đến tư vấn phong cách cá nhân, chúng tôi cam kết mang đến sự hoàn hảo trong từng chi tiết.
           </p>
@@ -43,7 +43,7 @@ export default async function ServicesPage() {
       {services.length > 0 && (
         <section id="cac-dich-vu-doc-quyen" className="max-w-[1600px] mx-auto px-6 md:px-12 lg:px-20 py-20 lg:py-28 scroll-mt-[100px]">
           <div className="text-center mb-16">
-            <h2 className="font-serif text-6xl md:text-6xl text-primary font-normal tracking-wide mb-6">
+            <h2 className="font-serif text-3xl md:text-4xl text-primary font-normal tracking-wide mb-6">
               Các dịch vụ độc quyền
             </h2>
             <div className="w-12 h-px bg-primary/30 mx-auto"></div>
@@ -60,13 +60,13 @@ export default async function ServicesPage() {
                     className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
                 </div>
-                <h3 className="text-6xl font-serif text-primary mb-4 group-hover:text-primary/70 transition-colors">
+                <h3 className="text-2xl font-serif text-primary mb-4 group-hover:text-primary/70 transition-colors">
                   {service.title}
                 </h3>
-                <p className="text-[18px] leading-relaxed text-muted-foreground line-clamp-3 mb-8 px-2 md:px-4">
+                <p className="text-[14px] leading-relaxed text-muted-foreground line-clamp-3 mb-8 px-2 md:px-4">
                   {service.excerpt}
                 </p>
-                <span className="mt-auto text-[15px] uppercase tracking-[0.15em] font-medium text-primary border-b border-primary/30 pb-1 group-hover:border-primary transition-colors">
+                <span className="mt-auto text-[11px] uppercase tracking-[0.15em] font-medium text-primary border-b border-primary/30 pb-1 group-hover:border-primary transition-colors">
                   Khám phá thêm
                 </span>
               </Link>

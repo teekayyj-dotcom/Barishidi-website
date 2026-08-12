@@ -49,7 +49,7 @@ export function ProductCard({ product, className }: ProductCardProps) {
         />
         {/* Out of Stock Badge */}
         {product.stockStatus === 'OUT_OF_STOCK' && (
-          <div className="absolute top-3 left-3 bg-white/90 px-3 py-1.5 text-[14px] uppercase tracking-widest font-medium text-black z-10 border border-gray-100 shadow-sm">
+          <div className="absolute top-3 left-3 bg-white/90 px-3 py-1.5 text-[10px] uppercase tracking-widest font-medium text-black z-10 border border-gray-100 shadow-sm">
             Hết hàng
           </div>
         )}
@@ -91,7 +91,7 @@ export function ProductCard({ product, className }: ProductCardProps) {
             }}
             disabled={product.stockStatus === 'OUT_OF_STOCK'}
             className={cn(
-              "w-full text-white text-[15px] uppercase tracking-widest py-3 font-medium transition-colors shadow-lg",
+              "w-full text-white text-[11px] uppercase tracking-widest py-3 font-medium transition-colors shadow-lg",
               product.stockStatus === 'OUT_OF_STOCK'
                 ? "bg-gray-400 cursor-not-allowed text-gray-200"
                 : "bg-black hover:bg-[#101826]"
@@ -104,14 +104,14 @@ export function ProductCard({ product, className }: ProductCardProps) {
 
       {/* Product Info */}
       <div className="space-y-1.5 flex-1 flex flex-col justify-end">
-        <h3 className="text-[17px] font-medium tracking-[0.02em] leading-tight">
+        <h3 className="text-[13px] font-medium tracking-[0.02em] leading-tight">
           {product.name}
         </h3>
-        <p className="text-[15px] text-[#666] tracking-[0.05em]">
+        <p className="text-[11px] text-[#666] tracking-[0.05em]">
           {product.material}
         </p>
         <div className="flex items-center justify-between mt-1">
-          <p className="text-[17px] font-normal tracking-[0.02em]">
+          <p className="text-[13px] font-normal tracking-[0.02em]">
             {product.price}
           </p>
           
@@ -127,7 +127,7 @@ export function ProductCard({ product, className }: ProductCardProps) {
                 />
               ))}
               {product.colors.length > 3 && (
-                <span className="text-[14px] text-gray-400 ml-0.5">+{product.colors.length - 3}</span>
+                <span className="text-[10px] text-gray-400 ml-0.5">+{product.colors.length - 3}</span>
               )}
             </div>
           )}

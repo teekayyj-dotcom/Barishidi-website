@@ -24,11 +24,11 @@ export function DirectContactSection({ contactInfo }: DirectContactSectionProps)
   return (
     <section id="lien-he-truc-tiep" className="bg-white px-6 md:px-12 lg:px-20 py-24 md:py-32 border-t border-gray-200 scroll-mt-[100px]">
       <div className="max-w-[1200px] mx-auto text-center flex flex-col items-center">
-        <span className="text-[15px] uppercase tracking-[0.2em] text-gray-500 mb-6 block">/ Hỗ trợ /</span>
-        <h2 className="text-6xl md:text-6xl font-serif text-gray-900 leading-[1.3] mb-6">
+        <span className="text-[11px] uppercase tracking-[0.2em] text-gray-500 mb-6 block">/ Hỗ trợ /</span>
+        <h2 className="text-3xl md:text-4xl font-serif text-gray-900 leading-[1.3] mb-6">
           {title}
         </h2>
-        <p className="max-w-2xl text-[19px] text-gray-600 mb-16 leading-relaxed">
+        <p className="max-w-2xl text-[15px] text-gray-600 mb-16 leading-relaxed">
           {description}
         </p>
 
@@ -41,8 +41,8 @@ export function DirectContactSection({ contactInfo }: DirectContactSectionProps)
             <div className="w-12 h-12 bg-[#f8f8f8] group-hover:bg-gray-900 text-gray-900 group-hover:text-white rounded-full flex items-center justify-center mb-6 transition-colors duration-300">
               <Phone className="w-5 h-5" />
             </div>
-            <h3 className="text-[18px] uppercase tracking-[0.1em] font-medium text-gray-900 mb-3">Gọi điện thoại</h3>
-            <p className="text-[19px] font-bold text-gray-900">{phone.label}</p>
+            <h3 className="text-[14px] uppercase tracking-[0.1em] font-medium text-gray-900 mb-3">Gọi điện thoại</h3>
+            <p className="text-[15px] font-bold text-gray-900">{phone.label}</p>
           </Link>
 
           {/* Email Button */}
@@ -53,8 +53,8 @@ export function DirectContactSection({ contactInfo }: DirectContactSectionProps)
             <div className="w-12 h-12 bg-[#f8f8f8] group-hover:bg-gray-900 text-gray-900 group-hover:text-white rounded-full flex items-center justify-center mb-6 transition-colors duration-300">
               <Mail className="w-5 h-5" />
             </div>
-            <h3 className="text-[18px] uppercase tracking-[0.1em] font-medium text-gray-900 mb-3">Gửi Email</h3>
-            <p className="text-[19px] font-bold text-gray-900">{email.label}</p>
+            <h3 className="text-[14px] uppercase tracking-[0.1em] font-medium text-gray-900 mb-3">Gửi Email</h3>
+            <p className="text-[15px] font-bold text-gray-900">{email.label}</p>
           </Link>
 
           {/* Zalo Button */}
@@ -67,8 +67,8 @@ export function DirectContactSection({ contactInfo }: DirectContactSectionProps)
             <div className="w-12 h-12 bg-[#f8f8f8] group-hover:bg-gray-900 text-gray-900 group-hover:text-white rounded-full flex items-center justify-center mb-6 transition-colors duration-300">
               <MessageCircle className="w-5 h-5" />
             </div>
-            <h3 className="text-[18px] uppercase tracking-[0.1em] font-medium text-gray-900 mb-3">Nhắn tin Zalo</h3>
-            <p className="text-[19px] font-bold text-gray-900">{zalo.label}</p>
+            <h3 className="text-[14px] uppercase tracking-[0.1em] font-medium text-gray-900 mb-3">Nhắn tin Zalo</h3>
+            <p className="text-[15px] font-bold text-gray-900">{zalo.label}</p>
           </Link>
         </div>
       </div>

@@ -151,12 +151,12 @@ export function CollectionSlider({ collections }: CollectionSliderProps) {
           
           {/* Bottom Left Content */}
           <div className="absolute inset-0 flex flex-col items-start justify-end pb-16 md:pb-24 px-6 md:px-12 lg:px-20 text-white pointer-events-none z-30 max-w-[1600px] mx-auto">
-            <h2 className="slide-content font-serif text-6xl md:text-6xl lg:text-6xl font-normal tracking-normal mb-4">
+            <h2 className="slide-content font-serif text-xl md:text-3xl lg:text-4xl font-normal tracking-normal mb-4">
               {collection.title}
             </h2>
             <Link
               href={collection.href}
-              className="slide-content berluti-link text-white font-serif text-[22px] md:text-[26px] border-b border-white/80 hover:border-white pb-1 no-underline transition-all duration-300 inline-block w-fit pointer-events-auto"
+              className="slide-content berluti-link text-white font-serif text-[18px] md:text-[22px] border-b border-white/80 hover:border-white pb-1 no-underline transition-all duration-300 inline-block w-fit pointer-events-auto"
             >
               Khám phá thêm
             </Link>

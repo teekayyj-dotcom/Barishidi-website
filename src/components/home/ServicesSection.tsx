@@ -58,7 +58,7 @@ export function ServicesSection({ services }: ServicesSectionProps) {
   return (
     <section id="services-section" className="berluti-section-spacing bg-[#171717] text-secondary-foreground">
       <div className="text-center mb-12 md:mb-16 px-6">
-        <h2 className="font-serif text-6xl md:text-6xl lg:text-6xl font-light tracking-[0.03em]">
+        <h2 className="font-serif text-2xl md:text-3xl lg:text-4xl font-light tracking-[0.03em]">
           Dịch vụ Đặc quyền
         </h2>
       </div>
@@ -70,10 +70,10 @@ export function ServicesSection({ services }: ServicesSectionProps) {
             className="bg-[#171717] flex flex-col items-center text-center px-8 py-12 md:py-16"
           >
             <div className="mb-6 text-white">{service.icon}</div>
-            <h3 className="text-[16px] tracking-[0.15em] uppercase font-medium mb-4">
+            <h3 className="text-[12px] tracking-[0.15em] uppercase font-medium mb-4">
               {service.title}
             </h3>
-            <p className="text-[17px] leading-[1.8] text-secondary-foreground/70 mb-8 max-w-xs">
+            <p className="text-[13px] leading-[1.8] text-secondary-foreground/70 mb-8 max-w-xs">
               {service.description}
             </p>
             <Link href={service.href} className="berluti-link mt-auto text-accent hover:text-accent/80 border-accent/40">

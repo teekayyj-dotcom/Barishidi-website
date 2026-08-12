@@ -262,7 +262,7 @@ export function Header({ transparentOnTop = true, categories = [], posts = [], s
             >
               <HeartIcon className="w-5 h-5 md:w-[18px] md:h-[18px]" />
               {wishlistCount > 0 && (
-                <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[14px] w-4 h-4 flex items-center justify-center rounded-full">
+                <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full">
                   {wishlistCount}
                 </span>
               )}
@@ -276,7 +276,7 @@ export function Header({ transparentOnTop = true, categories = [], posts = [], s
             >
               <ShoppingBagIcon className="w-5 h-5 md:w-[18px] md:h-[18px]" />
               {cartCount > 0 && (
-                <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[14px] w-4 h-4 flex items-center justify-center rounded-full">
+                <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full">
                   {cartCount}
                 </span>
               )}
@@ -297,7 +297,7 @@ export function Header({ transparentOnTop = true, categories = [], posts = [], s
               onMouseLeave={handleMouseLeave}
               onClick={() => setHoveredMenu(null)}
               className={cn(
-                "text-[17px] tracking-widest font-sans transition-colors duration-700 hover:duration-150 pb-3 border-b-2",
+                "text-[13px] tracking-widest font-sans transition-colors duration-700 hover:duration-150 pb-3 border-b-2",
                 isTransparent
                   ? (hoveredMenu as any)?.label === link.label
                     ? "text-white border-white"

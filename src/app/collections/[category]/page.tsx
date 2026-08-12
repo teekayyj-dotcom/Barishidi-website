@@ -67,11 +67,11 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
         
         {/* Banner Content */}
         <div className="absolute inset-0 flex flex-col items-start justify-end pb-16 md:pb-24 px-4 md:px-8 lg:px-12 text-left text-white">
-          <h1 className="text-6xl md:text-6xl lg:text-6xl font-serif capitalize tracking-wide text-white drop-shadow-md mb-4">
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif capitalize tracking-wide text-white drop-shadow-md mb-4">
             {catName}
           </h1>
           {catDesc && (
-            <p className="text-white/90 text-6xl md:text-6xl leading-relaxed drop-shadow max-w-[600px]">
+            <p className="text-white/90 text-sm md:text-base leading-relaxed drop-shadow max-w-[600px]">
               {catDesc}
             </p>
           )}
