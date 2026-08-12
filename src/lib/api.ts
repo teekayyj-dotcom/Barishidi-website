@@ -1340,6 +1340,7 @@ export interface StoreLocation {
   name: string;
   address: string;
   phoneNumber: string;
+  imageUrl?: string;
 }
 
 export async function getPostBySlug(slug: string): Promise<PostDetail | null> {
@@ -1373,6 +1374,11 @@ const GET_SHOWROOMS_QUERY = `
     showrooms(first: 100) {
       nodes {
         title
+        featuredImage {
+          node {
+            sourceUrl
+          }
+        }
         showroomInfo {
           listStore
           phoneNumber
@@ -1391,6 +1397,7 @@ export async function getShowrooms(): Promise<StoreLocation[]> {
     name: node.title,
     address: node.showroomInfo?.listStore || "",
     phoneNumber: node.showroomInfo?.phoneNumber || "",
+    imageUrl: node.featuredImage?.node?.sourceUrl || "",
   }));
 }
 

@@ -29,16 +29,24 @@ export function MapSection({ showrooms = [] }: MapSectionProps) {
         
         {/* Left Column: Map */}
         <div className="order-2 lg:order-1 lg:col-span-7 relative h-[500px] lg:h-[600px] bg-[#f8f8f8] flex items-center justify-center overflow-hidden">
-           <iframe 
-             src={getMapUrl(selectedShowroom.address)}
-             width="100%" 
-             height="100%" 
-             style={{ border: 0 }} 
-             allowFullScreen 
-             loading="lazy" 
-             referrerPolicy="no-referrer-when-downgrade"
-             className="absolute inset-0"
-           ></iframe>
+           {selectedShowroom.imageUrl ? (
+             <img 
+               src={selectedShowroom.imageUrl} 
+               alt={selectedShowroom.name}
+               className="absolute inset-0 w-full h-full object-cover"
+             />
+           ) : (
+             <iframe 
+               src={getMapUrl(selectedShowroom.address)}
+               width="100%" 
+               height="100%" 
+               style={{ border: 0 }} 
+               allowFullScreen 
+               loading="lazy" 
+               referrerPolicy="no-referrer-when-downgrade"
+               className="absolute inset-0"
+             ></iframe>
+           )}
 
            {/* Floating Info Card */}
            <div className="absolute bottom-6 left-6 right-6 md:right-auto md:w-fit md:min-w-[400px] md:max-w-[500px] bg-white p-8 shadow-2xl z-10 flex flex-col">
