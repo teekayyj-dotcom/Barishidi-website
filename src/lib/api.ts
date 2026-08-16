@@ -1378,7 +1378,7 @@ export async function getPostBySlug(slug: string): Promise<PostDetail | null> {
 // 7. Lấy danh sách Showroom (Cửa Hàng)
 const GET_SHOWROOMS_QUERY = `
   query GetShowrooms {
-    showrooms(first: 100) {
+    showrooms(first: 100, where: {orderby: {field: MENU_ORDER, order: ASC}}) {
       nodes {
         title
         featuredImage {
