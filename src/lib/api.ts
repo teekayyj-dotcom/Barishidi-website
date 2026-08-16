@@ -1609,10 +1609,6 @@ export async function getPageBySlug(slug: string) {
       page(id: $id, idType: URI) {
         title
         content
-        seo {
-          title
-          metaDesc
-        }
       }
     }
   `;
