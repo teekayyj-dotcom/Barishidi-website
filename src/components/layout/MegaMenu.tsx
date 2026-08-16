@@ -204,12 +204,12 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
           
           {/* Column 1 */}
           <div>
-            <h3 className="text-[11px] font-sans tracking-[0.15em] text-[var(--barishidi-text-tertiary)] uppercase mb-6">
+            <h3 className="text-[11px] font-sans tracking-[0.15em] text-white/70 uppercase mb-6">
               Khám phá theo danh mục
             </h3>
             <ul className="space-y-4">
               <li onMouseEnter={() => setHoveredSubSlug(null)}>
-                <Link href={hoveredSlug === 'san-pham-moi' ? '/collections' : `/collections/${hoveredSlug}`} className="uppercase text-[14px] font-sans text-[var(--barishidi-text-secondary)] hover:text-[var(--barishidi-header-fg)] transition-colors">
+                <Link href={hoveredSlug === 'san-pham-moi' ? '/collections' : `/collections/${hoveredSlug}`} className="inline-block uppercase text-[14px] font-sans text-white hover:scale-105 transition-transform duration-300">
                   Xem tất cả
                 </Link>
               </li>
@@ -218,7 +218,7 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
                   key={category.id}
                   onMouseEnter={() => setHoveredSubSlug(category.slug)}
                 >
-                  <Link href={`/collections/${category.slug}`} className="uppercase text-[14px] font-sans text-[var(--barishidi-text-secondary)] hover:text-[var(--barishidi-header-fg)] transition-colors">
+                  <Link href={`/collections/${category.slug}`} className="inline-block uppercase text-[14px] font-sans text-white hover:scale-105 transition-transform duration-300">
                     {category.name}
                   </Link>
                 </li>
@@ -228,7 +228,7 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
   
           {/* Column 2 */}
           <div className="min-h-[400px]">
-            <h3 className="text-[11px] font-sans tracking-[0.15em] text-[var(--barishidi-text-tertiary)] uppercase mb-6">
+            <h3 className="text-[11px] font-sans tracking-[0.15em] text-white/70 uppercase mb-6">
               Sản phẩm mới nhất
             </h3>
             <div className="space-y-6">
@@ -242,10 +242,10 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
                     />
                   </div>
                   <div className="flex flex-col justify-center">
-                    <span className="uppercase text-[14px] font-sans text-[var(--barishidi-header-fg)] mb-2 line-clamp-2">
+                    <span className="uppercase text-[14px] font-sans text-white group-hover:scale-105 transition-transform duration-300 inline-block mb-2 line-clamp-2">
                       {product.name}
                     </span>
-                    <span className="text-[11px] font-sans text-[var(--barishidi-text-secondary)] uppercase tracking-wider border-b border-[#e5e5e5] group-hover:border-[var(--barishidi-header-fg)] group-hover:text-[var(--barishidi-header-fg)] transition-all inline-block w-fit pb-0.5">
+                    <span className="text-[11px] font-sans text-white uppercase tracking-wider border-b border-[#e5e5e5] group-hover:border-white group-hover:scale-105 transition-all inline-block w-fit pb-0.5 origin-left">
                       Khám phá thêm
                     </span>
                   </div>
