@@ -1583,3 +1583,45 @@ export async function getHomeVideo(): Promise<string | null> {
     return null;
   }
 }
+
+export async function getAllPageSlugs(): Promise<string[]> {
+  const query = `
+    query GetAllPageSlugs {
+      pages(first: 100) {
+        nodes {
+          slug
+        }
+      }
+    }
+  `;
+  try {
+    const data = await fetchGraphQL(query);
+    return data?.pages?.nodes?.map((node: any) => node.slug) || [];
+  } catch (error) {
+    console.error("Failed to fetch all page slugs", error);
+    return [];
+  }
+}
+
+export async function getPageBySlug(slug: string) {
+  const query = `
+    query GetPageBySlug($id: ID!) {
+      page(id: $id, idType: URI) {
+        title
+        content
+        seo {
+          title
+          metaDesc
+        }
+      }
+    }
+  `;
+  try {
+    const data = await fetchGraphQL(query, { id: slug });
+    return data?.page || null;
+  } catch (error) {
+    console.error("Failed to fetch page by slug", error);
+    return null;
+  }
+}
+
