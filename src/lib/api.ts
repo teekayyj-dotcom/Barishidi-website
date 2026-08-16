@@ -414,6 +414,13 @@ export async function getHeaderMenu() {
     tree.push({ label: 'Khám phá', href: '/kham-pha', slug: 'kham-pha', subcategories: [] });
   }
 
+  // Move "Showroom" to the far right
+  const showroomIndex = tree.findIndex(item => item.slug === 'showroom' || item.label.toLowerCase().includes('showroom'));
+  if (showroomIndex !== -1) {
+    const [showroomItem] = tree.splice(showroomIndex, 1);
+    tree.push(showroomItem);
+  }
+
   return tree;
 }
 

@@ -148,7 +148,7 @@ export function MobileMenu({ isOpen, onClose, mainMenu }: MobileMenuProps) {
                         : "max-h-0 opacity-0"
                     )}
                   >
-                    {category.subcategories.map((sub) => (
+                    {category.subcategories.map((sub: any) => (
                       <li key={sub.title}>
                         <Link
                           href={sub.href}
