@@ -67,6 +67,29 @@ const SOCIAL_LINKS = [
 
 export function Footer({ menus }: { menus?: any[] }) {
   const [expandedColumn, setExpandedColumn] = useState<number | null>(null);
+  const [email, setEmail] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [subscribeStatus, setSubscribeStatus] = useState<"idle" | "success" | "error">("idle");
+
+  const handleSubscribe = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email) return;
+    
+    setIsSubmitting(true);
+    setSubscribeStatus("idle");
+    
+    // Simulate API call
+    setTimeout(() => {
+      setIsSubmitting(false);
+      setSubscribeStatus("success");
+      setEmail("");
+      
+      // Reset success message after 3 seconds
+      setTimeout(() => {
+        setSubscribeStatus("idle");
+      }, 3000);
+    }, 1000);
+  };
 
   // Fallback to hardcoded columns if menus are missing
   const displayColumns = FOOTER_COLUMNS.map((defaultCol, index) => {
@@ -182,23 +205,37 @@ export function Footer({ menus }: { menus?: any[] }) {
               Cập nhật bộ sưu tập mới nhất, câu chuyện thương hiệu và ưu đãi độc quyền từ Barishidi Paris.
             </p>
             <form
-              onSubmit={(e) => { e.preventDefault(); }}
+              onSubmit={handleSubscribe}
               className="flex items-stretch gap-0"
             >
               <div className="relative flex-1">
                 <input
                   type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
                   placeholder="Nhập email của bạn"
-                  className="w-full h-[44px] bg-transparent border border-[#444] px-4 text-[12px] tracking-[0.04em] text-[#fffaf2] placeholder:text-[#666] focus:outline-none focus:border-[#a3a3a3] transition-colors duration-300"
+                  required
+                  disabled={isSubmitting}
+                  className="w-full h-[44px] bg-transparent border border-[#444] px-4 text-[12px] tracking-[0.04em] text-[#fffaf2] placeholder:text-[#666] focus:outline-none focus:border-[#a3a3a3] transition-colors duration-300 disabled:opacity-50"
                 />
               </div>
               <button
                 type="submit"
-                className="h-[44px] px-6 bg-white text-[#171717] text-[11px] tracking-[0.15em] uppercase font-medium hover:bg-[#e5e5e5] transition-colors duration-300 whitespace-nowrap"
+                disabled={isSubmitting}
+                className="h-[44px] px-6 bg-white text-[#171717] text-[11px] tracking-[0.15em] uppercase font-medium hover:bg-[#e5e5e5] transition-colors duration-300 whitespace-nowrap disabled:opacity-70 flex items-center justify-center min-w-[100px]"
               >
-                Đăng ký
+                {isSubmitting ? (
+                  <div className="w-4 h-4 border-2 border-[#171717] border-t-transparent rounded-full animate-spin"></div>
+                ) : (
+                  "Đăng ký"
+                )}
               </button>
             </form>
+            {subscribeStatus === "success" && (
+              <p className="text-green-400 text-[12px] mt-2 tracking-[0.02em]">
+                Cảm ơn bạn đã đăng ký nhận tin!
+              </p>
+            )}
           </div>
         </div>
 
@@ -254,6 +291,48 @@ export function Footer({ menus }: { menus?: any[] }) {
               </div>
             );
           })}
+        </div>
+
+        {/* ── Mobile Newsletter ── */}
+        <div className="md:hidden mb-10 pb-8 border-b border-[#fffaf2]/10">
+          <h4 className="text-[14px] font-serif tracking-[0.04em] text-[#fffaf2] mb-3">
+            Đăng ký nhận tin
+          </h4>
+          <p className="text-[12px] tracking-[0.02em] text-[#a3a3a3] mb-6 leading-relaxed">
+            Cập nhật bộ sưu tập mới nhất, câu chuyện thương hiệu và ưu đãi độc quyền từ Barishidi Paris.
+          </p>
+          <form
+            onSubmit={handleSubscribe}
+            className="flex items-stretch gap-0"
+          >
+            <div className="relative flex-1">
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Nhập email của bạn"
+                required
+                disabled={isSubmitting}
+                className="w-full h-[44px] bg-transparent border border-[#444] px-4 text-[12px] tracking-[0.04em] text-[#fffaf2] placeholder:text-[#666] focus:outline-none focus:border-[#a3a3a3] transition-colors duration-300 disabled:opacity-50"
+              />
+            </div>
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="h-[44px] px-6 bg-white text-[#171717] text-[11px] tracking-[0.15em] uppercase font-medium hover:bg-[#e5e5e5] transition-colors duration-300 whitespace-nowrap disabled:opacity-70 flex items-center justify-center min-w-[90px]"
+            >
+              {isSubmitting ? (
+                <div className="w-4 h-4 border-2 border-[#171717] border-t-transparent rounded-full animate-spin"></div>
+              ) : (
+                "Đăng ký"
+              )}
+            </button>
+          </form>
+          {subscribeStatus === "success" && (
+            <p className="text-green-400 text-[12px] mt-2 tracking-[0.02em]">
+              Cảm ơn bạn đã đăng ký nhận tin!
+            </p>
+          )}
         </div>
       </div>
 
