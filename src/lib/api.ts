@@ -1515,6 +1515,34 @@ export async function createWooCommerceOrder(payload: CreateOrderPayload) {
   return data;
 }
 
+export async function getSaleBannerInfo() {
+  const query = `
+    query GetSaleBanner {
+      page(id: "sale-banner-home", idType: URI) {
+        title
+        content
+        featuredImage {
+          node {
+            sourceUrl
+          }
+        }
+      }
+    }
+  `;
+  try {
+    const data = await fetchGraphQL(query);
+    if (!data?.page) return null;
+    return {
+      title: data.page.title,
+      content: data.page.content,
+      image: data.page.featuredImage?.node?.sourceUrl || null
+    };
+  } catch (error) {
+    console.error("Failed to fetch sale banner info", error);
+    return null;
+  }
+}
+
 export async function getHomeVideo(): Promise<string | null> {
   const query = `
     query GetHomeVideo {

@@ -4,7 +4,8 @@ import { ProductCarousel } from "@/components/home/ProductCarousel";
 
 import { ServicesSection } from "@/components/home/ServicesSection";
 import { HomeVideo } from "@/components/home/HomeVideo";
-import { getFeaturedProducts, getAllCategories, getHeaderMenu, getHomeVideo, getExclusiveServices } from "@/lib/api";
+import { SaleBannerSection } from "@/components/home/SaleBannerSection";
+import { getFeaturedProducts, getAllCategories, getHeaderMenu, getHomeVideo, getExclusiveServices, getSaleBannerInfo } from "@/lib/api";
 
 export default async function Home() {
   const products = await getFeaturedProducts();
@@ -12,6 +13,7 @@ export default async function Home() {
   const headerMenu = await getHeaderMenu();
   const homeVideoUrl = await getHomeVideo();
   const exclusiveServices = await getExclusiveServices();
+  const saleBannerInfo = await getSaleBannerInfo();
 
   // Đồng bộ Collection Slider với Header Menu (chỉ lấy các mục có ảnh từ danh mục)
   let sliderCollections: any[] = [];
@@ -55,6 +57,7 @@ export default async function Home() {
       
       <div className="relative z-10 bg-white">
         {sliderCollections.length > 0 && <CollectionSlider collections={sliderCollections} />}
+        <SaleBannerSection bannerInfo={saleBannerInfo} />
         {products.filter(p => p.stockStatus !== 'OUT_OF_STOCK').length > 0 && (
           <ProductCarousel products={products.filter(p => p.stockStatus !== 'OUT_OF_STOCK')} />
         )}
