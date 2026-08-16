@@ -1,13 +1,27 @@
-const url = 'https://gluten-pope-cucumber.ngrok-free.dev/graphql';
-fetch(url, {
+const https = require('https');
+const data = JSON.stringify({
+  query: `
+    query {
+      productCategories(first: 100) {
+        nodes {
+          name
+          slug
+        }
+      }
+    }
+  `
+});
+
+const req = https.request('https://cms.barishidi.com.vn/graphql', {
   method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({ query: '{ productCategories { nodes { slug parent { node { slug } } } } }' })
-})
-.then(r => r.json())
-.then(data => {
-  const nodes = data.data.productCategories.nodes;
-  console.log('Total categories:', nodes.length);
-  console.log('Top-level categories:', nodes.filter(n => !n.parent).length);
-})
-.catch(console.error);
+  headers: {
+    'Content-Type': 'application/json',
+    'Content-Length': data.length
+  }
+}, (res) => {
+  let body = '';
+  res.on('data', d => body += d);
+  res.on('end', () => console.log(JSON.parse(body).data.productCategories.nodes));
+});
+req.write(data);
+req.end();
