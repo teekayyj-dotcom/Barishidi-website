@@ -20,15 +20,16 @@ export function SaleBannerSection({ bannerInfo }: SaleBannerSectionProps) {
   const image = bannerInfo?.image || "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?q=80&w=1600&auto=format&fit=crop";
 
   return (
-    <section className="relative w-full py-16 md:py-24 bg-[#171717] text-[#fffaf2] overflow-hidden">
+    <section className="relative w-full h-[100vh] flex flex-col justify-center bg-[#171717] text-[#fffaf2] overflow-hidden">
       <div className="absolute inset-0 w-full h-full">
         <img 
           src={image} 
           alt={title} 
-          className="absolute inset-0 w-full h-full object-cover opacity-40 mix-blend-overlay"
+          className="absolute inset-0 w-full h-full object-cover opacity-60 mix-blend-overlay"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#171717] via-[#171717]/80 to-transparent"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-[#171717]/80 via-[#171717]/30 to-transparent"></div>
       </div>
+
       
       <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-8 text-center flex flex-col items-center justify-center">
         <h2 className="font-serif text-[32px] md:text-[48px] lg:text-[64px] uppercase tracking-wider mb-6 drop-shadow-lg">
