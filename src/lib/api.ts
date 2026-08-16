@@ -456,10 +456,17 @@ export async function getFooterMenus() {
     return {
       title: menu.name,
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      items: (menu.menuItems?.nodes || []).map((item: any) => ({
-        label: item.label,
-        href: item.url === '#' || item.url === 'http://#' ? undefined : item.url,
-      }))
+      items: (menu.menuItems?.nodes || []).map((item: any) => {
+        let href = item.url === '#' || item.url === 'http://#' ? undefined : item.url;
+        if (href && href.includes('cms.barishidi.com.vn')) {
+          href = href.replace(/^https?:\/\/cms\.barishidi\.com\.vn/i, '');
+          if (!href.startsWith('/')) href = '/' + href;
+        }
+        return {
+          label: item.label,
+          href: href,
+        };
+      })
     };
   };
 
@@ -492,12 +499,19 @@ export async function getExclusiveServices() {
     const menu = data?.menus?.nodes?.[0];
     if (!menu) return null;
     
-    return menu.menuItems?.nodes?.map((item: any) => ({
-      title: item.label || "",
-      description: item.description || "",
-      href: item.url || "#",
-      linkText: item.title || undefined // Dùng thuộc tính title của WP Menu để lưu custom linkText nếu muốn
-    })) || null;
+    return menu.menuItems?.nodes?.map((item: any) => {
+      let href = item.url || "#";
+      if (href !== '#' && href.includes('cms.barishidi.com.vn')) {
+        href = href.replace(/^https?:\/\/cms\.barishidi\.com\.vn/i, '');
+        if (!href.startsWith('/')) href = '/' + href;
+      }
+      return {
+        title: item.label || "",
+        description: item.description || "",
+        href: href,
+        linkText: item.title || undefined // Dùng thuộc tính title của WP Menu để lưu custom linkText nếu muốn
+      };
+    }) || null;
   } catch (error) {
     console.error("Error fetching exclusive services menu:", error);
     return null;
