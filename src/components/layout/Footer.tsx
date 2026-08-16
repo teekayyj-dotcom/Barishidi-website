@@ -78,17 +78,30 @@ export function Footer({ menus }: { menus?: any[] }) {
     setIsSubmitting(true);
     setSubscribeStatus("idle");
     
-    // Simulate API call
-    setTimeout(() => {
+    try {
+      const response = await fetch('/api/subscribe', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ email }),
+      });
+
+      if (response.ok) {
+        setSubscribeStatus("success");
+        setEmail("");
+      } else {
+        setSubscribeStatus("error");
+      }
+    } catch (error) {
+      console.error(error);
+      setSubscribeStatus("error");
+    } finally {
       setIsSubmitting(false);
-      setSubscribeStatus("success");
-      setEmail("");
-      
-      // Reset success message after 3 seconds
       setTimeout(() => {
         setSubscribeStatus("idle");
-      }, 3000);
-    }, 1000);
+      }, 5000);
+    }
   };
 
   // Fallback to hardcoded columns if menus are missing
