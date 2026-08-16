@@ -44,9 +44,10 @@ interface HeaderProps {
   menuBanners?: { sale: string | null, lookbook: string | null, sanPhamMoi: string | null };
   searchData?: { featuredProducts: any[], topCategories: any[] };
   mainMenu?: { label: string, href: string, slug: string }[] | null;
+  showrooms?: any[];
 }
 
-export function Header({ transparentOnTop = true, categories = [], posts = [], services = [], initialCategoryProducts = {}, menuBanners, searchData = { featuredProducts: [], topCategories: [] }, mainMenu }: HeaderProps) {
+export function Header({ transparentOnTop = true, categories = [], posts = [], services = [], initialCategoryProducts = {}, menuBanners, searchData = { featuredProducts: [], topCategories: [] }, mainMenu, showrooms = [] }: HeaderProps) {
   const pathname = usePathname();
   const isHomePage = pathname === '/';
   const isCategoryPage = pathname.startsWith('/collections/') && pathname !== '/collections';
@@ -325,6 +326,7 @@ export function Header({ transparentOnTop = true, categories = [], posts = [], s
           hoveredSlug={hoveredMenu?.slug}
           initialCategoryProducts={initialCategoryProducts}
           menuBanners={menuBanners}
+          showrooms={showrooms}
           onClick={() => setHoveredMenu(null)}
         />
       </header>

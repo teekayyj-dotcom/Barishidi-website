@@ -56,21 +56,24 @@ export default async function RootLayout({
   let searchData = { featuredProducts: [] as any[], topCategories: [] as any[] };
   let footerMenus: any[] = [];
   let headerMenu: any[] | null = null;
+  let showroomsList: any[] = [];
   
   try {
     // Dùng import động hoặc lấy từ api.ts để gọi hàm
-    const { getProductsForMultipleCategories, getProducts, getLookbooks, getFeaturedProducts, getTopCategories, getFooterMenus, getHeaderMenu } = await import('@/lib/api');
+    const { getProductsForMultipleCategories, getProducts, getLookbooks, getFeaturedProducts, getTopCategories, getFooterMenus, getHeaderMenu, getShowrooms } = await import('@/lib/api');
     
-    const [fetchedFeatured, fetchedTop, fetchedFooterMenus, fetchedHeaderMenu] = await Promise.all([
+    const [fetchedFeatured, fetchedTop, fetchedFooterMenus, fetchedHeaderMenu, fetchedShowrooms] = await Promise.all([
       getFeaturedProducts(),
       getTopCategories(),
       getFooterMenus(),
-      getHeaderMenu()
+      getHeaderMenu(),
+      getShowrooms()
     ]);
     searchData.featuredProducts = fetchedFeatured;
     searchData.topCategories = fetchedTop;
     footerMenus = fetchedFooterMenus;
     headerMenu = fetchedHeaderMenu;
+    showroomsList = fetchedShowrooms;
     
     // Lấy tất cả slug của danh mục
     const allSlugs = categories.map(c => c.slug);
@@ -120,6 +123,7 @@ export default async function RootLayout({
               menuBanners={menuBanners} 
               searchData={searchData} 
               mainMenu={headerMenu}
+              showrooms={showroomsList}
             />
             <main className="flex-1">{children}</main>
             <Footer menus={footerMenus} />

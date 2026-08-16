@@ -14,10 +14,11 @@ interface MegaMenuProps {
   hoveredSlug?: string;
   initialCategoryProducts?: Record<string, any[]>;
   menuBanners?: { sale: string | null, lookbook: string | null, sanPhamMoi: string | null };
+  showrooms?: any[];
   onClick?: () => void;
 }
 
-export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], posts = [], services = [], hoveredSlug, initialCategoryProducts = {}, menuBanners, onClick }: MegaMenuProps) {
+export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], posts = [], services = [], showrooms = [], hoveredSlug, initialCategoryProducts = {}, menuBanners, onClick }: MegaMenuProps) {
   const [hoveredSubSlug, setHoveredSubSlug] = useState<string | null>(null);
   const [fetchedProducts, setFetchedProducts] = useState<Record<string, any[]>>({});
 
@@ -149,13 +150,29 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
   ];
 
   const dichVuItems = services && services.length > 0
-    ? services.slice(0, 3).map(s => ({
+    ? services.slice(0, 4).map(s => ({
         id: s.id,
         title: s.title,
         href: s.href,
         image: s.image || "/images/care-repair.png"
       }))
     : fallbackDichVuItems;
+
+  const showroomItems = showrooms && showrooms.length > 0
+    ? showrooms.slice(0, 4).map((s, idx) => ({
+        id: `showroom-${idx}`,
+        title: s.name,
+        href: "/showroom",
+        image: s.imageUrl || "https://images.unsplash.com/photo-1541887373562-b43a903c7ea5?q=80&w=600&auto=format&fit=crop"
+      }))
+    : [];
+
+  let displayItems: any[] = posts;
+  if (hoveredSlug === 'dich-vu') {
+    displayItems = dichVuItems;
+  } else if (hoveredSlug === 'showroom') {
+    displayItems = showroomItems;
+  }
 
   return (
     <div
@@ -170,14 +187,14 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
       )}
     >
       <div className="overflow-hidden">
-        {hoveredSlug === 'kham-pha' || hoveredSlug === 'dich-vu' ? (
+        {hoveredSlug === 'kham-pha' || hoveredSlug === 'dich-vu' || hoveredSlug === 'showroom' ? (
           <div className={cn(
             "w-full px-4 md:px-8 lg:px-12 xl:px-16 py-12 grid gap-6 lg:gap-10",
-            (hoveredSlug === 'dich-vu' ? dichVuItems : posts).length === 1 ? "grid-cols-1" :
-            (hoveredSlug === 'dich-vu' ? dichVuItems : posts).length === 2 ? "grid-cols-2" :
-            (hoveredSlug === 'dich-vu' ? dichVuItems : posts).length === 3 ? "grid-cols-3" : "grid-cols-4"
+            displayItems.length === 1 ? "grid-cols-1" :
+            displayItems.length === 2 ? "grid-cols-2" :
+            displayItems.length === 3 ? "grid-cols-3" : "grid-cols-4"
           )}>
-            {(hoveredSlug === 'dich-vu' ? dichVuItems : posts).map(post => (
+            {displayItems.map(post => (
               <Link key={post.id} href={post.href} className="relative h-[350px] md:h-[400px] group overflow-hidden block bg-[#f5f5f5]">
                 <img 
                   src={post.image || "https://images.unsplash.com/photo-1594938298596-8809ff8f9a94?q=80&w=600&h=800&auto=format&fit=crop"} 
@@ -195,6 +212,11 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
             {hoveredSlug === 'kham-pha' && posts.length === 0 && (
               <div className="col-span-full py-12 text-center text-[var(--barishidi-text-secondary)] text-lg">
                 Chưa có bài viết khám phá nào.
+              </div>
+            )}
+            {hoveredSlug === 'showroom' && showroomItems.length === 0 && (
+              <div className="col-span-full py-12 text-center text-[var(--barishidi-text-secondary)] text-lg">
+                Chưa có dữ liệu showroom.
               </div>
             )}
           </div>
