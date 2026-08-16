@@ -209,7 +209,7 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
             </h3>
             <ul className="space-y-4">
               <li onMouseEnter={() => setHoveredSubSlug(null)}>
-                <Link href={hoveredSlug === 'san-pham-moi' ? '/collections' : `/collections/${hoveredSlug}`} className="text-[14px] font-sans text-[var(--barishidi-text-secondary)] hover:text-[var(--barishidi-header-fg)] transition-colors">
+                <Link href={hoveredSlug === 'san-pham-moi' ? '/collections' : `/collections/${hoveredSlug}`} className="uppercase text-[14px] font-sans text-[var(--barishidi-text-secondary)] hover:text-[var(--barishidi-header-fg)] transition-colors">
                   Xem tất cả
                 </Link>
               </li>
@@ -218,7 +218,7 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
                   key={category.id}
                   onMouseEnter={() => setHoveredSubSlug(category.slug)}
                 >
-                  <Link href={`/collections/${category.slug}`} className="text-[14px] font-sans text-[var(--barishidi-text-secondary)] hover:text-[var(--barishidi-header-fg)] transition-colors">
+                  <Link href={`/collections/${category.slug}`} className="uppercase text-[14px] font-sans text-[var(--barishidi-text-secondary)] hover:text-[var(--barishidi-header-fg)] transition-colors">
                     {category.name}
                   </Link>
                 </li>
@@ -242,7 +242,7 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
                     />
                   </div>
                   <div className="flex flex-col justify-center">
-                    <span className="text-[14px] font-sans text-[var(--barishidi-header-fg)] mb-2 line-clamp-2">
+                    <span className="uppercase text-[14px] font-sans text-[var(--barishidi-header-fg)] mb-2 line-clamp-2">
                       {product.name}
                     </span>
                     <span className="text-[11px] font-sans text-[var(--barishidi-text-secondary)] uppercase tracking-wider border-b border-[#e5e5e5] group-hover:border-[var(--barishidi-header-fg)] group-hover:text-[var(--barishidi-header-fg)] transition-all inline-block w-fit pb-0.5">

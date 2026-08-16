@@ -152,7 +152,7 @@ export function MobileMenu({ isOpen, onClose, mainMenu }: MobileMenuProps) {
                       <li key={sub.title}>
                         <Link
                           href={sub.href}
-                          className="block px-10 py-2.5 text-[12px] tracking-[0.08em] text-[#a3a3a3] hover:text-white transition-colors"
+                          className="uppercase block px-10 py-2.5 text-[12px] tracking-[0.08em] text-[#a3a3a3] hover:text-white transition-colors"
                           onClick={onClose}
                         >
                           {sub.title}
