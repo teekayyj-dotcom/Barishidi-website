@@ -109,7 +109,7 @@ export async function fetchGraphQL(query: string, variables = {}, nextOptions?: 
 // 1. Lấy danh sách sản phẩm
 const GET_PRODUCTS_QUERY = `
   query GetProducts {
-    products(first: 20) {
+    products(first: 100) {
       nodes {
         databaseId
         name
@@ -673,7 +673,7 @@ export async function getLookbookBySlug(slug: string): Promise<any> {
 // 2.5. Lấy sản phẩm nổi bật (Featured/Starred)
 const GET_FEATURED_PRODUCTS_QUERY = `
   query GetFeaturedProducts {
-    products(where: { featured: true }, first: 20) {
+    products(where: { featured: true }, first: 100) {
       nodes {
         databaseId
         name
@@ -914,7 +914,7 @@ export async function getCategorySlugs(): Promise<string[]> {
 // 5. Lấy sản phẩm theo Category Slug
 const GET_PRODUCTS_BY_CATEGORY = `
   query GetProductsByCategory($categoryName: String!) {
-    products(where: { categoryIn: [$categoryName] }, first: 20) {
+    products(where: { categoryIn: [$categoryName] }, first: 100) {
       nodes {
         databaseId
         name
