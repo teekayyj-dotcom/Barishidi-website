@@ -30,28 +30,31 @@ export function SaleBannerSection({ bannerInfo }: SaleBannerSectionProps) {
       </div>
 
       
-      <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-8 text-center flex flex-col items-center justify-center">
-        <h2 className="font-serif text-[32px] md:text-[48px] lg:text-[64px] uppercase tracking-wider mb-6 drop-shadow-lg">
-          {title}
-        </h2>
-        
-        {bannerInfo?.content ? (
-          <div 
-            className="font-sans text-[15px] md:text-[18px] text-[#a3a3a3] max-w-2xl mx-auto mb-10 leading-relaxed"
-            dangerouslySetInnerHTML={{ __html: bannerInfo.content }}
-          />
-        ) : (
-          <p className="font-sans text-[15px] md:text-[18px] text-[#a3a3a3] max-w-2xl mx-auto mb-10 leading-relaxed">
-            {defaultSubtitle}
-          </p>
-        )}
-        
-        <Link 
-          href="/collections/sale" 
-          className="inline-block border border-white/80 px-8 py-4 text-[13px] uppercase tracking-[0.15em] font-sans hover:bg-white hover:text-black transition-colors duration-300 backdrop-blur-sm"
-        >
-          Khám phá ngay
-        </Link>
+      {/* Banner Content (Aligned to bottom-left like HeroSection) */}
+      <div className="absolute inset-0 z-10 w-full h-full flex flex-col items-start justify-end pb-16 md:pb-24 px-4 md:px-8 lg:px-12 text-left text-white pointer-events-none">
+        <div className="pointer-events-auto">
+          <h2 className="font-serif text-xl md:text-3xl lg:text-4xl font-normal tracking-normal mb-4">
+            {title}
+          </h2>
+          
+          {bannerInfo?.content ? (
+            <div 
+              className="font-sans text-[14px] md:text-[16px] text-[#e5e5e5] max-w-xl mb-6 leading-relaxed"
+              dangerouslySetInnerHTML={{ __html: bannerInfo.content }}
+            />
+          ) : (
+            <p className="font-sans text-[14px] md:text-[16px] text-[#e5e5e5] max-w-xl mb-6 leading-relaxed">
+              {defaultSubtitle}
+            </p>
+          )}
+          
+          <Link 
+            href="/collections/sale" 
+            className="berluti-link text-white font-serif text-[18px] md:text-[22px] border-b border-white/80 hover:border-white pb-1 no-underline transition-all duration-300 inline-block w-fit"
+          >
+            Khám phá ngay
+          </Link>
+        </div>
       </div>
     </section>
   );
