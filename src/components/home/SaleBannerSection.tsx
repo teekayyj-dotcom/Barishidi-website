@@ -25,9 +25,8 @@ export function SaleBannerSection({ bannerInfo }: SaleBannerSectionProps) {
         <img 
           src={image} 
           alt={title} 
-          className="absolute inset-0 w-full h-full object-cover opacity-60 mix-blend-overlay"
+          className="absolute inset-0 w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#171717]/80 via-[#171717]/30 to-transparent"></div>
       </div>
 
       
