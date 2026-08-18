@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { ProductCard, Product } from "@/components/product/ProductCard";
 import { cn } from "@/lib/utils";
 import { getPinnedSlugs } from "@/config/pinnedProducts";
@@ -102,6 +102,17 @@ export function CollectionProductGrid({ products, categorySlug, pinnedSlugs }: C
     };
   }, [sortedProducts, targetPinnedSlugs]);
 
+  const PRODUCTS_PER_PAGE = 16;
+  const [visibleCount, setVisibleCount] = useState(PRODUCTS_PER_PAGE);
+
+  // Reset pagination when sort option changes
+  useEffect(() => {
+    setVisibleCount(PRODUCTS_PER_PAGE);
+  }, [sortOption]);
+
+  const visibleRemainingProducts = remainingProducts.slice(0, visibleCount);
+  const hasMore = visibleCount < remainingProducts.length;
+
   return (
     <div className="max-w-[1600px] mx-auto w-full px-6 md:px-12 lg:px-20 mt-12">
       {/* Toolbar (Sort Only) */}
@@ -163,11 +174,23 @@ export function CollectionProductGrid({ products, categorySlug, pinnedSlugs }: C
       )}
 
       {/* Remaining Products Grid */}
-      {remainingProducts.length > 0 && (
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 md:gap-x-6 gap-y-12 pb-24">
-          {remainingProducts.map((product, index) => (
+      {visibleRemainingProducts.length > 0 && (
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 md:gap-x-6 gap-y-12 pb-16">
+          {visibleRemainingProducts.map((product, index) => (
             <ProductCard key={`remaining-${product.id || product.name}-${index}`} product={product} />
           ))}
+        </div>
+      )}
+
+      {/* Load More Button */}
+      {hasMore && (
+        <div className="flex justify-center pb-24">
+          <button 
+            onClick={() => setVisibleCount(prev => prev + PRODUCTS_PER_PAGE)}
+            className="berluti-link text-[13px] uppercase tracking-[0.15em] font-sans text-gray-900 border-b border-gray-900/40 hover:border-gray-900 pb-1 no-underline transition-all duration-300"
+          >
+            Tải thêm sản phẩm
+          </button>
         </div>
       )}
 
