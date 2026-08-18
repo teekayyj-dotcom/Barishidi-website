@@ -110,15 +110,7 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
   // Lọc lấy các danh mục con của mục đang được hover
   let subCategories = categories.filter(c => c.parentSlug === hoveredSlug);
 
-  if (hoveredSlug === 'san-pham-moi') {
-    subCategories = [
-      { id: 'cat-giay', name: 'Giày', slug: 'giay' },
-      { id: 'cat-tui-xach', name: 'Túi xách', slug: 'tui-xach-da' },
-      { id: 'cat-vali', name: 'Vali', slug: 'vali-da' },
-      { id: 'cat-ready', name: 'Ready-to-wear', slug: 'ready-to-wear' },
-      { id: 'cat-phu-kien', name: 'Phụ kiện', slug: 'phu-kien' },
-    ] as CategoryData[];
-  }
+
   
   // Có hiển thị phần "Khám phá theo danh mục" hay không?
   const hasSubCategories = subCategories.length > 0;
