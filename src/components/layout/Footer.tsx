@@ -79,10 +79,14 @@ export function Footer({ menus }: { menus?: any[] }) {
     setSubscribeStatus("idle");
     
     try {
-      const response = await fetch('/api/subscribe', {
+      const API_URL = process.env.NEXT_PUBLIC_WORDPRESS_API_URL || "https://cms.barishidi.com.vn/graphql";
+      const REST_API_URL = API_URL.replace('/graphql', '/wp-json/barishidi/v1/subscribe');
+
+      const response = await fetch(REST_API_URL, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          'Accept': 'application/json',
         },
         body: JSON.stringify({ email }),
       });
