@@ -124,7 +124,7 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
     {
       id: 'dv-1',
       title: "Các dịch vụ độc quyền",
-      href: "/dich-vu#cac-dich-vu-doc-quyen",
+      href: "/dich-vu#dat-lich-tu-van",
       image: "/images/care-repair.png"
     },
     {
@@ -136,7 +136,7 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
     {
       id: 'dv-3',
       title: "Liên hệ trực tiếp",
-      href: "/dich-vu#lien-he-truc-tiep",
+      href: "/dich-vu#dat-lich-tu-van",
       image: "/images/hero-banner.png"
     }
   ];
@@ -145,7 +145,7 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
     ? services.slice(0, 4).map(s => ({
         id: s.id,
         title: s.title,
-        href: s.href,
+        href: "/dich-vu#dat-lich-tu-van",
         image: s.image || "/images/care-repair.png"
       }))
     : fallbackDichVuItems;
