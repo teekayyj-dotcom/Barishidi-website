@@ -51,7 +51,7 @@ export default async function ServicesPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12 lg:gap-16">
             {services.map((service) => (
-              <Link key={service.id} href={service.href} className="group flex flex-col items-center text-center">
+              <Link key={service.id} href="#dat-lich-tu-van" className="group flex flex-col items-center text-center">
                 <div className="relative w-full aspect-[4/3] mb-8 overflow-hidden bg-muted">
                   <Image
                     src={service.image}

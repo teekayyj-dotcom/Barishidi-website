@@ -52,8 +52,8 @@ const FOOTER_COLUMNS: FooterColumn[] = [
   {
     title: "Dịch vụ",
     items: [
-      { label: "Đặt lịch tư vấn", href: "/dich-vu#dat-lich-tu-van" },
-      { label: "Bảo dưỡng sản phẩm", href: "/dich-vu#cac-dich-vu-doc-quyen" },
+      { label: "Đặt lịch tư vấn", href: "/dich-vu" },
+      { label: "Bảo dưỡng sản phẩm", href: "/dich-vu" },
     ],
   },
 ];
