@@ -216,10 +216,10 @@ export function Header({ transparentOnTop = true, categories = [], posts = [], s
             <button
               id="menu-toggle"
               onClick={() => setIsMenuOpen(true)}
-              className="p-1 hover:opacity-60 transition-opacity"
+              className="p-1 hover:opacity-60 transition-opacity flex items-center"
               aria-label="Open menu"
             >
-              <MenuIcon className="w-6 h-6" />
+              <span className="uppercase text-[13px] tracking-widest font-sans">MENU</span>
             </button>
           </div>
           
