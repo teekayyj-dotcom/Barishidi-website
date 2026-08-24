@@ -3,7 +3,7 @@ import { getShowrooms } from "@/lib/api";
 
 export const metadata = {
   title: "Hệ Thống Showroom | BARISHIDI PARIS",
-  description: "Khám phá không gian mua sắm sang trọng của Barishidi. Tìm cửa hàng gần bạn nhất.",
+  description: "Khám phá không gian mua sắm sang trọng của Barishidi. Tìm showroom gần bạn nhất.",
 };
 
 export default async function ShowroomPage() {

@@ -15,7 +15,7 @@ export function ShowroomListSection({ showrooms = [] }: ShowroomListSectionProps
   return (
     <section className="max-w-[1600px] mx-auto px-6 md:px-12 lg:px-20 py-24 md:py-32">
       <div className="text-center mb-16">
-        <h2 className="text-5xl md:text-6xl font-serif text-gray-900 mb-4">Hệ thống cửa hàng</h2>
+        <h2 className="text-5xl md:text-6xl font-serif text-gray-900 mb-4">Hệ thống showroom</h2>
         <p className="text-[17px] text-gray-500">Khám phá không gian mua sắm sang trọng của Barishidi</p>
       </div>
       
@@ -28,7 +28,7 @@ export function ShowroomListSection({ showrooms = [] }: ShowroomListSectionProps
             {/* Column 1: Store Info */}
             <div className={cn("flex flex-col", idx % 2 === 1 ? "md:order-2" : "")}>
               <span className="text-[15px] uppercase tracking-[0.2em] text-gray-500 mb-6 block group-hover:text-black transition-colors">
-                / Cửa hàng {idx + 1} /
+                / Showroom {idx + 1} /
               </span>
               <h3 className="text-5xl md:text-6xl lg:text-[44px] font-serif text-gray-900 leading-tight mb-8 group-hover:text-accent transition-colors">
                 {showroom.name}
@@ -71,7 +71,7 @@ export function ShowroomListSection({ showrooms = [] }: ShowroomListSectionProps
                 />
               ) : (
                 <div className="absolute inset-0 flex items-center justify-center text-gray-400 text-[18px]">
-                  Chưa có ảnh cửa hàng
+                  Chưa có ảnh showroom
                 </div>
               )}
             </div>

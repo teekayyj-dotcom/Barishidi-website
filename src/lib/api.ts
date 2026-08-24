@@ -1389,7 +1389,7 @@ export async function getPostBySlug(slug: string): Promise<PostDetail | null> {
   };
 }
 
-// 7. Lấy danh sách Showroom (Cửa Hàng)
+// 7. Lấy danh sách Showroom
 const GET_SHOWROOMS_QUERY = `
   query GetShowrooms {
     showrooms(first: 100, where: {orderby: {field: MENU_ORDER, order: ASC}}) {
