@@ -5,7 +5,27 @@ import { ProductCarousel } from "@/components/home/ProductCarousel";
 import { ServicesSection } from "@/components/home/ServicesSection";
 import { HomeVideo } from "@/components/home/HomeVideo";
 import { SaleBannerSection } from "@/components/home/SaleBannerSection";
-import { getFeaturedProducts, getAllCategories, getHeaderMenu, getHomeVideo, getExclusiveServices, getSaleBannerInfo } from "@/lib/api";
+import { getFeaturedProducts, getAllCategories, getHeaderMenu, getHomeVideo, getExclusiveServices, getSaleBannerInfo, getLookbooks } from "@/lib/api";
+import type { Metadata } from "next";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const lookbooks = await getLookbooks();
+  const latestLookbook = lookbooks?.[0];
+  const newCollectionImage = latestLookbook?.featuredImage?.node?.sourceUrl 
+    || latestLookbook?.lookbookFields?.thumbnailImage?.node?.sourceUrl;
+
+  if (newCollectionImage) {
+    return {
+      openGraph: {
+        images: [{ url: newCollectionImage }],
+      },
+      twitter: {
+        images: [newCollectionImage],
+      }
+    };
+  }
+  return {};
+}
 
 export default async function Home() {
   const products = await getFeaturedProducts();

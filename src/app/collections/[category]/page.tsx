@@ -31,6 +31,16 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   return {
     title: { absolute: catName },
     description: catDesc,
+    openGraph: {
+      title: catName,
+      description: catDesc,
+      images: currentCategory?.imageUrl ? [{ url: currentCategory.imageUrl }] : undefined,
+    },
+    twitter: {
+      title: catName,
+      description: catDesc,
+      images: currentCategory?.imageUrl ? [currentCategory.imageUrl] : undefined,
+    },
   };
 }
 

@@ -36,6 +36,16 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   return {
     title: product.name,
     description: plainDescription,
+    openGraph: {
+      title: product.name,
+      description: plainDescription,
+      images: product.image ? [{ url: product.image }] : undefined,
+    },
+    twitter: {
+      title: product.name,
+      description: plainDescription,
+      images: product.image ? [product.image] : undefined,
+    },
   };
 }
 
