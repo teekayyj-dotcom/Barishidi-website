@@ -66,11 +66,11 @@ export function SaleBannerSection({ bannerInfo }: SaleBannerSectionProps) {
           </h2>
         </div>
         
-        <div className="relative w-full flex items-center justify-center max-h-[75vh] mb-8">
+        <div className="relative w-full flex items-center justify-center min-h-[50vh] max-h-[75vh] mb-8">
           <img 
             src={image} 
             alt={title} 
-            className="w-full max-h-[75vh] object-contain block"
+            className="w-full min-h-[50vh] max-h-[75vh] object-contain block"
           />
         </div>
         
