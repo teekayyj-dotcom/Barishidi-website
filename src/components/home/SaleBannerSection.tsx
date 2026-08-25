@@ -66,7 +66,7 @@ export function SaleBannerSection({ bannerInfo }: SaleBannerSectionProps) {
           </h2>
         </div>
         
-        <div className="relative w-full h-[60vh] mb-8 overflow-hidden">
+        <div className="relative w-full h-[30vh] mb-8 overflow-hidden">
           <img 
             src={image} 
             alt={title} 
