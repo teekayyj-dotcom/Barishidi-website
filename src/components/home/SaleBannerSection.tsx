@@ -20,37 +20,37 @@ export function SaleBannerSection({ bannerInfo }: SaleBannerSectionProps) {
   const image = bannerInfo?.image || "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?q=80&w=1600&auto=format&fit=crop";
 
   return (
-    <section className="relative w-full h-[100vh] flex flex-col justify-center bg-[#171717] text-[#fffaf2] overflow-hidden">
-      <div className="absolute inset-0 w-full h-full">
+    <section className="relative w-full md:h-[100vh] flex flex-col bg-[#171717] text-[#fffaf2] overflow-hidden">
+      <div className="w-full h-auto md:absolute md:inset-0 md:h-[100vh]">
         <img 
           src={image} 
           alt={title} 
-          className="absolute inset-0 w-full h-full object-cover"
+          className="w-full h-auto object-cover block md:absolute md:inset-0 md:w-full md:h-full"
         />
       </div>
 
       
       {/* Banner Content (Aligned to bottom-left like HeroSection) */}
-      <div className="absolute inset-0 z-10 w-full h-full flex flex-col items-start justify-end pb-16 md:pb-24 px-4 md:px-8 lg:px-12 text-left text-white pointer-events-none">
-        <div className="pointer-events-auto">
-          <h2 className="font-serif text-xl md:text-3xl lg:text-4xl font-normal tracking-normal mb-4">
+      <div className="absolute inset-0 z-10 w-full h-full flex flex-col items-start justify-end pb-8 md:pb-24 px-4 md:px-8 lg:px-12 text-left text-white pointer-events-none">
+        <div className="pointer-events-auto max-w-[90%] md:max-w-xl">
+          <h2 className="font-serif text-2xl md:text-3xl lg:text-4xl font-normal tracking-normal mb-2 md:mb-4 drop-shadow-md">
             {title}
           </h2>
           
           {bannerInfo?.content ? (
             <div 
-              className="font-sans text-[14px] md:text-[16px] text-[#e5e5e5] max-w-xl mb-6 leading-relaxed"
+              className="font-sans text-[14px] md:text-[16px] text-[#e5e5e5] mb-4 md:mb-6 leading-relaxed drop-shadow-md"
               dangerouslySetInnerHTML={{ __html: bannerInfo.content }}
             />
           ) : (
-            <p className="font-sans text-[14px] md:text-[16px] text-[#e5e5e5] max-w-xl mb-6 leading-relaxed">
+            <p className="font-sans text-[14px] md:text-[16px] text-[#e5e5e5] mb-4 md:mb-6 leading-relaxed drop-shadow-md">
               {defaultSubtitle}
             </p>
           )}
           
           <Link 
             href="/collections/sale" 
-            className="berluti-link text-white font-serif text-[18px] md:text-[22px] border-b border-white/80 hover:border-white pb-1 no-underline transition-all duration-300 inline-block w-fit"
+            className="berluti-link text-white font-serif text-[16px] md:text-[22px] border-b border-white/80 hover:border-white pb-1 no-underline transition-all duration-300 inline-block w-fit uppercase tracking-[0.1em] drop-shadow-md"
           >
             Khám phá ngay
           </Link>
