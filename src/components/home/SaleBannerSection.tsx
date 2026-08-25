@@ -30,27 +30,27 @@ export function SaleBannerSection({ bannerInfo }: SaleBannerSectionProps) {
       </div>
 
       
-      {/* Banner Content (Aligned to bottom-left like HeroSection) */}
-      <div className="absolute inset-0 z-10 w-full h-full flex flex-col items-start justify-end pb-8 md:pb-24 px-4 md:px-8 lg:px-12 text-left text-white pointer-events-none">
-        <div className="pointer-events-auto max-w-[90%] md:max-w-xl">
-          <h2 className="font-serif text-2xl md:text-3xl lg:text-4xl font-normal tracking-normal mb-2 md:mb-4 drop-shadow-md">
+      {/* Banner Content: Below image on mobile, Overlaid on desktop */}
+      <div className="relative md:absolute md:inset-0 z-10 w-full flex flex-col items-start justify-end pt-8 pb-10 px-4 md:pb-24 md:px-8 lg:px-12 text-left text-white pointer-events-none bg-[#171717] md:bg-transparent">
+        <div className="pointer-events-auto w-full md:max-w-xl">
+          <h2 className="font-serif text-2xl md:text-3xl lg:text-4xl font-normal tracking-normal mb-3 md:mb-4 drop-shadow-none md:drop-shadow-md">
             {title}
           </h2>
           
           {bannerInfo?.content ? (
             <div 
-              className="font-sans text-[14px] md:text-[16px] text-[#e5e5e5] mb-4 md:mb-6 leading-relaxed drop-shadow-md"
+              className="font-sans text-[14px] md:text-[16px] text-[#e5e5e5] mb-5 md:mb-6 leading-relaxed drop-shadow-none md:drop-shadow-md"
               dangerouslySetInnerHTML={{ __html: bannerInfo.content }}
             />
           ) : (
-            <p className="font-sans text-[14px] md:text-[16px] text-[#e5e5e5] mb-4 md:mb-6 leading-relaxed drop-shadow-md">
+            <p className="font-sans text-[14px] md:text-[16px] text-[#e5e5e5] mb-5 md:mb-6 leading-relaxed drop-shadow-none md:drop-shadow-md">
               {defaultSubtitle}
             </p>
           )}
           
           <Link 
             href="/collections/sale" 
-            className="berluti-link text-white font-serif text-[16px] md:text-[22px] border-b border-white/80 hover:border-white pb-1 no-underline transition-all duration-300 inline-block w-fit uppercase tracking-[0.1em] drop-shadow-md"
+            className="berluti-link text-white font-serif text-[16px] md:text-[22px] border-b border-white/80 hover:border-white pb-1 no-underline transition-all duration-300 inline-block w-fit uppercase tracking-[0.1em] drop-shadow-none md:drop-shadow-md"
           >
             Khám phá ngay
           </Link>
