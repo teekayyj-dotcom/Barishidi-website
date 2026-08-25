@@ -20,7 +20,7 @@ export function SaleBannerSection({ bannerInfo }: SaleBannerSectionProps) {
   const image = bannerInfo?.image || "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?q=80&w=1600&auto=format&fit=crop";
 
   return (
-    <section className="relative w-full h-[100vh] flex flex-col bg-[#171717] text-[#fffaf2] overflow-hidden">
+    <section className="relative w-full h-[100vh] flex flex-col bg-black text-[#fffaf2] overflow-hidden">
       <div className="absolute inset-0 w-full h-full flex items-center justify-center">
         <img 
           src={image} 
