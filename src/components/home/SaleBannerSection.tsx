@@ -20,7 +20,7 @@ export function SaleBannerSection({ bannerInfo }: SaleBannerSectionProps) {
   const image = bannerInfo?.image || "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?q=80&w=1600&auto=format&fit=crop";
 
   return (
-    <section className="relative w-full h-[100vh] flex flex-col justify-center bg-black text-[#fffaf2] overflow-hidden">
+    <section className="relative w-full min-h-[100vh] md:h-[100vh] flex flex-col justify-center bg-black text-[#fffaf2] overflow-hidden">
       
       {/* Desktop Background Image */}
       <div className="hidden md:flex absolute inset-0 w-full h-full items-center justify-center">
@@ -59,18 +59,18 @@ export function SaleBannerSection({ bannerInfo }: SaleBannerSectionProps) {
       </div>
 
       {/* Mobile Stacked Content */}
-      <div className="md:hidden flex flex-col w-full items-center justify-center px-4 text-center text-white relative z-10">
+      <div className="md:hidden flex flex-col w-full items-center justify-center px-4 py-12 text-center text-white relative z-10">
         <div className="w-full mb-6">
           <h2 className="font-serif text-4xl font-normal tracking-wide drop-shadow-lg">
             {title}
           </h2>
         </div>
         
-        <div className="relative w-full flex items-center justify-center max-h-[50vh] mb-8">
+        <div className="relative w-full flex items-center justify-center max-h-[75vh] mb-8">
           <img 
             src={image} 
             alt={title} 
-            className="w-full max-h-[50vh] object-contain block"
+            className="w-full max-h-[75vh] object-contain block"
           />
         </div>
         
