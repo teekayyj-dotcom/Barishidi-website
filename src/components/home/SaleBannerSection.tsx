@@ -20,12 +20,14 @@ export function SaleBannerSection({ bannerInfo }: SaleBannerSectionProps) {
   const image = bannerInfo?.image || "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?q=80&w=1600&auto=format&fit=crop";
 
   return (
-    <section className="relative w-full h-[100vh] flex flex-col bg-black text-[#fffaf2] overflow-hidden">
-      <div className="absolute inset-0 w-full h-full flex items-center justify-center">
+    <section className="relative w-full h-[100vh] flex flex-col justify-center bg-black text-[#fffaf2] overflow-hidden">
+      
+      {/* Desktop Background Image */}
+      <div className="hidden md:flex absolute inset-0 w-full h-full items-center justify-center">
         <img 
           src={image} 
           alt={title} 
-          className="w-full h-full object-contain md:object-cover"
+          className="w-full h-full object-cover"
         />
       </div>
       
@@ -56,22 +58,30 @@ export function SaleBannerSection({ bannerInfo }: SaleBannerSectionProps) {
         </div>
       </div>
 
-      {/* Mobile Banner Content (Title Top, Desc Bottom) */}
-      <div className="md:hidden absolute inset-0 z-10 w-full h-full flex flex-col justify-between pt-16 pb-12 px-6 text-center text-white pointer-events-none bg-gradient-to-t from-black/90 via-transparent to-black/70">
-        <div className="pointer-events-auto w-full">
+      {/* Mobile Stacked Content */}
+      <div className="md:hidden flex flex-col w-full items-center justify-center px-4 text-center text-white relative z-10">
+        <div className="w-full mb-6">
           <h2 className="font-serif text-4xl font-normal tracking-wide drop-shadow-lg">
             {title}
           </h2>
         </div>
         
-        <div className="pointer-events-auto w-full flex flex-col items-center">
+        <div className="relative w-full flex items-center justify-center max-h-[50vh] mb-8">
+          <img 
+            src={image} 
+            alt={title} 
+            className="w-full max-h-[50vh] object-contain block"
+          />
+        </div>
+        
+        <div className="w-full flex flex-col items-center">
           {bannerInfo?.content ? (
             <div 
-              className="font-sans text-[17px] text-[#e5e5e5] mb-7 leading-relaxed drop-shadow-md"
+              className="font-sans text-[17px] text-[#e5e5e5] mb-6 leading-relaxed drop-shadow-md"
               dangerouslySetInnerHTML={{ __html: bannerInfo.content }}
             />
           ) : (
-            <p className="font-sans text-[17px] text-[#e5e5e5] mb-7 leading-relaxed drop-shadow-md">
+            <p className="font-sans text-[17px] text-[#e5e5e5] mb-6 leading-relaxed drop-shadow-md">
               {defaultSubtitle}
             </p>
           )}
