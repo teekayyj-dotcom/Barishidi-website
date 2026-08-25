@@ -29,27 +29,56 @@ export function SaleBannerSection({ bannerInfo }: SaleBannerSectionProps) {
         />
       </div>
       
-      {/* Banner Content Overlay */}
-      <div className="absolute inset-0 z-10 w-full h-full flex flex-col items-start justify-end pb-12 md:pb-24 px-4 md:px-8 lg:px-12 text-left text-white pointer-events-none bg-gradient-to-t from-black/80 via-black/20 to-transparent">
-        <div className="pointer-events-auto w-full max-w-[90%] md:max-w-xl">
-          <h2 className="font-serif text-2xl md:text-3xl lg:text-4xl font-normal tracking-normal mb-3 md:mb-4 drop-shadow-md">
+      {/* Desktop Banner Content Overlay */}
+      <div className="hidden md:flex absolute inset-0 z-10 w-full h-full flex-col items-start justify-end pb-24 px-8 lg:px-12 text-left text-white pointer-events-none bg-gradient-to-t from-black/80 via-black/20 to-transparent">
+        <div className="pointer-events-auto max-w-xl">
+          <h2 className="font-serif text-3xl lg:text-4xl font-normal tracking-normal mb-4 drop-shadow-md">
             {title}
           </h2>
           
           {bannerInfo?.content ? (
             <div 
-              className="font-sans text-[14px] md:text-[16px] text-[#e5e5e5] mb-5 md:mb-6 leading-relaxed drop-shadow-md"
+              className="font-sans text-[16px] text-[#e5e5e5] mb-6 leading-relaxed drop-shadow-md"
               dangerouslySetInnerHTML={{ __html: bannerInfo.content }}
             />
           ) : (
-            <p className="font-sans text-[14px] md:text-[16px] text-[#e5e5e5] mb-5 md:mb-6 leading-relaxed drop-shadow-md">
+            <p className="font-sans text-[16px] text-[#e5e5e5] mb-6 leading-relaxed drop-shadow-md">
               {defaultSubtitle}
             </p>
           )}
           
           <Link 
             href="/collections/sale" 
-            className="berluti-link text-white font-serif text-[16px] md:text-[22px] border-b border-white/80 hover:border-white pb-1 no-underline transition-all duration-300 inline-block w-fit uppercase tracking-[0.1em] drop-shadow-md"
+            className="berluti-link text-white font-serif text-[22px] border-b border-white/80 hover:border-white pb-1 no-underline transition-all duration-300 inline-block w-fit uppercase tracking-[0.1em] drop-shadow-md"
+          >
+            Khám phá ngay
+          </Link>
+        </div>
+      </div>
+
+      {/* Mobile Banner Content (Title Top, Desc Bottom) */}
+      <div className="md:hidden absolute inset-0 z-10 w-full h-full flex flex-col justify-between pt-16 pb-12 px-6 text-center text-white pointer-events-none bg-gradient-to-t from-black/90 via-transparent to-black/70">
+        <div className="pointer-events-auto w-full">
+          <h2 className="font-serif text-4xl font-normal tracking-wide drop-shadow-lg">
+            {title}
+          </h2>
+        </div>
+        
+        <div className="pointer-events-auto w-full flex flex-col items-center">
+          {bannerInfo?.content ? (
+            <div 
+              className="font-sans text-[17px] text-[#e5e5e5] mb-7 leading-relaxed drop-shadow-md"
+              dangerouslySetInnerHTML={{ __html: bannerInfo.content }}
+            />
+          ) : (
+            <p className="font-sans text-[17px] text-[#e5e5e5] mb-7 leading-relaxed drop-shadow-md">
+              {defaultSubtitle}
+            </p>
+          )}
+          
+          <Link 
+            href="/collections/sale" 
+            className="berluti-link text-white font-serif text-[18px] border-b border-white/80 hover:border-white pb-1 no-underline transition-all duration-300 inline-block w-fit uppercase tracking-[0.1em] drop-shadow-md"
           >
             Khám phá ngay
           </Link>
