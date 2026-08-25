@@ -35,12 +35,85 @@ jobs:
           NEXT_PUBLIC_WORDPRESS_API_URL: https://cms.barishidi.com.vn/graphql
           NODE_OPTIONS: "--dns-result-order=ipv4first"
 
-      - name: 📂 Sync files
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          local-dir: ./out/
-          server-dir: ./
-          dangerous-clean-slate: false
+      - name: Prepare ZIP and Unzip Script
+        run: |
+          # Nén toàn bộ thư mục out
+          cd out
+          zip -q -r ../build.zip .
+          cd ..
+          
+          # Tạo file php giải nén siêu tốc
+          cat << 'EOF' > unzip.php
+          <?php
+          $zipFile = 'build.zip';
+          $extractPath = './';
+          
+          // Các file/thư mục đặc biệt KHÔNG ĐƯỢC XÓA
+          $keep = ['.', '..', '.htaccess', 'unzip.php', 'build.zip', '.well-known', 'cgi-bin', '.ftpquota'];
+          
+          function deleteDirectory($dir) {
+              if (!file_exists($dir)) return true;
+              if (!is_dir($dir)) return unlink($dir);
+              foreach (scandir($dir) as $item) {
+                  if ($item == '.' || $item == '..') continue;
+                  if (!deleteDirectory($dir . DIRECTORY_SEPARATOR . $item)) return false;
+              }
+              return rmdir($dir);
+          }
+          
+          if (file_exists($zipFile)) {
+              // 1. Dọn dẹp sạch sẽ các file cũ (Tránh đầy dung lượng Hostinger)
+              $files = scandir('./');
+              foreach ($files as $file) {
+                  if (!in_array($file, $keep)) {
+                      is_dir($file) ? deleteDirectory($file) : unlink($file);
+                  }
+              }
+              
+              // 2. Giải nén bản build mới
+              $zip = new ZipArchive;
+              if ($zip->open($zipFile) === TRUE) {
+                  $zip->extractTo($extractPath);
+                  $zip->close();
+                  echo "SUCCESS: Unzipped securely.";
+                  
+                  // 3. Tự hủy để bảo mật
+                  unlink($zipFile);
+                  unlink(__FILE__);
+              } else {
+                  http_response_code(500);
+                  echo "ERROR: Failed to open zip";
+              }
+          } else {
+              http_response_code(404);
+              echo "ERROR: Zip not found";
+          }
+          ?>
+          EOF
+
+      - name: Install lftp
+        run: sudo apt-get update && sudo apt-get install -y lftp
+
+      - name: Upload ZIP via FTP (Super Fast)
+        run: |
+          lftp -c "
+            set ssl:verify-certificate no;
+            set net:timeout 30;
+            open -u ${{ secrets.FTP_USERNAME }},${{ secrets.FTP_PASSWORD }} ${{ secrets.FTP_SERVER }};
+            put build.zip;
+            put unzip.php;
+          "
+
+      - name: Trigger Server-side Unzip
+        run: |
+          echo "Kích hoạt giải nén trên máy chủ Hostinger..."
+          HTTP_STATUS=$(curl -s -o response.txt -w "%{http_code}" https://barishidi.com.vn/unzip.php)
+          
+          if [ "$HTTP_STATUS" -eq 200 ]; then
+            echo "✅ DEPLOY THÀNH CÔNG SIÊU TỐC!"
+            cat response.txt
+          else
+            echo "❌ DEPLOY THẤT BẠI! Mã lỗi HTTP: $HTTP_STATUS"
+            cat response.txt
+            exit 1
+          fi
