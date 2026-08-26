@@ -33,7 +33,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     openGraph: {
       title: post.title,
       description: description,
-      images: post.image ? [{ url: post.image }] : undefined,
+      url: `/kham-pha/${post.slug}`,
+      type: 'article',
+      images: post.image ? [{ url: post.image, width: 1200, height: 630, alt: post.title }] : undefined,
     },
     twitter: {
       card: 'summary_large_image',
