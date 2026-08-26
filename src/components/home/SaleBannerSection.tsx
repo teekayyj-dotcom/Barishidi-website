@@ -22,75 +22,44 @@ export function SaleBannerSection({ bannerInfo }: SaleBannerSectionProps) {
   const mobileImage = bannerInfo?.mobileImage || desktopImage;
 
   return (
-    <section className="relative w-full min-h-[100vh] md:h-[100vh] flex flex-col justify-center bg-black text-[#fffaf2] overflow-hidden">
-      
-      {/* Desktop Background Image */}
-      <div className="hidden md:flex absolute inset-0 w-full h-full items-center justify-center">
+    <section className="relative w-full h-[100vh] flex flex-col justify-center bg-[#171717] text-[#fffaf2] overflow-hidden">
+      <div className="absolute inset-0 w-full h-full">
+        {/* Desktop Image */}
         <img 
           src={desktopImage} 
           alt={title} 
-          className="w-full h-full object-cover"
+          className="absolute inset-0 w-full h-full object-cover hidden md:block"
+        />
+        {/* Mobile Image */}
+        <img 
+          src={mobileImage} 
+          alt={title} 
+          className="absolute inset-0 w-full h-full object-cover block md:hidden"
         />
       </div>
-      
-      {/* Desktop Banner Content Overlay */}
-      <div className="hidden md:flex absolute inset-0 z-10 w-full h-full flex-col items-start justify-end pb-24 px-8 lg:px-12 text-left text-white pointer-events-none bg-gradient-to-t from-black/80 via-black/20 to-transparent">
-        <div className="pointer-events-auto max-w-xl">
-          <h2 className="font-serif text-3xl lg:text-4xl font-normal tracking-normal mb-4 drop-shadow-md">
-            {title}
-          </h2>
-          
-          {bannerInfo?.content ? (
-            <div 
-              className="font-sans text-[16px] text-[#e5e5e5] mb-6 leading-relaxed drop-shadow-md"
-              dangerouslySetInnerHTML={{ __html: bannerInfo.content }}
-            />
-          ) : (
-            <p className="font-sans text-[16px] text-[#e5e5e5] mb-6 leading-relaxed drop-shadow-md">
-              {defaultSubtitle}
-            </p>
-          )}
-          
-          <Link 
-            href="/collections/sale" 
-            className="berluti-link text-white font-serif text-[22px] border-b border-white/80 hover:border-white pb-1 no-underline transition-all duration-300 inline-block w-fit uppercase tracking-[0.1em] drop-shadow-md"
-          >
-            Khám phá ngay
-          </Link>
-        </div>
-      </div>
 
-      {/* Mobile Stacked Content */}
-      <div className="md:hidden flex flex-col w-full items-center justify-center px-4 py-12 text-center text-white relative z-10">
-        <div className="w-full mb-6">
-          <h2 className="font-serif text-4xl font-normal tracking-wide drop-shadow-lg">
+      
+      {/* Banner Content Overlay */}
+      <div className="absolute inset-0 z-10 w-full h-full flex flex-col items-start justify-end pb-16 md:pb-24 px-4 md:px-8 lg:px-12 text-left text-white pointer-events-none bg-gradient-to-t from-black/80 via-black/30 to-transparent">
+        <div className="pointer-events-auto max-w-xl drop-shadow-md">
+          <h2 className="font-serif text-3xl md:text-3xl lg:text-4xl font-normal tracking-wide mb-4">
             {title}
           </h2>
-        </div>
-        
-        <div className="relative w-full h-[30vh] mb-8 overflow-hidden">
-          <img 
-            src={mobileImage} 
-            alt={title} 
-            className="w-full h-full object-cover block"
-          />
-        </div>
-        
-        <div className="w-full flex flex-col items-center">
+          
           {bannerInfo?.content ? (
             <div 
-              className="font-sans text-[17px] text-[#e5e5e5] mb-6 leading-relaxed drop-shadow-md"
+              className="font-sans text-[15px] md:text-[16px] text-[#e5e5e5] mb-6 leading-relaxed"
               dangerouslySetInnerHTML={{ __html: bannerInfo.content }}
             />
           ) : (
-            <p className="font-sans text-[17px] text-[#e5e5e5] mb-6 leading-relaxed drop-shadow-md">
+            <p className="font-sans text-[15px] md:text-[16px] text-[#e5e5e5] mb-6 leading-relaxed">
               {defaultSubtitle}
             </p>
           )}
           
           <Link 
             href="/collections/sale" 
-            className="berluti-link text-white font-serif text-[18px] border-b border-white/80 hover:border-white pb-1 no-underline transition-all duration-300 inline-block w-fit uppercase tracking-[0.1em] drop-shadow-md"
+            className="berluti-link text-white font-serif text-[18px] md:text-[22px] border-b border-white/80 hover:border-white pb-1 no-underline transition-all duration-300 inline-block w-fit uppercase tracking-[0.1em]"
           >
             Khám phá ngay
           </Link>
