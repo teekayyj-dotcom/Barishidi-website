@@ -1,7 +1,34 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { Metadata } from "next";
 
 import { getAllPosts } from "@/lib/api";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const posts = await getAllPosts();
+  const featuredArticle = posts.length > 0 ? posts[0] : null;
+
+  const title = "Khám Phá";
+  const description = "Khám phá tin tức, sự kiện & câu chuyện thương hiệu từ BARISHIDI PARIS.";
+
+  return {
+    title: title,
+    description: description,
+    openGraph: {
+      title: title,
+      description: description,
+      url: "/kham-pha",
+      type: "website",
+      images: featuredArticle?.image ? [{ url: featuredArticle.image, width: 1200, height: 630, alt: title }] : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: title,
+      description: description,
+      images: featuredArticle?.image ? [featuredArticle.image] : undefined,
+    }
+  };
+}
 
 export default async function ExplorePage() {
   const posts = await getAllPosts();

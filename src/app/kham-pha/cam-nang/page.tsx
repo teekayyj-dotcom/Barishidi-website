@@ -1,11 +1,33 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getLookbookCategories } from "@/lib/api";
+import { getLookbookCategories, getLookbooks } from "@/lib/api";
 
-export const metadata = {
-  title: "Cẩm nang phối đồ | BARISHIDI PARIS",
-  description: "Khám phá các danh mục phong cách phối đồ và bộ sưu tập thời trang nam thượng lưu từ Barishidi Paris.",
-};
+export async function generateMetadata() {
+  const lookbooks = await getLookbooks();
+  const latestLookbook = lookbooks.length > 0 ? lookbooks[0] : null;
+  const imageUrl = latestLookbook?.featuredImage?.node?.sourceUrl || latestLookbook?.lookbookFields?.thumbnailImage?.node?.sourceUrl;
+
+  const title = "Cẩm nang phối đồ";
+  const description = "Khám phá các danh mục phong cách phối đồ và bộ sưu tập thời trang nam thượng lưu từ Barishidi Paris.";
+
+  return {
+    title: title,
+    description: description,
+    openGraph: {
+      title: title,
+      description: description,
+      url: "/kham-pha/cam-nang",
+      type: "website",
+      images: imageUrl ? [{ url: imageUrl, width: 1200, height: 630, alt: title }] : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: title,
+      description: description,
+      images: imageUrl ? [imageUrl] : undefined,
+    }
+  };
+}
 
 export const revalidate = 60; // SSG revalidation
 
