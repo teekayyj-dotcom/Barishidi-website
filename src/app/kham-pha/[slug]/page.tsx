@@ -2,6 +2,7 @@ import { getPostBySlug, getAllPosts } from "@/lib/api";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
+import type { Metadata } from "next";
 
 // Next.js SSR real-time rendering
 export async function generateStaticParams() {
@@ -12,6 +13,37 @@ export async function generateStaticParams() {
   return posts.map((post) => ({
     slug: post.href.split('/').pop() || '',
   }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const resolvedParams = await params;
+  const post = await getPostBySlug(resolvedParams.slug);
+
+  if (!post) {
+    return {};
+  }
+
+  // Loại bỏ các thẻ HTML nếu excerpt chứa HTML
+  const stripHtml = (html: string) => html.replace(/<[^>]*>?/gm, '');
+  const description = post.excerpt ? stripHtml(post.excerpt) : "Khám phá bài viết mới từ Barishidi Paris.";
+
+  return {
+    title: post.title,
+    description: description,
+    openGraph: {
+      title: post.title,
+      description: description,
+      url: `/kham-pha/${post.slug}`,
+      type: 'article',
+      images: post.image ? [{ url: post.image, width: 1200, height: 630, alt: post.title }] : undefined,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: post.title,
+      description: description,
+      images: post.image ? [post.image] : undefined,
+    },
+  };
 }
 
 export default async function PostDetailPage({ params }: { params: Promise<{ slug: string }> }) {

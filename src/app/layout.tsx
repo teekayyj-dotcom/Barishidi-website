@@ -21,6 +21,7 @@ const playfairDisplay = Playfair_Display({
 
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://barishidi.com.vn"),
   title: {
     default: "BARISHIDI PARIS",
     template: "%s | BARISHIDI PARIS"
@@ -38,6 +39,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     siteName: "BARISHIDI PARIS",
+    type: "website",
   }
 };
 

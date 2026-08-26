@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import { getLookbookBySlug, getLookbooks, getProductsBySlugs } from "@/lib/api";
 import { ArrowLeft } from "lucide-react";
 
@@ -12,6 +13,37 @@ export async function generateStaticParams() {
   return guides.map((guide) => ({
     id: guide.slug,
   }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const { id } = await params;
+  const guide = await getLookbookBySlug(id);
+
+  if (!guide) {
+    return {};
+  }
+
+  const stripHtml = (html: string) => html.replace(/<[^>]*>?/gm, '');
+  const description = guide.content ? stripHtml(guide.content) : "Khám phá bộ trang phục từ Barishidi Paris.";
+  const imageUrl = guide.featuredImage?.node?.sourceUrl || guide.lookbookFields?.thumbnailImage?.node?.sourceUrl;
+
+  return {
+    title: guide.title,
+    description: description,
+    openGraph: {
+      title: guide.title,
+      description: description,
+      url: `/kham-pha/cam-nang/${guide.slug}`,
+      type: 'article',
+      images: imageUrl ? [{ url: imageUrl, width: 1200, height: 630, alt: guide.title }] : undefined,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: guide.title,
+      description: description,
+      images: imageUrl ? [imageUrl] : undefined,
+    },
+  };
 }
 
 export default async function StyleGuideDetailPage({ params }: { params: Promise<{ id: string }> }) {
