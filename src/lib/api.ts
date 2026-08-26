@@ -1540,6 +1540,13 @@ export async function getSaleBannerInfo() {
             sourceUrl
           }
         }
+        saleBannerFields {
+          mobileImage {
+            node {
+              sourceUrl
+            }
+          }
+        }
       }
     }
   `;
@@ -1549,7 +1556,8 @@ export async function getSaleBannerInfo() {
     return {
       title: data.page.title,
       content: data.page.content,
-      image: data.page.featuredImage?.node?.sourceUrl || null
+      image: data.page.featuredImage?.node?.sourceUrl || null,
+      mobileImage: data.page.saleBannerFields?.mobileImage?.node?.sourceUrl || null
     };
   } catch (error) {
     console.error("Failed to fetch sale banner info", error);

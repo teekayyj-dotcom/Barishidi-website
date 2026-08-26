@@ -6,6 +6,7 @@ interface SaleBannerSectionProps {
     title: string;
     content: string;
     image: string | null;
+    mobileImage?: string | null;
   } | null;
 }
 
@@ -17,7 +18,8 @@ export function SaleBannerSection({ bannerInfo }: SaleBannerSectionProps) {
   // We'll just render it as dangerouslySetInnerHTML if it exists.
   
   const defaultSubtitle = "Cơ hội sở hữu những thiết kế đẳng cấp từ Barishidi Paris với mức giá ưu đãi đặc biệt.";
-  const image = bannerInfo?.image || "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?q=80&w=1600&auto=format&fit=crop";
+  const desktopImage = bannerInfo?.image || "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?q=80&w=1600&auto=format&fit=crop";
+  const mobileImage = bannerInfo?.mobileImage || desktopImage;
 
   return (
     <section className="relative w-full min-h-[100vh] md:h-[100vh] flex flex-col justify-center bg-black text-[#fffaf2] overflow-hidden">
@@ -25,7 +27,7 @@ export function SaleBannerSection({ bannerInfo }: SaleBannerSectionProps) {
       {/* Desktop Background Image */}
       <div className="hidden md:flex absolute inset-0 w-full h-full items-center justify-center">
         <img 
-          src={image} 
+          src={desktopImage} 
           alt={title} 
           className="w-full h-full object-cover"
         />
@@ -68,7 +70,7 @@ export function SaleBannerSection({ bannerInfo }: SaleBannerSectionProps) {
         
         <div className="relative w-full h-[30vh] mb-8 overflow-hidden">
           <img 
-            src={image} 
+            src={mobileImage} 
             alt={title} 
             className="w-full h-full object-cover block"
           />
