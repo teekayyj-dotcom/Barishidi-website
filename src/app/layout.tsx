@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: "BARISHIDI PARIS - KHẲNG ĐỊNH PHONG THÁI, SỞ HỮU THÀNH CÔNG",
-    description: "Khám phá bộ sưu tập thời trang nam cao cấp từ Barishidi: giày tây, trang phục, đồ da và phụ kiện. Bậc thầy của sự thanh lịch, nghệ nhân của sức hút từ năm 1895.",
+    description: "Khám phá bộ sưu tập thời trang nam cao cấp từ Barishidi: giày tây, trang phục, đồ da và phụ kiện.",
     siteName: "BARISHIDI PARIS",
     type: "website",
   },
@@ -66,11 +66,11 @@ export default async function RootLayout({
   let footerMenus: any[] = [];
   let headerMenu: any[] | null = null;
   let showroomsList: any[] = [];
-  
+
   try {
     // Dùng import động hoặc lấy từ api.ts để gọi hàm
     const { getProductsForMultipleCategories, getProducts, getLookbooks, getFeaturedProducts, getTopCategories, getFooterMenus, getHeaderMenu, getShowrooms } = await import('@/lib/api');
-    
+
     const [fetchedFeatured, fetchedTop, fetchedFooterMenus, fetchedHeaderMenu, fetchedShowrooms] = await Promise.all([
       getFeaturedProducts(),
       getTopCategories(),
@@ -83,13 +83,13 @@ export default async function RootLayout({
     footerMenus = fetchedFooterMenus;
     headerMenu = fetchedHeaderMenu;
     showroomsList = fetchedShowrooms;
-    
+
     // Lấy tất cả slug của danh mục
     const allSlugs = categories.map(c => c.slug);
-    
+
     // Gửi 1 request duy nhất tới GraphQL để lấy 3 sản phẩm mới nhất của mỗi danh mục
     initialCategoryProducts = await getProductsForMultipleCategories(allSlugs, 3);
-    
+
     // Thêm danh sách sản phẩm mới nhất toàn hệ thống cho mục "Sản phẩm mới"
     const latestProducts = await getProducts();
     initialCategoryProducts['san-pham-moi'] = latestProducts.slice(0, 3).map((p: any) => ({
@@ -104,11 +104,11 @@ export default async function RootLayout({
     const sanPhamMoiCat = categories.find(c => c.slug === 'san-pham-moi');
     const lookbooks = await getLookbooks();
     const latestLookbook = lookbooks[0];
-    
+
     menuBanners.sale = saleCat?.imageUrl || null;
     menuBanners.sanPhamMoi = sanPhamMoiCat?.imageUrl || null;
-    menuBanners.lookbook = latestLookbook?.featuredImage?.node?.sourceUrl 
-      || latestLookbook?.lookbookFields?.thumbnailImage?.node?.sourceUrl 
+    menuBanners.lookbook = latestLookbook?.featuredImage?.node?.sourceUrl
+      || latestLookbook?.lookbookFields?.thumbnailImage?.node?.sourceUrl
       || "/images/banner-phong-cach-phoi-do.webp";
 
   } catch (error) {
@@ -124,13 +124,13 @@ export default async function RootLayout({
       <body className="min-h-full flex flex-col font-sans" suppressHydrationWarning>
         <AppProviders>
           <SmoothScroll>
-            <Header 
-              categories={categories} 
-              posts={posts.slice(0, 4)} 
+            <Header
+              categories={categories}
+              posts={posts.slice(0, 4)}
               services={services}
-              initialCategoryProducts={initialCategoryProducts} 
-              menuBanners={menuBanners} 
-              searchData={searchData} 
+              initialCategoryProducts={initialCategoryProducts}
+              menuBanners={menuBanners}
+              searchData={searchData}
               mainMenu={headerMenu}
               showrooms={showroomsList}
             />
