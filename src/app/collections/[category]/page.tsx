@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   const rawCatDesc = currentCategory?.description || `Khám phá bộ sưu tập ${catName} đẳng cấp từ BARISHIDI PARIS, được chế tác thủ công bằng kỹ thuật truyền thống kết hợp cùng thiết kế hiện đại.`;
   const catDesc = rawCatDesc.normalize('NFC');
   
-  const fullTitle = `${catName} - BARISHIDI PARIS - KHẲNG ĐỊNH PHONG THÁI, SỞ HỮU THÀNH CÔNG`;
+  const fullTitle = `${catName.toUpperCase()} - BARISHIDI PARIS - KHẲNG ĐỊNH PHONG THÁI, SỞ HỮU THÀNH CÔNG`;
 
   return {
     title: { absolute: fullTitle },

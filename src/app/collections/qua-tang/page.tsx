@@ -5,7 +5,7 @@ import Image from "next/image";
 import type { Metadata } from "next";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const fullTitle = "Quà Tặng - BARISHIDI PARIS - KHẲNG ĐỊNH PHONG THÁI, SỞ HỮU THÀNH CÔNG";
+  const fullTitle = "QUÀ TẶNG - BARISHIDI PARIS - KHẲNG ĐỊNH PHONG THÁI, SỞ HỮU THÀNH CÔNG";
   const catDesc = "Khám phá tuyển tập những món quà hoàn mỹ từ Barishidi Paris, nơi sự tinh tế hòa quyện cùng kỹ nghệ thủ công bậc thầy.";
 
   return {
