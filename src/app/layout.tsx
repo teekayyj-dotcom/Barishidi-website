@@ -23,11 +23,11 @@ const playfairDisplay = Playfair_Display({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://barishidi.com.vn"),
   title: {
-    default: "BARISHIDI PARIS",
+    default: "BARISHIDI PARIS - KHẲNG ĐỊNH PHONG THÁI, SỞ HỮU THÀNH CÔNG",
     template: "%s | BARISHIDI PARIS"
   },
   description:
-    "Discover Barishidi's luxury collection of men's shoes, ready-to-wear, leather goods, and accessories. Master of Elegance, Artisans of Allure since 1895.",
+    "Khám phá bộ sưu tập thời trang nam cao cấp từ Barishidi: giày tây, trang phục, đồ da và phụ kiện. Bậc thầy của sự thanh lịch, nghệ nhân của sức hút từ năm 1895.",
   keywords: [
     "Barishidi",
     "luxury shoes",
@@ -38,8 +38,15 @@ export const metadata: Metadata = {
     "patina",
   ],
   openGraph: {
+    title: "BARISHIDI PARIS - KHẲNG ĐỊNH PHONG THÁI, SỞ HỮU THÀNH CÔNG",
+    description: "Khám phá bộ sưu tập thời trang nam cao cấp từ Barishidi: giày tây, trang phục, đồ da và phụ kiện. Bậc thầy của sự thanh lịch, nghệ nhân của sức hút từ năm 1895.",
     siteName: "BARISHIDI PARIS",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "BARISHIDI PARIS - KHẲNG ĐỊNH PHONG THÁI, SỞ HỮU THÀNH CÔNG",
+    description: "Khám phá bộ sưu tập thời trang nam cao cấp từ Barishidi: giày tây, trang phục, đồ da và phụ kiện. Bậc thầy của sự thanh lịch, nghệ nhân của sức hút từ năm 1895.",
   }
 };
 
