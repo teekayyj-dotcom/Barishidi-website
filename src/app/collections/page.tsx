@@ -1,5 +1,24 @@
 import { CollectionProductGrid } from "@/components/collection/CollectionProductGrid";
 import { getProducts, getAllCategories } from "@/lib/api";
+import type { Metadata } from "next";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const fullTitle = "Tất Cả Sản Phẩm - BARISHIDI PARIS - KHẲNG ĐỊNH PHONG THÁI, SỞ HỮU THÀNH CÔNG";
+  const catDesc = "Khám phá bộ sưu tập thời trang nam cao cấp từ Barishidi: giày tây, trang phục, đồ da và phụ kiện. Bậc thầy của sự thanh lịch, nghệ nhân của sức hút từ năm 1895.";
+
+  return {
+    title: { absolute: fullTitle },
+    description: catDesc,
+    openGraph: {
+      title: fullTitle,
+      description: catDesc,
+    },
+    twitter: {
+      title: fullTitle,
+      description: catDesc,
+    },
+  };
+}
 
 export default async function CollectionsPage() {
   // Fetch real products from WordPress API
