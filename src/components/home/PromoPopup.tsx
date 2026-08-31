@@ -20,14 +20,14 @@ export function PromoPopup({ info }: PromoPopupProps) {
   useEffect(() => {
     if (!info) return;
 
-    // Check localStorage to see if user has already seen the popup
-    const hasSeenPopup = localStorage.getItem("hasSeenPromoPopup");
+    // Check sessionStorage to see if user has already seen the popup in this session
+    const hasSeenPopup = sessionStorage.getItem("hasSeenPromoPopup");
     
     if (!hasSeenPopup) {
       // Show immediately as requested
       setIsOpen(true);
-      // Mark as seen so it doesn't show again
-      localStorage.setItem("hasSeenPromoPopup", "true");
+      // Mark as seen so it doesn't show again this session
+      sessionStorage.setItem("hasSeenPromoPopup", "true");
     }
   }, [info]);
 
