@@ -107,6 +107,55 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
     };
   }, [categories]);
 
+  // 3. Image Preloader (lưu cache hình ảnh vào bộ nhớ trình duyệt để hover không bị delay)
+  useEffect(() => {
+    let isMounted = true;
+    
+    // Đợi trang load xong hoàn toàn (khoảng 3s) rồi mới preload ảnh để không ảnh hưởng tốc độ tải trang ban đầu
+    const timer = setTimeout(() => {
+      if (!isMounted) return;
+      
+      const urlsToPreload = new Set<string>();
+      
+      // Ảnh danh mục
+      categories.forEach(c => {
+        if (c.imageUrl) urlsToPreload.add(c.imageUrl);
+      });
+      
+      // Ảnh banner mega menu
+      if (menuBanners?.sale) urlsToPreload.add(menuBanners.sale);
+      if (menuBanners?.lookbook) urlsToPreload.add(menuBanners.lookbook);
+      if (menuBanners?.sanPhamMoi) urlsToPreload.add(menuBanners.sanPhamMoi);
+      
+      // Ảnh dịch vụ & showroom
+      services.forEach(s => {
+        if (s.image) urlsToPreload.add(s.image);
+      });
+      showrooms.forEach(s => {
+        if (s.imageUrl) urlsToPreload.add(s.imageUrl);
+      });
+      
+      // Ảnh sản phẩm đã fetch
+      Object.values(categoryProducts).forEach(productsList => {
+        productsList.forEach(p => {
+          if (p.image?.sourceUrl) urlsToPreload.add(p.image.sourceUrl);
+        });
+      });
+
+      // Bắt đầu preload
+      urlsToPreload.forEach(url => {
+        const img = new window.Image();
+        img.src = url;
+      });
+      
+    }, 3000);
+    
+    return () => {
+      isMounted = false;
+      clearTimeout(timer);
+    };
+  }, [categories, menuBanners, services, showrooms, categoryProducts]);
+
   // Lọc lấy các danh mục con của mục đang được hover
   let subCategories = categories.filter(c => c.parentSlug === hoveredSlug);
 
