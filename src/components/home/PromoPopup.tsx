@@ -42,12 +42,12 @@ export function PromoPopup({ info }: PromoPopupProps) {
       />
       
       {/* Popup Content */}
-      <div className="relative z-10 w-full max-w-[1000px] bg-background shadow-2xl rounded-sm overflow-hidden flex flex-col md:flex-row animate-in fade-in zoom-in duration-300">
+      <div className="relative z-10 w-full max-w-[800px] bg-background shadow-2xl rounded-sm overflow-hidden flex flex-col animate-in fade-in zoom-in duration-300">
         
         {/* Close Button */}
         <button 
           onClick={() => setIsOpen(false)}
-          className="absolute top-3 right-3 z-20 p-2 bg-black/10 hover:bg-black/20 text-white md:text-foreground md:bg-gray-100 md:hover:bg-gray-200 rounded-full transition-colors"
+          className="absolute top-3 right-3 z-20 p-2 bg-black/20 hover:bg-black/40 text-white rounded-full transition-colors backdrop-blur-sm"
           aria-label="Đóng popup"
         >
           <X className="w-5 h-5" />
@@ -55,7 +55,7 @@ export function PromoPopup({ info }: PromoPopupProps) {
 
         {/* Image Section */}
         {info.image && (
-          <div className="relative w-full md:w-1/2 aspect-square md:aspect-auto min-h-[300px] md:min-h-[500px]">
+          <div className="relative w-full aspect-[3/2]">
             <Image
               src={info.image}
               alt={info.title || "Promo"}
@@ -66,10 +66,7 @@ export function PromoPopup({ info }: PromoPopupProps) {
         )}
 
         {/* Text Section */}
-        <div className={cn(
-          "w-full flex flex-col justify-center p-8 md:p-12 text-center",
-          info.image ? "md:w-1/2" : "md:w-full"
-        )}>
+        <div className="w-full flex flex-col justify-center p-6 md:p-8 text-center">
           <h2 className="text-3xl md:text-4xl font-serif text-primary mb-4 leading-tight">
             {info.title}
           </h2>
