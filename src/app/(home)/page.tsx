@@ -5,7 +5,8 @@ import { ProductCarousel } from "@/components/home/ProductCarousel";
 import { ServicesSection } from "@/components/home/ServicesSection";
 import { HomeVideo } from "@/components/home/HomeVideo";
 import { SaleBannerSection } from "@/components/home/SaleBannerSection";
-import { getFeaturedProducts, getAllCategories, getHeaderMenu, getHomeVideo, getExclusiveServices, getSaleBannerInfo, getLookbooks } from "@/lib/api";
+import { PromoPopup } from "@/components/home/PromoPopup";
+import { getFeaturedProducts, getAllCategories, getHeaderMenu, getHomeVideo, getExclusiveServices, getSaleBannerInfo, getLookbooks, getPromoPopupInfo } from "@/lib/api";
 import type { Metadata } from "next";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -34,6 +35,7 @@ export default async function Home() {
   const homeVideoUrl = await getHomeVideo();
   const exclusiveServices = await getExclusiveServices();
   const saleBannerInfo = await getSaleBannerInfo();
+  const promoPopupInfo = await getPromoPopupInfo();
 
   // Đồng bộ Collection Slider với Header Menu (chỉ lấy các mục có ảnh từ danh mục)
   let sliderCollections: any[] = [];
@@ -72,6 +74,7 @@ export default async function Home() {
 
   return (
     <main className="relative w-full">
+      <PromoPopup info={promoPopupInfo} />
       <HeroSection />
       <HomeVideo videoUrl={homeVideoUrl} />
       

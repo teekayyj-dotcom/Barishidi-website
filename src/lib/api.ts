@@ -1529,6 +1529,34 @@ export async function createWooCommerceOrder(payload: CreateOrderPayload) {
   return data;
 }
 
+export async function getPromoPopupInfo() {
+  const query = `
+    query GetPromoPopup {
+      page(id: "promo-popup", idType: URI) {
+        title
+        content
+        featuredImage {
+          node {
+            sourceUrl
+          }
+        }
+      }
+    }
+  `;
+  try {
+    const data = await fetchGraphQL(query);
+    if (!data?.page) return null;
+    return {
+      title: data.page.title,
+      content: data.page.content,
+      image: data.page.featuredImage?.node?.sourceUrl || null,
+    };
+  } catch (error) {
+    console.error('Error fetching promo popup info:', error);
+    return null;
+  }
+}
+
 export async function getSaleBannerInfo() {
   const query = `
     query GetSaleBanner {
