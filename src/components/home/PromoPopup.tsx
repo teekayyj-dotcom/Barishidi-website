@@ -42,7 +42,7 @@ export function PromoPopup({ info }: PromoPopupProps) {
       />
       
       {/* Popup Content */}
-      <div className="relative z-10 w-full max-w-[800px] bg-background shadow-2xl rounded-sm overflow-hidden flex flex-col md:flex-row animate-in fade-in zoom-in duration-300">
+      <div className="relative z-10 w-full max-w-[1000px] bg-background shadow-2xl rounded-sm overflow-hidden flex flex-col md:flex-row animate-in fade-in zoom-in duration-300">
         
         {/* Close Button */}
         <button 
@@ -55,7 +55,7 @@ export function PromoPopup({ info }: PromoPopupProps) {
 
         {/* Image Section */}
         {info.image && (
-          <div className="relative w-full md:w-1/2 aspect-square md:aspect-auto min-h-[300px] md:min-h-[450px]">
+          <div className="relative w-full md:w-1/2 aspect-square md:aspect-auto min-h-[300px] md:min-h-[500px]">
             <Image
               src={info.image}
               alt={info.title || "Promo"}
@@ -79,13 +79,21 @@ export function PromoPopup({ info }: PromoPopupProps) {
             dangerouslySetInnerHTML={{ __html: info.content }}
           />
 
-          <Link
-            href="/collections/sale"
-            onClick={() => setIsOpen(false)}
-            className="inline-block border border-primary bg-primary text-primary-foreground px-8 py-3 text-[13px] uppercase tracking-widest hover:bg-transparent hover:text-primary transition-colors w-fit mx-auto"
-          >
-            Khám Phá Ngay
-          </Link>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Link
+              href="/collections/sale"
+              onClick={() => setIsOpen(false)}
+              className="inline-flex justify-center border border-primary bg-primary text-primary-foreground px-8 py-3 text-[13px] uppercase tracking-widest hover:bg-transparent hover:text-primary transition-colors w-full sm:w-auto min-w-[160px]"
+            >
+              Khám Phá Ngay
+            </Link>
+            <button
+              onClick={() => setIsOpen(false)}
+              className="inline-flex justify-center border border-gray-300 bg-transparent text-gray-500 px-8 py-3 text-[13px] uppercase tracking-widest hover:bg-gray-100 hover:text-gray-900 transition-colors w-full sm:w-auto min-w-[160px]"
+            >
+              Bỏ qua
+            </button>
+          </div>
         </div>
       </div>
     </div>
