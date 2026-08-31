@@ -84,12 +84,6 @@ export function PromoPopup({ info }: PromoPopupProps) {
             >
               Khám Phá Ngay
             </Link>
-            <button
-              onClick={() => setIsOpen(false)}
-              className="inline-flex justify-center border border-gray-300 bg-transparent text-gray-500 px-8 py-3 text-[13px] uppercase tracking-widest hover:bg-gray-100 hover:text-gray-900 transition-colors w-full sm:w-auto min-w-[160px]"
-            >
-              Bỏ qua
-            </button>
           </div>
         </div>
       </div>
