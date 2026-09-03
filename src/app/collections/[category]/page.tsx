@@ -58,6 +58,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
   const currentCategory = allCategories.find((c: any) => c.slug === categorySlug);
   
   const bgImage = currentCategory?.imageUrl || "https://images.unsplash.com/photo-1594938298596-8809ff8f9a94?q=80&w=1600&auto=format&fit=crop";
+  const mobileBgImage = currentCategory?.mobileImageUrl || bgImage;
   const rawCatName = currentCategory?.name || categorySlug.replace(/-/g, ' ');
   const catName = rawCatName.normalize('NFC');
   const rawCatDesc = currentCategory?.description || `Khám phá bộ sưu tập ${catName} đẳng cấp từ Barishidi Paris, được chế tác thủ công bằng kỹ thuật truyền thống kết hợp cùng thiết kế hiện đại.`;
@@ -68,10 +69,17 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
       
       {/* Category Hero Banner */}
       <section className="relative w-full h-[60vh] md:h-[70vh] min-h-[400px] overflow-hidden">
+        {/* Desktop Image */}
         <img 
           src={bgImage} 
           alt={catName}
-          className="absolute inset-0 w-full h-full object-cover object-center"
+          className="absolute inset-0 w-full h-full object-cover object-center hidden md:block"
+        />
+        {/* Mobile Image */}
+        <img 
+          src={mobileBgImage} 
+          alt={catName}
+          className="absolute inset-0 w-full h-full object-cover object-center block md:hidden"
         />
         {/* Dark overlay gradients */}
         <div className="absolute inset-0 bg-black/20" />

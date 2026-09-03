@@ -996,6 +996,13 @@ const GET_ALL_CATEGORIES = `
         image {
           sourceUrl
         }
+        categoryFields {
+          mobileImage {
+            node {
+              sourceUrl
+            }
+          }
+        }
         parent {
           node {
             slug
@@ -1013,6 +1020,7 @@ export interface CategoryData {
   description: string | null;
   parentSlug: string | null;
   imageUrl: string | null;
+  mobileImageUrl?: string | null;
   pinnedSlugs?: string[];
 }
 
@@ -1097,6 +1105,7 @@ export async function getAllCategories(): Promise<CategoryData[]> {
       description: cleanDescription,
       parentSlug: node.parent?.node?.slug || null,
       imageUrl: node.image?.sourceUrl || null,
+      mobileImageUrl: node.categoryFields?.mobileImage?.node?.sourceUrl || null,
       pinnedSlugs,
     };
   });
