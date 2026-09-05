@@ -52,6 +52,7 @@ export async function fetchGraphQL(query: string, variables = {}, nextOptions?: 
   let fetchUrl = WP_URL;
   const headers: Record<string, string> = { 
     "Content-Type": "application/json",
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
   };
 
   try {
@@ -68,7 +69,11 @@ export async function fetchGraphQL(query: string, variables = {}, nextOptions?: 
   }
   
   let res;
-  let retries = 3;
+  let retries = 5;
+  
+  // Stagger initial parallel requests to prevent Hostinger from blocking IPs due to simultaneous TCP connections
+  await new Promise(resolve => setTimeout(resolve, Math.random() * 1500));
+
   while (retries > 0) {
     try {
       res = await fetch(fetchUrl, {
@@ -84,8 +89,9 @@ export async function fetchGraphQL(query: string, variables = {}, nextOptions?: 
       console.error(`Fetch failed (retries left: ${retries - 1}):`, error);
       retries--;
       if (retries === 0) throw error;
-      // Wait 2 seconds before retrying
-      await new Promise(resolve => setTimeout(resolve, 2000));
+      // Exponential backoff with jitter: 2s, 4s, 8s, 16s + random 1-2s
+      const delay = (Math.pow(2, 5 - retries) * 1000) + (Math.random() * 2000);
+      await new Promise(resolve => setTimeout(resolve, delay));
     }
   }
 
