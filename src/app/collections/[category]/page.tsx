@@ -57,7 +57,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
   const allCategories = await getAllCategories();
   const currentCategory = allCategories.find((c: any) => c.slug === categorySlug);
   
-  const bgImage = currentCategory?.imageUrl || "https://images.unsplash.com/photo-1594938298596-8809ff8f9a94?q=80&w=1600&auto=format&fit=crop";
+  const bgImage = currentCategory?.imageUrl || "/images/banner-phong-cach-phoi-do.webp";
   const mobileBgImage = currentCategory?.mobileImageUrl || bgImage;
   const rawCatName = currentCategory?.name || categorySlug.replace(/-/g, ' ');
   const catName = rawCatName.normalize('NFC');

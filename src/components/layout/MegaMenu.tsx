@@ -12,13 +12,14 @@ interface MegaMenuProps {
   posts?: PostData[];
   services?: PostData[];
   hoveredSlug?: string;
+  hoveredMenu?: any;
   initialCategoryProducts?: Record<string, any[]>;
   menuBanners?: { sale: string | null, lookbook: string | null, sanPhamMoi: string | null };
   showrooms?: any[];
   onClick?: () => void;
 }
 
-export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], posts = [], services = [], showrooms = [], hoveredSlug, initialCategoryProducts = {}, menuBanners, onClick }: MegaMenuProps) {
+export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], posts = [], services = [], showrooms = [], hoveredSlug, hoveredMenu, initialCategoryProducts = {}, menuBanners, onClick }: MegaMenuProps) {
   const [hoveredSubSlug, setHoveredSubSlug] = useState<string | null>(null);
   const [fetchedProducts, setFetchedProducts] = useState<Record<string, any[]>>({});
 
@@ -158,7 +159,13 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
 
   // Lọc lấy các danh mục con của mục đang được hover
   let subCategories = categories.filter(c => c.parentSlug === hoveredSlug);
-
+  if (hoveredMenu && hoveredMenu.subcategories && hoveredMenu.subcategories.length > 0) {
+    subCategories = hoveredMenu.subcategories.map((sub: any) => ({
+      id: sub.slug || sub.href,
+      name: sub.title,
+      slug: sub.slug || sub.href.split('/').filter(Boolean).pop(),
+    }));
+  }
 
   
   // Có hiển thị phần "Khám phá theo danh mục" hay không?
@@ -166,8 +173,8 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
 
   const displayImage = activeCategory?.imageUrl 
     || (hoveredSlug === 'san-pham-moi' ? menuBanners?.sanPhamMoi : null) 
-    || "https://images.unsplash.com/photo-1594938298596-8809ff8f9a94?q=80&w=600&h=800&auto=format&fit=crop";
-  const displayName = activeCategory?.name || (hoveredSlug === 'san-pham-moi' ? "Sản phẩm mới" : "Khám phá");
+    || "/images/hero-banner.png";
+  const displayName = activeCategory?.name || (hoveredSlug === 'san-pham-moi' ? "Sản phẩm mới" : hoveredMenu?.label || "Khám phá");
 
   const fallbackDichVuItems = [
     {
@@ -204,7 +211,7 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
         id: `showroom-${idx}`,
         title: s.name,
         href: "/showroom",
-        image: s.imageUrl || "https://images.unsplash.com/photo-1541887373562-b43a903c7ea5?q=80&w=600&auto=format&fit=crop"
+        image: s.imageUrl || "/images/hero-banner.png"
       }))
     : [];
 
@@ -238,7 +245,7 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
             {displayItems.map(post => (
               <Link key={post.id} href={post.href} className="relative h-[350px] md:h-[400px] group overflow-hidden block bg-[#f5f5f5]">
                 <img 
-                  src={post.image || "https://images.unsplash.com/photo-1594938298596-8809ff8f9a94?q=80&w=600&h=800&auto=format&fit=crop"} 
+                  src={post.image || "/images/banner-phong-cach-phoi-do.webp"} 
                   alt={post.title} 
                   className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
                 />
@@ -298,7 +305,7 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
                 <Link href={`/product/${product.slug}`} key={product.databaseId || idx} className="flex gap-4 group cursor-pointer">
                   <div className="w-[80px] h-[100px] bg-gray-200 overflow-hidden flex-shrink-0">
                     <img 
-                      src={product.image?.sourceUrl || "https://images.unsplash.com/photo-1593030761757-71fae4630b14?q=80&w=200&h=250&auto=format&fit=crop"} 
+                      src={product.image?.sourceUrl || "/images/banner-phong-cach-phoi-do.webp"} 
                       alt={product.name} 
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
                     />
@@ -320,7 +327,7 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
           <div className="flex flex-col gap-6 h-full min-h-[400px]">
             {/* Thumbnail 1 */}
             <Link href="/collections/sale" className="relative flex-1 group overflow-hidden cursor-pointer">
-              <img src={menuBanners?.sale || "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?q=80&w=400&h=500&auto=format&fit=crop"} alt="End of season sale" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+              <img src={menuBanners?.sale || "/images/hero-banner.png"} alt="End of season sale" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
               <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors duration-500"></div>
               <div className="absolute inset-0 flex flex-col items-center justify-center p-4 text-center text-white">
                 <h2 className="font-serif text-[18px] lg:text-[22px] uppercase drop-shadow-md">
@@ -331,7 +338,7 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
             
             {/* Thumbnail 2 */}
             <Link href="/kham-pha/cam-nang" className="relative flex-1 group overflow-hidden cursor-pointer">
-              <img src={menuBanners?.lookbook || "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=400&h=500&auto=format&fit=crop"} alt="Cẩm nang phối đồ" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+              <img src={menuBanners?.lookbook || "/images/banner-phong-cach-phoi-do.webp"} alt="Cẩm nang phối đồ" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
               <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors duration-500"></div>
               <div className="absolute inset-0 flex flex-col items-center justify-center p-4 text-center text-white">
                 <h2 className="font-serif text-[18px] lg:text-[22px] uppercase drop-shadow-md">
@@ -348,6 +355,12 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
               src={displayImage} 
               alt={displayName} 
               className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
+              onError={(e) => {
+                const target = e.target as HTMLImageElement;
+                if (!target.src.includes('/images/hero-banner.png')) {
+                  target.src = "/images/hero-banner.png";
+                }
+              }}
             />
             <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors duration-500"></div>
             <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-white">
@@ -356,7 +369,7 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
                   i === Math.floor(arr.length / 2) ? <span key={i}><br/>{word} </span> : <span key={i}>{word} </span>
                 )}
               </h2>
-              <Link href={activeCategory ? `/collections/${activeCategory.slug}` : "/collections"} className="text-[11px] font-sans uppercase tracking-[0.15em] border border-white/80 px-6 py-3 hover:bg-white hover:text-black transition-colors duration-300">
+              <Link href={activeCategory ? `/collections/${activeCategory.slug}` : (hoveredMenu?.href || "/collections")} className="text-[11px] font-sans uppercase tracking-[0.15em] border border-white/80 px-6 py-3 hover:bg-white hover:text-black transition-colors duration-300">
                 Khám phá ngay
               </Link>
             </div>

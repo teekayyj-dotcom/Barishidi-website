@@ -71,6 +71,11 @@ export function Header({ transparentOnTop = true, categories = [], posts = [], s
   
   const navLinks = mainMenu && mainMenu.length > 0 ? mainMenu : NAVIGATION_LINKS;
 
+  const [isMounted, setIsMounted] = useState(false);
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
   // Show header when cart or wishlist count increases
   useEffect(() => {
     if (cartCount > prevCartCount || wishlistCount > prevWishlistCount) {
@@ -262,7 +267,7 @@ export function Header({ transparentOnTop = true, categories = [], posts = [], s
               aria-label="Wishlist"
             >
               <HeartIcon className="w-5 h-5 md:w-[18px] md:h-[18px]" />
-              {wishlistCount > 0 && (
+              {isMounted && wishlistCount > 0 && (
                 <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full">
                   {wishlistCount}
                 </span>
@@ -276,7 +281,7 @@ export function Header({ transparentOnTop = true, categories = [], posts = [], s
               aria-label="Shopping bag"
             >
               <ShoppingBagIcon className="w-5 h-5 md:w-[18px] md:h-[18px]" />
-              {cartCount > 0 && (
+              {isMounted && cartCount > 0 && (
                 <span className="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full">
                   {cartCount}
                 </span>
@@ -324,6 +329,7 @@ export function Header({ transparentOnTop = true, categories = [], posts = [], s
           posts={posts}
           services={services}
           hoveredSlug={hoveredMenu?.slug}
+          hoveredMenu={hoveredMenu}
           initialCategoryProducts={initialCategoryProducts}
           menuBanners={menuBanners}
           showrooms={showrooms}

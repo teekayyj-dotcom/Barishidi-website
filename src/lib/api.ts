@@ -396,7 +396,8 @@ export async function getHeaderMenu() {
     if (item.parentId && itemsMap[item.parentId]) {
       itemsMap[item.parentId].subcategories.push({
         title: item.label,
-        href: item.href
+        href: item.href,
+        slug: item.slug
       });
     } else {
       tree.push(item);

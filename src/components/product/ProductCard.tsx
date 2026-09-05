@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
@@ -33,6 +34,11 @@ export function ProductCard({ product, className }: ProductCardProps) {
   const { addToCart } = useCart();
   const isWishlisted = isInWishlist(product.id || product.name);
 
+  const [isMounted, setIsMounted] = useState(false);
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
   return (
     <Link
       href={product.href}
@@ -58,7 +64,8 @@ export function ProductCard({ product, className }: ProductCardProps) {
         <button
           className={cn(
             "absolute top-3 right-3 p-2 bg-white/80 rounded-full transition-all z-10",
-            isWishlisted ? "opacity-100 text-red-500" : "opacity-0 group-hover:opacity-100 text-gray-500 hover:text-red-500"
+            isMounted && isWishlisted ? "text-red-500 hover:text-red-600" : "text-gray-500 hover:text-gray-900",
+            "md:opacity-0 group-hover:opacity-100"
           )}
           aria-label={`Add ${product.name} to wishlist`}
           onClick={(e) => {

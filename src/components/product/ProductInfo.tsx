@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
@@ -31,6 +31,11 @@ export function ProductInfo({ product, title, price, description }: ProductInfoP
   const [selectedColor, setSelectedColor] = useState<string | null>(colors.length > 0 ? colors[0].name : null);
   const [isSizeDrawerOpen, setIsSizeDrawerOpen] = useState(false);
   const [isAddedFeedback, setIsAddedFeedback] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   const defaultImage = product.gallery && product.gallery.length > 0 ? product.gallery[0] : "/images/placeholder.png";
 
@@ -62,7 +67,7 @@ export function ProductInfo({ product, title, price, description }: ProductInfoP
           <div className="flex items-center gap-4">
             <button 
               onClick={() => toggleWishlist(product)}
-              className={cn("transition-colors", isWishlisted ? "text-red-500" : "hover:text-gray-900")}
+              className={cn("transition-colors", isMounted && isWishlisted ? "text-red-500" : "hover:text-gray-900")}
               aria-label="Wishlist"
             >
               <HeartIcon className="w-6 h-6" />
