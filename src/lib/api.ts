@@ -108,8 +108,12 @@ export async function fetchGraphQL(query: string, variables = {}, nextOptions?: 
 
 // 1. Lấy danh sách sản phẩm
 const GET_PRODUCTS_QUERY = `
-  query GetProducts {
-    products(first: 100) {
+  query GetProducts($after: String) {
+    products(first: 100, after: $after) {
+      pageInfo {
+        hasNextPage
+        endCursor
+      }
       nodes {
         databaseId
         name
@@ -190,8 +194,12 @@ export async function getProducts(): Promise<Product[]> {
 
 // 2. Lấy tất cả ID sản phẩm (cho generateStaticParams)
 const GET_ALL_PRODUCT_IDS = `
-  query GetAllProductIds {
-    products(first: 100) {
+  query GetAllProductIds($after: String) {
+    products(first: 100, after: $after) {
+      pageInfo {
+        hasNextPage
+        endCursor
+      }
       nodes {
         slug
       }
@@ -200,9 +208,23 @@ const GET_ALL_PRODUCT_IDS = `
 `;
 
 export async function getAllProductIds(): Promise<string[]> {
-  const data = await fetchGraphQL(GET_ALL_PRODUCT_IDS);
-  if (!data?.products?.nodes) return [];
-  return data.products.nodes.map((node: any) => node.slug).filter(Boolean);
+  let allSlugs: string[] = [];
+  let hasNextPage = true;
+  let after: string | null = null;
+
+  while (hasNextPage) {
+    const data = await fetchGraphQL(GET_ALL_PRODUCT_IDS, { after });
+    if (!data?.products?.nodes) break;
+    
+    allSlugs = allSlugs.concat(data.products.nodes.map((node: any) => node.slug).filter(Boolean));
+    
+    if (data.products.pageInfo?.hasNextPage) {
+      after = data.products.pageInfo.endCursor;
+    } else {
+      hasNextPage = false;
+    }
+  }
+  return allSlugs;
 }
 
 // Lấy sản phẩm theo danh mục
