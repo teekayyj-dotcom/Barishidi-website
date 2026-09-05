@@ -999,13 +999,7 @@ const GET_ALL_CATEGORIES = `
         image {
           sourceUrl
         }
-        categoryFields {
-          mobileImage {
-            node {
-              sourceUrl
-            }
-          }
-        }
+
         parent {
           node {
             slug
