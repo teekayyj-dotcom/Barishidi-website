@@ -312,6 +312,7 @@ export async function getProductsBySlugs(slugs: string[], first: number = 20): P
 // --- Cẩm nang phối đồ (Lookbooks) ---
 
 const GET_HEADER_MENU = `
+  # Cache buster 1
   query GetHeaderMenu {
     menus {
       nodes {
@@ -987,6 +988,7 @@ export async function getProductsByCategory(categorySlug: string): Promise<Produ
 
 // 6. Lấy toàn bộ chi tiết Category (cho Mega Menu)
 const GET_ALL_CATEGORIES = `
+  # Cache buster 1
   query GetAllCategories {
     productCategories(first: 50, where: { hideEmpty: false }) {
       nodes {
