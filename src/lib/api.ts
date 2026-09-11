@@ -172,13 +172,26 @@ function extractAttributeTerms(node: any, slugs: string[]): string {
 }
 
 export async function getProducts(): Promise<Product[]> {
-  const data = await fetchGraphQL(GET_PRODUCTS_QUERY);
-  
-  if (!data?.products?.nodes) {
-    return []; // Return empty if no products
+  let allNodes: any[] = [];
+  let hasNextPage = true;
+  let after: string | null = null;
+
+  while (hasNextPage) {
+    const data = await fetchGraphQL(GET_PRODUCTS_QUERY, { after });
+    if (!data?.products?.nodes) break;
+    
+    allNodes = allNodes.concat(data.products.nodes);
+    
+    if (data.products.pageInfo?.hasNextPage) {
+      after = data.products.pageInfo.endCursor;
+    } else {
+      hasNextPage = false;
+    }
   }
 
-  return data.products.nodes.map((node: any) => {
+  if (allNodes.length === 0) return [];
+
+  return allNodes.map((node: any) => {
     const rawPrice = formatVndPrice(node.price);
     
     const material = extractAttributeTerms(node, ['pa_chat-lieu', 'chat-lieu', 'pa_material', 'material']) || "Premium Material";
@@ -943,8 +956,12 @@ export async function getCategorySlugs(): Promise<string[]> {
 
 // 5. Lấy sản phẩm theo Category Slug
 const GET_PRODUCTS_BY_CATEGORY = `
-  query GetProductsByCategory($categoryName: String!) {
-    products(where: { categoryIn: [$categoryName] }, first: 100) {
+  query GetProductsByCategory($categoryName: String!, $after: String) {
+    products(where: { categoryIn: [$categoryName] }, first: 100, after: $after) {
+      pageInfo {
+        hasNextPage
+        endCursor
+      }
       nodes {
         databaseId
         name
@@ -987,13 +1004,28 @@ const GET_PRODUCTS_BY_CATEGORY = `
 `;
 
 export async function getProductsByCategory(categorySlug: string): Promise<Product[]> {
-  const data = await fetchGraphQL(GET_PRODUCTS_BY_CATEGORY, { categoryName: categorySlug });
-  
-  if (!data?.products?.nodes) {
+  let allNodes: any[] = [];
+  let hasNextPage = true;
+  let after: string | null = null;
+
+  while (hasNextPage) {
+    const data = await fetchGraphQL(GET_PRODUCTS_BY_CATEGORY, { categoryName: categorySlug, after });
+    if (!data?.products?.nodes) break;
+    
+    allNodes = allNodes.concat(data.products.nodes);
+    
+    if (data.products.pageInfo?.hasNextPage) {
+      after = data.products.pageInfo.endCursor;
+    } else {
+      hasNextPage = false;
+    }
+  }
+
+  if (allNodes.length === 0) {
     return [];
   }
 
-  return data.products.nodes.map((node: any) => {
+  return allNodes.map((node: any) => {
     const rawPrice = node.price ? formatVndPrice(node.price) : "Liên hệ";
     
     const material = extractAttributeTerms(node, ['pa_chat-lieu', 'chat-lieu', 'pa_material', 'material']) || "Premium Material";
