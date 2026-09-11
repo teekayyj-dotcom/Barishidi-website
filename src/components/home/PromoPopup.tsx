@@ -67,7 +67,7 @@ export function PromoPopup({ info }: PromoPopupProps) {
 
         {/* Text Section */}
         <div className="w-full flex flex-col justify-center p-6 md:p-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-serif text-primary mb-4 leading-tight">
+          <h2 className="text-3xl md:text-4xl font-serif text-primary mb-4 leading-tight lining-nums">
             {info.title}
           </h2>
           
