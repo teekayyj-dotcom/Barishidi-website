@@ -95,14 +95,14 @@ export function MobileMenu({ isOpen, onClose, mainMenu, categories = [] }: Mobil
           const subs = categories.filter(c => c.parentSlug === item.slug);
           if (subs.length > 0) {
             subcategories = subs.map(sub => ({
-              title: sub.name,
+              title: sub.name || sub.title || sub.label || "Sub",
               href: `/collections/${sub.slug}`,
               image: sub.imageUrl
             }));
             
             // Add a "View all" option at the beginning
             subcategories.unshift({
-              title: `Tất cả ${item.label}`,
+              title: `Tất cả ${item.title || item.label || ""}`,
               href: item.href,
               image: heroImage
             });
@@ -110,7 +110,7 @@ export function MobileMenu({ isOpen, onClose, mainMenu, categories = [] }: Mobil
         }
         
         return {
-          title: item.label,
+          title: item.title || item.label || "Menu",
           href: item.href,
           heroImage,
           subcategories
@@ -124,6 +124,7 @@ export function MobileMenu({ isOpen, onClose, mainMenu, categories = [] }: Mobil
   };
 
   const activeCategory = activePanelIndex !== null ? navCategories[activePanelIndex] : null;
+  // console.log("activeCategory", activeCategory);
 
   return (
     <>
