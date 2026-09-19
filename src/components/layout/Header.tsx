@@ -163,11 +163,15 @@ export function Header({ transparentOnTop = true, categories = [], posts = [], s
   useEffect(() => {
     if (isMenuOpen) {
       document.body.style.overflow = "hidden";
+      // iOS Safari fix
+      document.body.classList.add('mobile-menu-open');
     } else {
       document.body.style.overflow = "";
+      document.body.classList.remove('mobile-menu-open');
     }
     return () => {
       document.body.style.overflow = "";
+      document.body.classList.remove('mobile-menu-open');
     };
   }, [isMenuOpen]);
 

@@ -172,9 +172,9 @@ export function MobileMenu({ isOpen, onClose, mainMenu, categories = [], initial
           </button>
         </div>
 
-        <div className="overflow-y-auto flex-grow flex flex-col">
+        <div className="overflow-y-auto overscroll-none flex-grow flex flex-col">
           {/* Category List */}
-          <ul className="py-6 flex-grow">
+          <ul className="py-6">
             {navCategories.map((category, index) => (
               <li key={category.title}>
                 {category.subcategories ? (
@@ -246,7 +246,7 @@ export function MobileMenu({ isOpen, onClose, mainMenu, categories = [], initial
           </button>
         </div>
 
-        <div className="overflow-y-auto flex-grow flex flex-col">
+        <div className="overflow-y-auto overscroll-none flex-grow flex flex-col">
           <ul className="py-6 flex-grow">
             {activeCategory?.subcategories?.map((sub: any, idx: number) => (
               <li key={sub.title} className={cn(idx === 0 ? "mb-4" : "")}>
@@ -264,7 +264,7 @@ export function MobileMenu({ isOpen, onClose, mainMenu, categories = [], initial
 
           {/* 3 Featured Products for Category */}
           {activeCategory?.slug && initialCategoryProducts[activeCategory.slug] && initialCategoryProducts[activeCategory.slug].length > 0 && (
-            <div className="w-full mt-auto flex-shrink-0 px-8 py-6 bg-[#222]">
+            <div className="w-full px-8 pb-8 pt-2">
               <h3 className="text-[#a3a3a3] uppercase text-[11px] tracking-[0.1em] font-sans mb-4">Sản phẩm nổi bật</h3>
               <div className="flex flex-col gap-4">
                 {initialCategoryProducts[activeCategory.slug].slice(0, 3).map((product: any, idx: number) => (
@@ -273,7 +273,7 @@ export function MobileMenu({ isOpen, onClose, mainMenu, categories = [], initial
                       <img 
                         src={product.image?.sourceUrl || "/images/banner-phong-cach-phoi-do.webp"} 
                         alt={product.name} 
-                        className="w-full h-[100dvh] object-cover group-hover:scale-105 transition-transform duration-500" 
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
                       />
                     </div>
                     <div className="flex flex-col justify-center">

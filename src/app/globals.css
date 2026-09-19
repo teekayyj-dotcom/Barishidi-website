@@ -325,3 +325,10 @@
   display: table;
   clear: both;
 }
+
+/* iOS Safari Scroll Lock */
+body.mobile-menu-open {
+  overflow: hidden;
+  touch-action: none;
+  overscroll-behavior: none;
+}
