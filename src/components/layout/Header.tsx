@@ -338,7 +338,7 @@ export function Header({ transparentOnTop = true, categories = [], posts = [], s
       </header>
 
       {/* Mobile Menu Overlay */}
-      <MobileMenu isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} mainMenu={navLinks} categories={categories} />
+      <MobileMenu isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} mainMenu={navLinks} categories={categories} initialCategoryProducts={initialCategoryProducts} />
 
       {/* Search Drawer Overlay */}
       <SearchBar 

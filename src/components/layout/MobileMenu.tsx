@@ -19,11 +19,13 @@ interface MobileMenuProps {
   onClose: () => void;
   mainMenu?: any[] | null;
   categories?: any[];
+  initialCategoryProducts?: Record<string, any[]>;
 }
 
 interface NavCategory {
   title: string;
   href: string;
+  slug?: string;
   heroImage?: string;
   subcategories?: { title: string; href: string; image?: string }[];
 }
@@ -77,7 +79,7 @@ const NAV_CATEGORIES: NavCategory[] = [
   { title: "Khám phá", href: "/kham-pha" },
 ];
 
-export function MobileMenu({ isOpen, onClose, mainMenu, categories = [] }: MobileMenuProps) {
+export function MobileMenu({ isOpen, onClose, mainMenu, categories = [], initialCategoryProducts = {} }: MobileMenuProps) {
   const [activePanelIndex, setActivePanelIndex] = useState<number | null>(null);
   
   // Normalize menu to format expected by MobileMenu
@@ -110,6 +112,7 @@ export function MobileMenu({ isOpen, onClose, mainMenu, categories = [] }: Mobil
         }
         
         return {
+          slug: item.slug,
           title: item.title || item.label || "Menu",
           href: item.href,
           heroImage,
@@ -141,7 +144,7 @@ export function MobileMenu({ isOpen, onClose, mainMenu, categories = [] }: Mobil
       {/* Menu Wrapper (Handles open/close and clipping) */}
       <div 
         className={cn(
-          "fixed top-0 left-0 h-full w-full max-w-[420px] z-[70] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] overflow-hidden lg:hidden",
+          "fixed top-0 left-0 h-[100dvh] w-full max-w-[420px] z-[70] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] overflow-hidden lg:hidden",
           isOpen ? "translate-x-0" : "-translate-x-full"
         )}
       >
@@ -258,16 +261,32 @@ export function MobileMenu({ isOpen, onClose, mainMenu, categories = [] }: Mobil
             ))}
           </ul>
           
-          {/* Hero Banner for Category */}
-          {activeCategory?.heroImage && (
-            <div className="w-full mt-auto flex-shrink-0 bg-[#222]">
-              <img 
-                src={activeCategory.heroImage} 
-                alt={activeCategory.title} 
-                className="w-full h-[250px] object-cover"
-              />
+
+          {/* 3 Featured Products for Category */}
+          {activeCategory?.slug && initialCategoryProducts[activeCategory.slug] && initialCategoryProducts[activeCategory.slug].length > 0 && (
+            <div className="w-full mt-auto flex-shrink-0 px-8 py-6 bg-[#222]">
+              <h3 className="text-[#a3a3a3] uppercase text-[11px] tracking-[0.1em] font-sans mb-4">Sản phẩm nổi bật</h3>
+              <div className="flex flex-col gap-4">
+                {initialCategoryProducts[activeCategory.slug].slice(0, 3).map((product: any, idx: number) => (
+                  <Link href={`/product/${product.slug}`} key={product.databaseId || idx} className="flex gap-4 group cursor-pointer" onClick={handleClose}>
+                    <div className="w-[60px] h-[80px] bg-[#111] overflow-hidden flex-shrink-0">
+                      <img 
+                        src={product.image?.sourceUrl || "/images/banner-phong-cach-phoi-do.webp"} 
+                        alt={product.name} 
+                        className="w-full h-[100dvh] object-cover group-hover:scale-105 transition-transform duration-500" 
+                      />
+                    </div>
+                    <div className="flex flex-col justify-center">
+                      <span className="uppercase text-[12px] font-sans text-white group-hover:text-[#a3a3a3] transition-colors duration-300 line-clamp-2">
+                        {product.name}
+                      </span>
+                    </div>
+                  </Link>
+                ))}
+              </div>
             </div>
           )}
+
         </div>
       </div>
 
