@@ -3,7 +3,16 @@
 import { useState } from "react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
-import { CloseIcon, ChevronDownIcon } from "@/components/common/icons";
+import { CloseIcon } from "@/components/common/icons";
+
+// We need a Left Arrow icon for the back button
+function ChevronLeftIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="square" strokeLinejoin="miter" {...props}>
+      <polyline points="15 18 9 12 15 6"></polyline>
+    </svg>
+  );
+}
 
 interface MobileMenuProps {
   isOpen: boolean;
@@ -15,7 +24,8 @@ interface MobileMenuProps {
 interface NavCategory {
   title: string;
   href: string;
-  subcategories?: { title: string; href: string }[];
+  heroImage?: string;
+  subcategories?: { title: string; href: string; image?: string }[];
 }
 
 const NAV_CATEGORIES: NavCategory[] = [
@@ -68,14 +78,20 @@ const NAV_CATEGORIES: NavCategory[] = [
 ];
 
 export function MobileMenu({ isOpen, onClose, mainMenu, categories = [] }: MobileMenuProps) {
-  const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
+  const [activePanelIndex, setActivePanelIndex] = useState<number | null>(null);
   
   // Normalize menu to format expected by MobileMenu
   const navCategories = mainMenu && mainMenu.length > 0 
     ? mainMenu.map(item => {
         let subcategories = item.subcategories?.length > 0 ? item.subcategories : undefined;
+        let heroImage = undefined;
         
         if (item.slug && categories.length > 0) {
+          const mainCat = categories.find(c => c.slug === item.slug);
+          if (mainCat) {
+            heroImage = mainCat.imageUrl;
+          }
+          
           const subs = categories.filter(c => c.parentSlug === item.slug);
           if (subs.length > 0) {
             subcategories = subs.map(sub => ({
@@ -88,7 +104,7 @@ export function MobileMenu({ isOpen, onClose, mainMenu, categories = [] }: Mobil
             subcategories.unshift({
               title: `Tất cả ${item.label}`,
               href: item.href,
-              image: categories.find(c => c.slug === item.slug)?.imageUrl
+              image: heroImage
             });
           }
         }
@@ -96,43 +112,46 @@ export function MobileMenu({ isOpen, onClose, mainMenu, categories = [] }: Mobil
         return {
           title: item.label,
           href: item.href,
+          heroImage,
           subcategories
         };
       })
     : NAV_CATEGORIES;
 
-  const toggleExpand = (index: number) => {
-    setExpandedIndex(expandedIndex === index ? null : index);
+  const handleClose = () => {
+    setActivePanelIndex(null);
+    onClose();
   };
+
+  const activeCategory = activePanelIndex !== null ? navCategories[activePanelIndex] : null;
 
   return (
     <>
       {/* Backdrop */}
       <div
         className={cn(
-          "fixed inset-0 bg-black/40 z-[60] transition-opacity duration-300",
+          "fixed inset-0 bg-black/40 z-[60] transition-opacity duration-500",
           isOpen ? "opacity-100" : "opacity-0 pointer-events-none"
         )}
-        onClick={onClose}
+        onClick={handleClose}
       />
 
-      {/* Menu Panel */}
+      {/* Main Menu Panel */}
       <nav
         id="mobile-menu"
         className={cn(
-          "fixed top-0 left-0 h-full w-full max-w-[420px] bg-[#171717] text-[#fffaf2] z-[70] transform transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] overflow-y-auto",
-          isOpen ? "translate-x-0" : "-translate-x-full"
+          "fixed top-0 left-0 h-full w-full max-w-[420px] bg-[#171717] text-[#fffaf2] z-[70] transform transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] overflow-hidden flex flex-col",
+          isOpen && activePanelIndex === null ? "translate-x-0" : "-translate-x-full"
         )}
         aria-label="Main navigation"
       >
         {/* Close Button */}
-        <div className="flex items-center justify-between h-[60px] px-6">
-          <span className="font-serif text-2xl tracking-[0.2em] uppercase font-light">
+        <div className="flex items-center justify-between h-[60px] px-8 flex-shrink-0">
+          <span className="font-serif text-[22px] tracking-[0.1em] font-light">
             Menu
           </span>
           <button
-            id="menu-close"
-            onClick={onClose}
+            onClick={handleClose}
             className="p-1 hover:opacity-60 transition-opacity"
             aria-label="Close menu"
           >
@@ -140,100 +159,107 @@ export function MobileMenu({ isOpen, onClose, mainMenu, categories = [] }: Mobil
           </button>
         </div>
 
-        <div className="border-t border-[#333]" />
-
-        {/* Category List */}
-        <ul className="py-4">
-          {navCategories.map((category, index) => (
-            <li key={category.title}>
-              {category.subcategories ? (
-                <div>
+        <div className="overflow-y-auto flex-grow flex flex-col">
+          {/* Category List */}
+          <ul className="py-6 flex-grow">
+            {navCategories.map((category, index) => (
+              <li key={category.title}>
+                {category.subcategories ? (
                   <button
-                    id={`nav-${category.title.toLowerCase().replace(/\s+/g, "-")}`}
-                    onClick={() => toggleExpand(index)}
-                    className="flex items-center justify-between w-full px-6 py-3.5 text-left text-[#fffaf2]"
+                    onClick={() => setActivePanelIndex(index)}
+                    className="flex items-center justify-between w-full px-8 py-4 text-left text-[#fffaf2] hover:bg-white/5 transition-colors group"
                   >
-                    <span className="text-[13px] tracking-[0.12em] uppercase font-normal">
+                    <span className="font-serif text-[20px] tracking-[0.05em] font-light group-hover:pl-2 transition-all duration-300">
                       {category.title}
                     </span>
-                    <ChevronDownIcon
-                      className={cn(
-                        "w-4 h-4 transition-transform duration-300",
-                        expandedIndex === index && "rotate-180"
-                      )}
-                    />
                   </button>
-                  <ul
-                    className={cn(
-                      "overflow-hidden transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)]",
-                      expandedIndex === index
-                        ? "max-h-[600px] opacity-100"
-                        : "max-h-0 opacity-0"
-                    )}
+                ) : (
+                  <Link
+                    href={category.href}
+                    className="block px-8 py-4 font-serif text-[20px] tracking-[0.05em] font-light text-[#fffaf2] hover:bg-white/5 transition-all duration-300 hover:pl-2"
+                    onClick={handleClose}
                   >
-                    {category.subcategories.map((sub: any) => (
-                      <li key={sub.title}>
-                        <Link
-                          href={sub.href}
-                          className="flex items-center gap-4 px-8 py-3 hover:bg-white/5 transition-colors"
-                          onClick={onClose}
-                        >
-                          {sub.image && (
-                            <div className="w-12 h-12 bg-gray-800 rounded-sm overflow-hidden flex-shrink-0">
-                              <img src={sub.image} alt={sub.title} className="w-full h-full object-cover" />
-                            </div>
-                          )}
-                          <span className="uppercase text-[12px] tracking-[0.08em] text-[#a3a3a3] group-hover:text-white transition-colors">
-                            {sub.title}
-                          </span>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ) : (
-                <Link
-                  href={category.href}
-                  className="block px-6 py-3.5 text-[13px] tracking-[0.12em] uppercase font-normal hover:opacity-60 transition-opacity text-[#fffaf2]"
-                  onClick={onClose}
-                >
-                  {category.title}
-                </Link>
-              )}
-            </li>
-          ))}
-        </ul>
+                    {category.title}
+                  </Link>
+                )}
+              </li>
+            ))}
+          </ul>
 
-        <div className="border-t border-[#333] mx-6" />
+          <div className="border-t border-[#333] mx-8" />
 
-        {/* Secondary Links */}
-        <div className="px-6 py-6 space-y-4">
-          <Link
-            href="#"
-            className="block text-[12px] tracking-[0.1em] uppercase text-[#a3a3a3] hover:text-white transition-colors"
-          >
-            Sign in / Register
-          </Link>
-          <Link
-            href="#"
-            className="block text-[12px] tracking-[0.1em] uppercase text-[#a3a3a3] hover:text-white transition-colors"
-          >
-            Wish List (0)
-          </Link>
-          <Link
-            href="#"
-            className="block text-[12px] tracking-[0.1em] uppercase text-[#a3a3a3] hover:text-white transition-colors"
-          >
-            Contact Us
-          </Link>
-          <Link
-            href="#"
-            className="block text-[12px] tracking-[0.1em] uppercase text-[#a3a3a3] hover:text-white transition-colors"
-          >
-            Find a Store
-          </Link>
+          {/* Secondary Links */}
+          <div className="px-8 py-8 space-y-5 flex-shrink-0">
+            <Link href="#" className="block font-sans text-[13px] tracking-[0.1em] uppercase text-[#a3a3a3] hover:text-white transition-colors">
+              Sign in / Register
+            </Link>
+            <Link href="/wishlist" className="block font-sans text-[13px] tracking-[0.1em] uppercase text-[#a3a3a3] hover:text-white transition-colors" onClick={handleClose}>
+              Wish List
+            </Link>
+            <Link href="/dich-vu" className="block font-sans text-[13px] tracking-[0.1em] uppercase text-[#a3a3a3] hover:text-white transition-colors" onClick={handleClose}>
+              Contact Us
+            </Link>
+            <Link href="/showroom" className="block font-sans text-[13px] tracking-[0.1em] uppercase text-[#a3a3a3] hover:text-white transition-colors" onClick={handleClose}>
+              Find a Store
+            </Link>
+          </div>
         </div>
       </nav>
+
+      {/* Subcategory Drill-down Panel */}
+      <div
+        className={cn(
+          "fixed top-0 left-0 h-full w-full max-w-[420px] bg-[#171717] text-[#fffaf2] z-[75] transform transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] flex flex-col",
+          isOpen && activePanelIndex !== null ? "translate-x-0" : "translate-x-full"
+        )}
+      >
+        {/* Header with Back & Close */}
+        <div className="flex items-center justify-between h-[60px] px-6 flex-shrink-0">
+          <button
+            onClick={() => setActivePanelIndex(null)}
+            className="flex items-center gap-2 p-1 hover:opacity-60 transition-opacity text-[#fffaf2]"
+          >
+            <ChevronLeftIcon className="w-5 h-5" />
+            <span className="font-serif text-[18px] tracking-[0.05em] font-light">
+              {activeCategory?.title}
+            </span>
+          </button>
+          <button
+            onClick={handleClose}
+            className="p-1 hover:opacity-60 transition-opacity"
+            aria-label="Close menu"
+          >
+            <CloseIcon className="w-6 h-6" />
+          </button>
+        </div>
+
+        <div className="overflow-y-auto flex-grow flex flex-col">
+          <ul className="py-6 flex-grow">
+            {activeCategory?.subcategories?.map((sub: any, idx: number) => (
+              <li key={sub.title} className={cn(idx === 0 ? "mb-4" : "")}>
+                <Link
+                  href={sub.href}
+                  className="block px-8 py-3 font-serif text-[17px] tracking-[0.05em] font-light text-[#fffaf2] hover:bg-white/5 transition-colors"
+                  onClick={handleClose}
+                >
+                  {sub.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          
+          {/* Hero Banner for Category */}
+          {activeCategory?.heroImage && (
+            <div className="w-full mt-auto flex-shrink-0 bg-[#222]">
+              <img 
+                src={activeCategory.heroImage} 
+                alt={activeCategory.title} 
+                className="w-full h-[250px] object-cover"
+              />
+            </div>
+          )}
+        </div>
+      </div>
     </>
   );
 }
