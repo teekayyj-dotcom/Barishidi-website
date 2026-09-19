@@ -144,7 +144,7 @@ export function MobileMenu({ isOpen, onClose, mainMenu, categories = [], initial
       {/* Menu Wrapper (Handles open/close and clipping) */}
       <div 
         className={cn(
-          "fixed top-0 left-0 h-[100dvh] w-full max-w-[420px] z-[70] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] overflow-hidden lg:hidden",
+          "fixed top-0 left-0 h-[100dvh] w-full z-[70] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] overflow-hidden lg:hidden",
           isOpen ? "translate-x-0" : "-translate-x-full"
         )}
       >
