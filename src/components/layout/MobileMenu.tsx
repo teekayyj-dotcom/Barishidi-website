@@ -9,6 +9,7 @@ interface MobileMenuProps {
   isOpen: boolean;
   onClose: () => void;
   mainMenu?: any[] | null;
+  categories?: any[];
 }
 
 interface NavCategory {
@@ -66,16 +67,38 @@ const NAV_CATEGORIES: NavCategory[] = [
   { title: "Khám phá", href: "/kham-pha" },
 ];
 
-export function MobileMenu({ isOpen, onClose, mainMenu }: MobileMenuProps) {
+export function MobileMenu({ isOpen, onClose, mainMenu, categories = [] }: MobileMenuProps) {
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
   
   // Normalize menu to format expected by MobileMenu
   const navCategories = mainMenu && mainMenu.length > 0 
-    ? mainMenu.map(item => ({
-        title: item.label,
-        href: item.href,
-        subcategories: item.subcategories?.length > 0 ? item.subcategories : undefined
-      }))
+    ? mainMenu.map(item => {
+        let subcategories = item.subcategories?.length > 0 ? item.subcategories : undefined;
+        
+        if (item.slug && categories.length > 0) {
+          const subs = categories.filter(c => c.parentSlug === item.slug);
+          if (subs.length > 0) {
+            subcategories = subs.map(sub => ({
+              title: sub.name,
+              href: `/collections/${sub.slug}`,
+              image: sub.imageUrl
+            }));
+            
+            // Add a "View all" option at the beginning
+            subcategories.unshift({
+              title: `Tất cả ${item.label}`,
+              href: item.href,
+              image: categories.find(c => c.slug === item.slug)?.imageUrl
+            });
+          }
+        }
+        
+        return {
+          title: item.label,
+          href: item.href,
+          subcategories
+        };
+      })
     : NAV_CATEGORIES;
 
   const toggleExpand = (index: number) => {
@@ -152,10 +175,17 @@ export function MobileMenu({ isOpen, onClose, mainMenu }: MobileMenuProps) {
                       <li key={sub.title}>
                         <Link
                           href={sub.href}
-                          className="uppercase block px-10 py-2.5 text-[12px] tracking-[0.08em] text-[#a3a3a3] hover:text-white transition-colors"
+                          className="flex items-center gap-4 px-8 py-3 hover:bg-white/5 transition-colors"
                           onClick={onClose}
                         >
-                          {sub.title}
+                          {sub.image && (
+                            <div className="w-12 h-12 bg-gray-800 rounded-sm overflow-hidden flex-shrink-0">
+                              <img src={sub.image} alt={sub.title} className="w-full h-full object-cover" />
+                            </div>
+                          )}
+                          <span className="uppercase text-[12px] tracking-[0.08em] text-[#a3a3a3] group-hover:text-white transition-colors">
+                            {sub.title}
+                          </span>
                         </Link>
                       </li>
                     ))}
