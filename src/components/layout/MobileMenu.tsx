@@ -131,21 +131,30 @@ export function MobileMenu({ isOpen, onClose, mainMenu, categories = [] }: Mobil
       {/* Backdrop */}
       <div
         className={cn(
-          "fixed inset-0 bg-black/40 z-[60] transition-opacity duration-500",
+          "fixed inset-0 bg-black/40 z-[60] transition-opacity duration-500 lg:hidden",
           isOpen ? "opacity-100" : "opacity-0 pointer-events-none"
         )}
         onClick={handleClose}
       />
 
-      {/* Main Menu Panel */}
-      <nav
-        id="mobile-menu"
+
+      {/* Menu Wrapper (Handles open/close and clipping) */}
+      <div 
         className={cn(
-          "fixed top-0 left-0 h-full w-full max-w-[420px] bg-[#171717] text-[#fffaf2] z-[70] transform transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] overflow-hidden flex flex-col",
-          isOpen && activePanelIndex === null ? "translate-x-0" : "-translate-x-full"
+          "fixed top-0 left-0 h-full w-full max-w-[420px] z-[70] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] overflow-hidden lg:hidden",
+          isOpen ? "translate-x-0" : "-translate-x-full"
         )}
-        aria-label="Main navigation"
       >
+        {/* Main Menu Panel */}
+        <nav
+          id="mobile-menu"
+          className={cn(
+            "absolute inset-0 bg-[#171717] text-[#fffaf2] transform transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] overflow-hidden flex flex-col",
+            activePanelIndex === null ? "translate-x-0" : "-translate-x-full"
+          )}
+          aria-label="Main navigation"
+        >
+
         {/* Close Button */}
         <div className="flex items-center justify-between h-[60px] px-8 flex-shrink-0">
           <span className="font-serif text-[22px] tracking-[0.1em] font-light">
@@ -207,13 +216,13 @@ export function MobileMenu({ isOpen, onClose, mainMenu, categories = [] }: Mobil
         </div>
       </nav>
 
-      {/* Subcategory Drill-down Panel */}
-      <div
-        className={cn(
-          "fixed top-0 left-0 h-full w-full max-w-[420px] bg-[#171717] text-[#fffaf2] z-[75] transform transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] flex flex-col",
-          isOpen && activePanelIndex !== null ? "translate-x-0" : "translate-x-full"
-        )}
-      >
+        {/* Subcategory Drill-down Panel */}
+        <div
+          className={cn(
+            "absolute inset-0 bg-[#171717] text-[#fffaf2] transform transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] flex flex-col",
+            activePanelIndex !== null ? "translate-x-0" : "translate-x-full"
+          )}
+        >
         {/* Header with Back & Close */}
         <div className="flex items-center justify-between h-[60px] px-6 flex-shrink-0">
           <button
@@ -260,6 +269,8 @@ export function MobileMenu({ isOpen, onClose, mainMenu, categories = [] }: Mobil
             </div>
           )}
         </div>
+      </div>
+
       </div>
     </>
   );
