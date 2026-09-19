@@ -271,7 +271,7 @@ export function MobileMenu({ isOpen, onClose, mainMenu, categories = [], initial
                   <Link href={`/product/${product.slug}`} key={product.databaseId || idx} className="flex gap-4 group cursor-pointer" onClick={handleClose}>
                     <div className="w-[60px] h-[80px] bg-[#111] overflow-hidden flex-shrink-0">
                       <img 
-                        src={product.image || "/images/banner-phong-cach-phoi-do.webp"} 
+                        src={product.image?.sourceUrl || (typeof product.image === "string" ? product.image : "/images/banner-phong-cach-phoi-do.webp")} 
                         alt={product.name} 
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
                       />
