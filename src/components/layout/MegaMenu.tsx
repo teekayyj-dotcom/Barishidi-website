@@ -305,7 +305,7 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
                 <Link href={`/product/${product.slug}`} key={product.databaseId || idx} className="flex gap-4 group cursor-pointer">
                   <div className="w-[80px] h-[100px] bg-gray-200 overflow-hidden flex-shrink-0">
                     <img 
-                      src={product.image?.sourceUrl || "/images/banner-phong-cach-phoi-do.webp"} 
+                      src={typeof product.image === 'string' ? product.image : (product.image?.sourceUrl || product.image?.node?.sourceUrl || product.image?.src || "/images/banner-phong-cach-phoi-do.webp")} 
                       alt={product.name} 
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
                     />
@@ -365,7 +365,7 @@ export function MegaMenu({ isOpen, onMouseEnter, onMouseLeave, categories = [], 
             <div className="absolute inset-0 bg-black/20 group-hover:bg-black/30 transition-colors duration-500"></div>
             <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-white">
               <h2 className="font-serif text-[26px] md:text-[30px] lg:text-[34px] tracking-[0.05em] uppercase mb-6 drop-shadow-md leading-tight">
-                {displayName.split(' ').map((word, i, arr) => 
+                {displayName.split(' ').map((word: string, i: number, arr: string[]) => 
                   i === Math.floor(arr.length / 2) ? <span key={i}><br/>{word} </span> : <span key={i}>{word} </span>
                 )}
               </h2>

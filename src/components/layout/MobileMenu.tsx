@@ -127,6 +127,9 @@ export function MobileMenu({ isOpen, onClose, mainMenu, categories = [], initial
   };
 
   const activeCategory = activePanelIndex !== null ? navCategories[activePanelIndex] : null;
+  if (activeCategory?.slug && initialCategoryProducts[activeCategory.slug]) {
+    console.log("MOBILE MENU PRODUCTS for", activeCategory.slug, initialCategoryProducts[activeCategory.slug].map(p => p.image));
+  }
   // console.log("activeCategory", activeCategory);
 
   return (
@@ -143,6 +146,7 @@ export function MobileMenu({ isOpen, onClose, mainMenu, categories = [], initial
 
       {/* Menu Wrapper (Handles open/close and clipping) */}
       <div 
+        id="mobile-menu-container"
         className={cn(
           "fixed top-0 left-0 h-[100dvh] w-full z-[70] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] overflow-hidden lg:hidden",
           isOpen ? "translate-x-0" : "-translate-x-full"
@@ -271,7 +275,7 @@ export function MobileMenu({ isOpen, onClose, mainMenu, categories = [], initial
                   <Link href={`/product/${product.slug}`} key={product.databaseId || idx} className="flex gap-4 group cursor-pointer" onClick={handleClose}>
                     <div className="w-[60px] h-[80px] bg-[#111] overflow-hidden flex-shrink-0">
                       <img 
-                        src={product.image?.sourceUrl || (typeof product.image === "string" ? product.image : "/images/banner-phong-cach-phoi-do.webp")} 
+                        src={typeof product.image === 'string' ? product.image : (product.image?.sourceUrl || product.image?.node?.sourceUrl || product.image?.src || "/images/banner-phong-cach-phoi-do.webp")} 
                         alt={product.name} 
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
                       />

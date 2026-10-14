@@ -332,3 +332,42 @@ body.mobile-menu-open {
   touch-action: none;
   overscroll-behavior: none;
 }
+
+/* ==========================================================================
+   Mobile Typography Enhancement (+2px across all font sizes on mobile)
+   ========================================================================== */
+@media (max-width: 767.98px) {
+  html {
+    font-size: 18px; /* Tăng 2px font size gốc từ 16px lên 18px cho toàn trang mobile */
+  }
+
+  /* Tăng +2px cho các class font-size pixel tùy chỉnh trên thiết bị di động */
+  .text-\[9px\] { font-size: 11px !important; }
+  .text-\[10px\] { font-size: 12px !important; }
+  .text-\[11px\] { font-size: 13px !important; }
+  .text-\[12px\] { font-size: 14px !important; }
+  .text-\[13px\] { font-size: 15px !important; }
+  .text-\[14px\] { font-size: 16px !important; }
+  .text-\[15px\] { font-size: 17px !important; }
+  .text-\[16px\] { font-size: 18px !important; }
+  .text-\[17px\] { font-size: 19px !important; }
+  .text-\[18px\] { font-size: 20px !important; }
+  .text-\[19px\] { font-size: 21px !important; }
+  .text-\[20px\] { font-size: 22px !important; }
+  .text-\[22px\] { font-size: 24px !important; }
+  .text-\[24px\] { font-size: 26px !important; }
+  .text-\[26px\] { font-size: 28px !important; }
+  .text-\[28px\] { font-size: 30px !important; }
+  .text-\[30px\] { font-size: 32px !important; }
+  .text-\[32px\] { font-size: 34px !important; }
+}
+
+/* Đảm bảo Mobile Menu hiển thị rõ ràng với font +2px */
+#mobile-menu-container .text-\[22px\] { font-size: 24px !important; }
+#mobile-menu-container .text-\[20px\] { font-size: 22px !important; }
+#mobile-menu-container .text-\[18px\] { font-size: 20px !important; }
+#mobile-menu-container .text-\[17px\] { font-size: 19px !important; }
+#mobile-menu-container .text-\[13px\] { font-size: 15px !important; }
+#mobile-menu-container .text-\[12px\] { font-size: 14px !important; }
+#mobile-menu-container .text-\[11px\] { font-size: 13px !important; }
+

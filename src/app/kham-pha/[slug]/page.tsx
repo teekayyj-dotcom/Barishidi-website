@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     openGraph: {
       title: post.title,
       description: description,
-      url: `/kham-pha/${post.slug}`,
+      url: post.href || `/kham-pha`,
       type: 'article',
       images: post.image ? [{ url: post.image, width: 1200, height: 630, alt: post.title }] : undefined,
     },
