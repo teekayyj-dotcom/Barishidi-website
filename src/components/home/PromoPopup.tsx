@@ -11,6 +11,8 @@ interface PromoPopupProps {
     title: string;
     content: string;
     image: string | null;
+    link?: string;
+    buttonText?: string;
   } | null;
 }
 
@@ -55,14 +57,18 @@ export function PromoPopup({ info }: PromoPopupProps) {
 
         {/* Image Section */}
         {info.image && (
-          <div className="relative w-full aspect-[3/2]">
+          <Link
+            href={info.link || "/collections/sale"}
+            onClick={() => setIsOpen(false)}
+            className="relative w-full aspect-[3/2] block cursor-pointer group overflow-hidden"
+          >
             <Image
               src={info.image}
               alt={info.title || "Promo"}
               fill
-              className="object-cover"
+              className="object-cover transition-transform duration-500 group-hover:scale-105"
             />
-          </div>
+          </Link>
         )}
 
         {/* Text Section */}
@@ -82,11 +88,11 @@ export function PromoPopup({ info }: PromoPopupProps) {
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
-              href="/collections/sale"
+              href={info.link || "/collections/sale"}
               onClick={() => setIsOpen(false)}
               className="inline-flex justify-center border border-primary bg-primary text-primary-foreground px-8 py-3 text-[13px] uppercase tracking-widest hover:bg-transparent hover:text-primary transition-colors w-full sm:w-auto min-w-[160px]"
             >
-              Khám Phá Ngay
+              {info.buttonText || "Khám Phá Ngay"}
             </Link>
           </div>
         </div>

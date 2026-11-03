@@ -1596,8 +1596,25 @@ export async function createWooCommerceOrder(payload: CreateOrderPayload) {
 }
 
 export async function getPromoPopupInfo() {
-  const query = `
-    query GetPromoPopup {
+  const queryWithACF = `
+    query GetPromoPopupWithACF {
+      page(id: "promo-popup", idType: URI) {
+        title
+        content
+        featuredImage {
+          node {
+            sourceUrl
+          }
+        }
+        promoPopupFields {
+          buttonlink
+        }
+      }
+    }
+  `;
+
+  const fallbackQuery = `
+    query GetPromoPopupFallback {
       page(id: "promo-popup", idType: URI) {
         title
         content
@@ -1609,13 +1626,39 @@ export async function getPromoPopupInfo() {
       }
     }
   `;
+
   try {
-    const data = await fetchGraphQL(query);
+    let data = await fetchGraphQL(queryWithACF);
+    if (!data?.page) {
+      data = await fetchGraphQL(fallbackQuery);
+    }
     if (!data?.page) return null;
+
+    let link = (data.page.promoPopupFields?.buttonlink || "").trim();
+
+    // Chuẩn hóa link: nếu là URL cùng domain website (vd: https://barishidi.com.vn/collections/...),
+    // chuyển về đường dẫn tương đối để Next.js điều hướng mượt mà không phải tải lại toàn bộ trang
+    if (link) {
+      link = link.replace(/^https?:\/\/(www\.)?barishidi\.com\.vn/i, '');
+      if (!link.startsWith('/') && !link.startsWith('http')) {
+        link = '/' + link;
+      }
+    }
+
+    // Nếu không có trong ACF, thử tìm link trong thẻ <a> của content
+    if (!link && data.page.content) {
+      const match = data.page.content.match(/href=["']([^"']+)["']/i);
+      if (match && match[1]) {
+        link = match[1];
+      }
+    }
+
     return {
       title: data.page.title,
       content: data.page.content,
       image: data.page.featuredImage?.node?.sourceUrl || null,
+      link: link || "/collections/sale",
+      buttonText: "Khám Phá Ngay",
     };
   } catch (error) {
     console.error('Error fetching promo popup info:', error);
