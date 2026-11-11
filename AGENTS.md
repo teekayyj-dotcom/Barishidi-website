@@ -45,7 +45,10 @@ A reusable template for reverse-engineering any website into a clean, modern Nex
 
 ## Design Principles
 - **Pixel-perfect emulation** — match the target's spacing, colors, typography exactly
-- **No personal aesthetic changes during emulation phase** — match 1:1 first, customize later
+- **Brand Palette:** Midnight Navy (`#101826`), Luxury Charcoal (`#171717`), Warm Cream (`#fffaf2`), Sand/Beige Border (`#D8D2C8`), Taupe Muted (`#6F6A64`), Antique Gold Accent (`#9B7A3D`).
+- **Typography:** Heading Serif (`Playfair Display`), Body Sans (`DM Sans`). Mobile typography auto +2px (root 18px).
+- **Haute Couture Form:** Border radius mặc định `0rem` (sắc sảo, không dùng bo tròn lớn `rounded-xl`/`rounded-2xl`).
+- **Chi tiết thiết kế từng Component:** Đọc kỹ tại `@docs/barishidi-component-guidelines.md`.
 - **Real content** — use actual text and assets from the target site, not placeholders
 - **Beauty-first** — every pixel matters
 
@@ -76,6 +79,7 @@ scripts/            # Asset download scripts
 - After editing `.claude/skills/clone-website/SKILL.md`, run `node scripts/sync-skills.mjs` to regenerate the skill for all platforms.
 
 @docs/research/INSPECTION_GUIDE.md
+@docs/barishidi-component-guidelines.md
 
 # Project Constitution
 

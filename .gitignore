@@ -53,7 +53,6 @@ temp/
 .agents/
 .specify/
 specs/
-docs/
 scripts/
 cloudflared-darwin-amd64
 refactor.js
