@@ -91,18 +91,75 @@ jobs:
           ?>
           EOF
 
-      - name: Install lftp
-        run: sudo apt-get update && sudo apt-get install -y lftp
-
-      - name: Upload ZIP via FTP (Super Fast)
+      - name: Upload ZIP via FTP (Super Fast Python)
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
-          lftp -c "
-            set ssl:verify-certificate no;
-            set net:timeout 30;
-            open -u ${{ secrets.FTP_USERNAME }},${{ secrets.FTP_PASSWORD }} ${{ secrets.FTP_SERVER }};
-            put build.zip;
-            put unzip.php;
-          "
+          python3 - << 'EOF'
+          import os, sys, ssl, time, ftplib
+
+          ftp_server = os.environ.get("FTP_SERVER", "").strip()
+          ftp_user = os.environ.get("FTP_USERNAME", "").strip()
+          ftp_pass = os.environ.get("FTP_PASSWORD", "").strip()
+
+          if not ftp_server or not ftp_user or not ftp_pass:
+              print("❌ Lỗi: Thiếu thông tin cấu hình FTP (FTP_SERVER, FTP_USERNAME hoặc FTP_PASSWORD).")
+              sys.exit(1)
+
+          host = ftp_server.replace("ftps://", "").replace("ftp://", "").split("/")[0]
+          port = 21
+          if ":" in host:
+              host, port_str = host.split(":", 1)
+              port = int(port_str)
+
+          files = ["build.zip", "unzip.php"]
+
+          def connect():
+              try:
+                  print(f"🔄 Đang kết nối tới {host}:{port} qua FTPS (bảo mật TLS)...")
+                  ctx = ssl.create_default_context()
+                  ctx.check_hostname = False
+                  ctx.verify_mode = ssl.CERT_NONE
+                  ftp = ftplib.FTP_TLS(context=ctx, timeout=60)
+                  ftp.connect(host, port)
+                  ftp.login(ftp_user, ftp_pass)
+                  ftp.prot_p()
+                  print("✅ Kết nối FTPS thành công!")
+                  return ftp
+              except Exception as e:
+                  print(f"⚠️ Kết nối FTPS không thành công ({e}). Chuyển sang FTP thông thường...")
+              
+              try:
+                  ftp = ftplib.FTP(timeout=60)
+                  ftp.connect(host, port)
+                  ftp.login(ftp_user, ftp_pass)
+                  print("✅ Kết nối FTP thông thường thành công!")
+                  return ftp
+              except Exception as e:
+                  print(f"❌ Không thể kết nối tới FTP server: {e}")
+                  sys.exit(1)
+
+          def upload(ftp, filename):
+              if not os.path.exists(filename):
+                  print(f"❌ Lỗi: Không tìm thấy file {filename}")
+                  sys.exit(1)
+              size_mb = os.path.getsize(filename) / (1024 * 1024)
+              print(f"🚀 Bắt đầu tải lên {filename} ({size_mb:.2f} MB)...")
+              start = time.time()
+              with open(filename, "rb") as f:
+                  ftp.storbinary(f"STOR {filename}", f, blocksize=128 * 1024)
+              dur = time.time() - start
+              speed = size_mb / dur if dur > 0 else 0
+              print(f"✅ Đã tải lên {filename} thành công trong {dur:.1f}s ({speed:.2f} MB/s)")
+
+          ftp = connect()
+          for f in files:
+              upload(ftp, f)
+          ftp.quit()
+          print("🎉 Hoàn thành tải lên tất cả các file qua FTP!")
+          EOF
 
       - name: Trigger Server-side Unzip
         run: |

@@ -98,3 +98,6 @@ add_action('deleted_post', 'trigger_webhook_for_posts');
 add_action('create_term', 'trigger_webhook_for_terms', 10, 3);
 add_action('edit_term', 'trigger_webhook_for_terms', 10, 3);
 add_action('delete_term', 'trigger_webhook_for_terms', 10, 3);
+
+// Bắt sự kiện Trình đơn / Menu (Khi Admin lưu hoặc cập nhật Menu chính / Header Menu)
+add_action('wp_update_nav_menu', 'trigger_github_actions_webhook');
