@@ -58,8 +58,6 @@ scripts/
 cloudflared-darwin-amd64
 refactor.js
 scratch2.js
-AGENTS.md
-GEMINI.md
 
 .amazonq/
 .augment/
@@ -75,5 +73,4 @@ GEMINI.md
 .opencode/
 .windsurf/
 .windsurfrules
-CLAUDE.md
 scratch.js
