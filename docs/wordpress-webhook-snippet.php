@@ -3,15 +3,34 @@
  * Tự động gửi Webhook đến GitHub Actions khi đăng/sửa/xóa bài viết, sản phẩm hoặc danh mục
  * Bạn có thể dán đoạn code này vào file functions.php của giao diện (Theme) 
  * hoặc dùng plugin WPCode (Snippets).
+ * 
+ * HƯỚNG DẪN BẢO MẬT:
+ * Tuyệt đối không lưu trực tiếp Token vào file công khai. 
+ * Hãy khai báo các hằng số này trong file wp-config.php của WordPress trên Hosting:
+ * 
+ * define('GITHUB_REPO_OWNER', 'TÊN_GITHUB_OWNER');
+ * define('GITHUB_REPO_NAME', 'TÊN_REPOSITORY');
+ * define('GITHUB_PERSONAL_ACCESS_TOKEN', 'MÃ_PERSONAL_ACCESS_TOKEN_CỦA_BẠN');
  */
 
-// ĐIỀN THÔNG TIN CỦA BẠN VÀO ĐÂY:
-define('GITHUB_REPO_OWNER', 'teekayyj-dotcom'); // Tên tài khoản GitHub của bạn
-define('GITHUB_REPO_NAME', 'Barishidi-website'); // Tên Repository GitHub
-define('GITHUB_PERSONAL_ACCESS_TOKEN', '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'); // Tạo ở GitHub -> Settings -> Developer settings -> Personal access tokens (Fine-grained)
+// Lấy thông tin từ wp-config.php hoặc biến môi trường server:
+if (!defined('GITHUB_REPO_OWNER')) {
+    define('GITHUB_REPO_OWNER', getenv('GITHUB_REPO_OWNER') ?: 'YOUR_GITHUB_OWNER');
+}
+if (!defined('GITHUB_REPO_NAME')) {
+    define('GITHUB_REPO_NAME', getenv('GITHUB_REPO_NAME') ?: 'YOUR_REPO_NAME');
+}
+if (!defined('GITHUB_PERSONAL_ACCESS_TOKEN')) {
+    define('GITHUB_PERSONAL_ACCESS_TOKEN', getenv('GITHUB_PERSONAL_ACCESS_TOKEN') ?: 'YOUR_GITHUB_PERSONAL_ACCESS_TOKEN');
+}
 
 function trigger_github_actions_webhook()
 {
+    // Kiểm tra cấu hình token trước khi gọi
+    if (GITHUB_PERSONAL_ACCESS_TOKEN === 'YOUR_GITHUB_PERSONAL_ACCESS_TOKEN' || empty(GITHUB_PERSONAL_ACCESS_TOKEN)) {
+        return;
+    }
+
     // CƠ CHẾ CHỐNG QUÁ TẢI (DEBOUNCE):
     // Giới hạn chỉ gửi 1 lệnh Webhook trong vòng 30 giây để tránh bị GitHub Actions tạo nhiều Workflow thừa 
     // (vì WordPress thường lưu ngầm rất nhiều lần khi ấn Cập nhật)

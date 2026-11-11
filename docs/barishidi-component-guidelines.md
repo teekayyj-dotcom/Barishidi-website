@@ -169,3 +169,4 @@ Dự án tích hợp 2 font chữ chuẩn từ Google Fonts thông qua `next/fon
 3. **Responsive Mobile-First:** Luôn kiểm tra giao diện cả trên điện thoại di động (chiều rộng 375px - 414px) và màn hình lớn desktop.
 4. **Tối ưu hình ảnh:** Sử dụng `next/image` với thuộc tính `sizes` và thẻ cha có `aspect-ratio` phù hợp để tránh hiện tượng vỡ layout (CLS - Cumulative Layout Shift).
 5. **Tự động Commit:** Tuân thủ quy định tại `AGENTS.md`, luôn chạy `npm run typecheck` và tạo commit chi tiết ngay sau mỗi lần hoàn thành thay đổi.
+
