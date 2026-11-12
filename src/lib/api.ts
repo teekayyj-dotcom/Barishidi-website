@@ -46,70 +46,96 @@ function normalizeData<T>(obj: T): T {
   return obj;
 }
 
+// In-memory Promise cache for GraphQL requests to eliminate duplicate fetches during build and SSR
+const graphQLMemoryCache = new Map<string, Promise<any>>();
+
 export async function fetchGraphQL(query: string, variables = {}, nextOptions?: RequestInit) {
   const WP_URL = process.env.WORDPRESS_API_URL || process.env.NEXT_PUBLIC_WORDPRESS_API_URL || "https://cms.barishidi.com.vn/graphql";
   
-  let fetchUrl = WP_URL;
-  const headers: Record<string, string> = { 
-    "Content-Type": "application/json",
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
-  };
+  const isNoStore = nextOptions?.cache === 'no-store';
+  const cacheKey = isNoStore ? null : `${query.trim()}__${JSON.stringify(variables)}`;
 
-  try {
-    const urlObj = new URL(WP_URL);
-    if (urlObj.username && urlObj.password) {
-      headers["Authorization"] = "Basic " + Buffer.from(`${urlObj.username}:${urlObj.password}`).toString("base64");
-      // Xoá thông tin đăng nhập khỏi URL vì fetch() không hỗ trợ URL chứa credentials
-      urlObj.username = '';
-      urlObj.password = '';
-      fetchUrl = urlObj.toString();
-    }
-  } catch (e) {
-    // Nếu URL parse lỗi, giữ nguyên WP_URL
+  if (cacheKey && graphQLMemoryCache.has(cacheKey)) {
+    return graphQLMemoryCache.get(cacheKey)!;
   }
-  
-  let res;
-  let retries = 5;
-  
-  // Stagger initial parallel requests to prevent Hostinger from blocking IPs due to simultaneous TCP connections
-  await new Promise(resolve => setTimeout(resolve, Math.random() * 1500));
 
-  while (retries > 0) {
+  const fetchPromise = (async () => {
+    let fetchUrl = WP_URL;
+    const headers: Record<string, string> = { 
+      "Content-Type": "application/json",
+      "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
+    };
+
     try {
-      res = await fetch(fetchUrl, {
-        method: "POST",
-        headers,
-        body: JSON.stringify({ query, variables }),
-        signal: AbortSignal.timeout(30000), // Tăng timeout lên 30s
-        cache: "force-cache", // BẮT BUỘC ở Next.js 15+ để tránh DDoS Hostinger lúc build
-        ...nextOptions,
-      });
-      break; // Success, exit retry loop
+      const urlObj = new URL(WP_URL);
+      if (urlObj.username && urlObj.password) {
+        headers["Authorization"] = "Basic " + Buffer.from(`${urlObj.username}:${urlObj.password}`).toString("base64");
+        // Xoá thông tin đăng nhập khỏi URL vì fetch() không hỗ trợ URL chứa credentials
+        urlObj.username = '';
+        urlObj.password = '';
+        fetchUrl = urlObj.toString();
+      }
+    } catch (e) {
+      // Nếu URL parse lỗi, giữ nguyên WP_URL
+    }
+    
+    let res;
+    let retries = 5;
+    
+    // Gentle throttle for real uncached network requests to prevent Hostinger rate-limiting
+    await new Promise(resolve => setTimeout(resolve, 150 + Math.random() * 200));
+
+    while (retries > 0) {
+      try {
+        res = await fetch(fetchUrl, {
+          method: "POST",
+          headers,
+          body: JSON.stringify({ query, variables }),
+          signal: AbortSignal.timeout(30000), // Tăng timeout lên 30s
+          cache: "force-cache", // BẮT BUỘC ở Next.js 15+ để tránh DDoS Hostinger lúc build
+          ...nextOptions,
+        });
+        break; // Success, exit retry loop
+      } catch (error) {
+        console.error(`Fetch failed (retries left: ${retries - 1}):`, error);
+        retries--;
+        if (retries === 0) throw error;
+        // Exponential backoff with jitter: 2s, 4s, 8s, 16s + random 1-2s
+        const delay = (Math.pow(2, 5 - retries) * 1000) + (Math.random() * 2000);
+        await new Promise(resolve => setTimeout(resolve, delay));
+      }
+    }
+
+    if (!res) {
+      throw new Error("Failed to fetch after retries");
+    }
+
+    try {
+      const json = await res.json();
+      if (json.errors) {
+        console.error("GraphQL Errors:", json.errors);
+        return null;
+      }
+      return normalizeData(json.data);
     } catch (error) {
-      console.error(`Fetch failed (retries left: ${retries - 1}):`, error);
-      retries--;
-      if (retries === 0) throw error;
-      // Exponential backoff with jitter: 2s, 4s, 8s, 16s + random 1-2s
-      const delay = (Math.pow(2, 5 - retries) * 1000) + (Math.random() * 2000);
-      await new Promise(resolve => setTimeout(resolve, delay));
+      console.error("Failed to fetch from WordPress API:", error);
+      return null; 
     }
+  })();
+
+  if (cacheKey) {
+    graphQLMemoryCache.set(cacheKey, fetchPromise);
+    // Remove from cache if request returns null or rejects, allowing future retries
+    fetchPromise.then((data) => {
+      if (!data) {
+        graphQLMemoryCache.delete(cacheKey);
+      }
+    }).catch(() => {
+      graphQLMemoryCache.delete(cacheKey);
+    });
   }
 
-  if (!res) {
-    throw new Error("Failed to fetch after retries");
-  }
-
-  try {
-    const json = await res.json();
-    if (json.errors) {
-      console.error("GraphQL Errors:", json.errors);
-      return null;
-    }
-    return normalizeData(json.data);
-  } catch (error) {
-    console.error("Failed to fetch from WordPress API:", error);
-    return null; 
-  }
+  return fetchPromise;
 }
 
 // 1. Lấy danh sách sản phẩm
@@ -171,44 +197,58 @@ function extractAttributeTerms(node: any, slugs: string[]): string {
   return "";
 }
 
-export async function getProducts(): Promise<Product[]> {
-  let allNodes: any[] = [];
-  let hasNextPage = true;
-  let after: string | null = null;
+let cachedProductsPromise: Promise<Product[]> | null = null;
 
-  while (hasNextPage) {
-    const data = await fetchGraphQL(GET_PRODUCTS_QUERY, { after });
-    if (!data?.products?.nodes) break;
-    
-    allNodes = allNodes.concat(data.products.nodes);
-    
-    if (data.products.pageInfo?.hasNextPage) {
-      after = data.products.pageInfo.endCursor;
-    } else {
-      hasNextPage = false;
-    }
+export async function getProducts(): Promise<Product[]> {
+  if (cachedProductsPromise) {
+    return cachedProductsPromise;
   }
 
-  if (allNodes.length === 0) return [];
+  cachedProductsPromise = (async () => {
+    let allNodes: any[] = [];
+    let hasNextPage = true;
+    let after: string | null = null;
 
-  return allNodes.map((node: any) => {
-    const rawPrice = formatVndPrice(node.price);
-    
-    const material = extractAttributeTerms(node, ['pa_chat-lieu', 'chat-lieu', 'pa_material', 'material']) || "Premium Material";
-    
-    const { colors } = extractProductAttributes(node);
+    while (hasNextPage) {
+      const data = await fetchGraphQL(GET_PRODUCTS_QUERY, { after });
+      if (!data?.products?.nodes) break;
+      
+      allNodes = allNodes.concat(data.products.nodes);
+      
+      if (data.products.pageInfo?.hasNextPage) {
+        after = data.products.pageInfo.endCursor;
+      } else {
+        hasNextPage = false;
+      }
+    }
 
-    return {
-      id: node.databaseId?.toString(),
-      name: node.name,
-      material: material, 
-      price: rawPrice,
-      image: node.image?.sourceUrl || "/images/hero-banner.png", 
-      href: `/product/${node.slug}`,
-      colors,
-      stockStatus: node.stockStatus,
-    };
+    if (allNodes.length === 0) return [];
+
+    return allNodes.map((node: any) => {
+      const rawPrice = formatVndPrice(node.price);
+      
+      const material = extractAttributeTerms(node, ['pa_chat-lieu', 'chat-lieu', 'pa_material', 'material']) || "Premium Material";
+      
+      const { colors } = extractProductAttributes(node);
+
+      return {
+        id: node.databaseId?.toString(),
+        name: node.name,
+        material: material, 
+        price: rawPrice,
+        image: node.image?.sourceUrl || "/images/hero-banner.png", 
+        href: `/product/${node.slug}`,
+        colors,
+        stockStatus: node.stockStatus,
+      };
+    });
+  })();
+
+  cachedProductsPromise.catch(() => {
+    cachedProductsPromise = null;
   });
+
+  return cachedProductsPromise;
 }
 
 // 2. Lấy tất cả ID sản phẩm (cho generateStaticParams)
@@ -1147,29 +1187,43 @@ export function parseCategoryDescriptionAndSlugs(rawDesc: string | null): {
   };
 }
 
-export async function getAllCategories(): Promise<CategoryData[]> {
-  const data = await fetchGraphQL(GET_ALL_CATEGORIES);
-  if (!data?.productCategories?.nodes) return [];
-  
-  // Lọc bỏ danh mục mặc định "Uncategorized"
-  const validCategories = data.productCategories.nodes.filter(
-    (node: any) => node.slug !== 'uncategorized'
-  );
-  
-  return validCategories.map((node: any) => {
-    const { cleanDescription, pinnedSlugs } = parseCategoryDescriptionAndSlugs(node.description);
+let cachedCategoriesPromise: Promise<CategoryData[]> | null = null;
 
-    return {
-      id: node.databaseId?.toString(),
-      name: node.name,
-      slug: node.slug,
-      description: cleanDescription,
-      parentSlug: node.parent?.node?.slug || null,
-      imageUrl: node.image?.sourceUrl || null,
-      mobileImageUrl: node.categoryFields?.mobileImage?.node?.sourceUrl || null,
-      pinnedSlugs,
-    };
+export async function getAllCategories(): Promise<CategoryData[]> {
+  if (cachedCategoriesPromise) {
+    return cachedCategoriesPromise;
+  }
+
+  cachedCategoriesPromise = (async () => {
+    const data = await fetchGraphQL(GET_ALL_CATEGORIES);
+    if (!data?.productCategories?.nodes) return [];
+    
+    // Lọc bỏ danh mục mặc định "Uncategorized"
+    const validCategories = data.productCategories.nodes.filter(
+      (node: any) => node.slug !== 'uncategorized'
+    );
+    
+    return validCategories.map((node: any) => {
+      const { cleanDescription, pinnedSlugs } = parseCategoryDescriptionAndSlugs(node.description);
+
+      return {
+        id: node.databaseId?.toString(),
+        name: node.name,
+        slug: node.slug,
+        description: cleanDescription,
+        parentSlug: node.parent?.node?.slug || null,
+        imageUrl: node.image?.sourceUrl || null,
+        mobileImageUrl: node.categoryFields?.mobileImage?.node?.sourceUrl || null,
+        pinnedSlugs,
+      };
+    });
+  })();
+
+  cachedCategoriesPromise.catch(() => {
+    cachedCategoriesPromise = null;
   });
+
+  return cachedCategoriesPromise;
 }
 
 // 6.5 Lấy Top 5 Categories (dành cho Search Suggestions)
