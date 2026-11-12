@@ -25,15 +25,15 @@ A reusable template for reverse-engineering any website into a clean, modern Nex
 
 ## Git & Commit Rules
 - **Tự động Commit ngay sau mỗi thay đổi:** Ngay sau khi hoàn thành bất kỳ lượt chỉnh sửa, thêm tính năng, sửa lỗi hoặc dọn dẹp nào, Agent BẮT BUỘC phải thực hiện commit ngay lập tức, không để dồn thay đổi hoặc để trạng thái uncommitted.
-- **Quy chuẩn Commit Message chi tiết (Conventional Commits):** Commit message phải mô tả cụ thể, rõ ràng phần việc đã làm, sử dụng đúng tiền tố:
-  - `feat: <mô tả chi tiết>` — Khi thêm tính năng mới, trang mới, component mới hoặc kết nối API mới.
-  - `fix: <mô tả chi tiết>` — Khi sửa lỗi chức năng, lỗi hiển thị, sửa URL điều hướng hoặc lỗi API.
-  - `style: <mô tả chi tiết>` — Khi điều chỉnh giao diện, CSS, responsive mobile/desktop, font chữ, khoảng cách.
-  - `refactor: <mô tả chi tiết>` — Khi tối ưu hoặc tái cấu trúc code mà không làm thay đổi hành vi logic.
-  - `perf: <mô tả chi tiết>` — Khi tối ưu hiệu năng (tối ưu hóa hình ảnh, lazy loading, cache).
-  - `chore: <mô tả chi tiết>` — Khi dọn dẹp file thừa, cập nhật cấu hình dự án, gói phụ thuộc.
-  - `docs: <mô tả chi tiết>` — Khi cập nhật tài liệu hướng dẫn, file luật agent.
-  - `test: <mô tả chi tiết>` — Khi thêm hoặc chỉnh sửa kịch bản kiểm thử.
+- **Quy chuẩn Commit Message bằng tiếng Anh (Conventional Commits in English):** BẮT BUỘC viết commit message hoàn toàn bằng tiếng Anh, mô tả cụ thể, rõ ràng phần việc đã làm, sử dụng đúng tiền tố:
+  - `feat: <detailed description in English>` — When adding a new feature, page, component, or API integration.
+  - `fix: <detailed description in English>` — When fixing bugs, visual glitches, broken navigation, or API errors.
+  - `style: <detailed description in English>` — When adjusting styles, CSS, mobile/desktop responsiveness, typography, or spacing.
+  - `refactor: <detailed description in English>` — When restructuring or optimizing code without changing behavior.
+  - `perf: <detailed description in English>` — When optimizing performance (image optimization, lazy loading, caching).
+  - `chore: <detailed description in English>` — When cleaning unused files, updating project configs, or dependencies.
+  - `docs: <detailed description in English>` — When updating documentation or agent instruction files.
+  - `test: <detailed description in English>` — When adding or updating tests.
 - **Kiểm tra trước khi commit:** Luôn chạy `npm run typecheck` trước khi commit để đảm bảo TypeScript không có lỗi.
 
 ## Code Style
