@@ -4,12 +4,11 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
-import { PlusIcon, Share2Icon, PackageIcon, Calendar, ArrowRight } from "lucide-react";
+import { PackageIcon, Calendar, ArrowRight } from "lucide-react";
 import { ProductDetail } from "@/lib/api";
 import { useCart } from "@/context/CartContext";
 import { useWishlist } from "@/context/WishlistContext";
-import { HeartIcon, ChevronRightIcon, MapPinIcon, MailIcon } from "@/components/common/icons";
-import { SizeDrawer } from "./SizeDrawer";
+import { HeartIcon, MapPinIcon, MailIcon } from "@/components/common/icons";
 
 interface ProductInfoProps {
   product: ProductDetail;
@@ -29,7 +28,7 @@ export function ProductInfo({ product, title, price, description }: ProductInfoP
 
   const [selectedSize, setSelectedSize] = useState<string | null>(sizes.length === 1 ? sizes[0] : null);
   const [selectedColor, setSelectedColor] = useState<string | null>(colors.length > 0 ? colors[0].name : null);
-  const [isSizeDrawerOpen, setIsSizeDrawerOpen] = useState(false);
+  const [sizeError, setSizeError] = useState(false);
   const [isAddedFeedback, setIsAddedFeedback] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
 
@@ -42,9 +41,9 @@ export function ProductInfo({ product, title, price, description }: ProductInfoP
   const handleAddToCart = () => {
     if (product.stockStatus === 'OUT_OF_STOCK') return;
 
-    // If product has multiple sizes and none selected yet, open Size Drawer for customer to choose
+    // If product has sizes and none selected yet, display prompt directly
     if (sizes.length > 0 && !selectedSize) {
-      setIsSizeDrawerOpen(true);
+      setSizeError(true);
       return;
     }
 
@@ -87,47 +86,86 @@ export function ProductInfo({ product, title, price, description }: ProductInfoP
 
         {/* Color Section */}
         {colors.length > 0 && (
-          <div className="mb-8 flex items-start gap-12">
-            <span className="text-[12px] font-medium uppercase tracking-[0.2em] mt-10">MÀU SẮC</span>
-            <div className="flex flex-col items-center">
-              <div className="border-2 border-gray-900 p-0.5 mb-3">
-                <div className="relative w-[70px] h-[90px] bg-[#f5f5f5] overflow-hidden cursor-pointer">
-                  <Image 
-                    src={defaultImage} 
-                    alt={selectedColor || "Color"} 
-                    fill 
-                    className="object-contain p-1" 
-                    sizes="70px" 
-                  />
+          <>
+            <div className="mb-8 flex items-start gap-12">
+              <span className="text-[12px] font-medium uppercase tracking-[0.2em] mt-10">MÀU SẮC</span>
+              <div className="flex flex-col items-center">
+                <div className="border-2 border-gray-900 p-0.5 mb-3">
+                  <div className="relative w-[70px] h-[90px] bg-[#f5f5f5] overflow-hidden cursor-pointer">
+                    <Image 
+                      src={defaultImage} 
+                      alt={selectedColor || "Color"} 
+                      fill 
+                      className="object-contain p-1" 
+                      sizes="70px" 
+                    />
+                  </div>
                 </div>
+                <span className="text-[13px] font-medium text-gray-900 tracking-wide">{selectedColor}</span>
               </div>
-              <span className="text-[13px] font-medium text-gray-900 tracking-wide">{selectedColor}</span>
             </div>
-          </div>
+            <hr className="border-t border-gray-200 mb-8" />
+          </>
         )}
 
-        <hr className="border-t border-gray-200 mb-0" />
+        {/* Size Selection Section (Inlined directly on product page) */}
+        {sizes.length > 0 && (
+          <>
+            <div className="mb-8">
+              <div className="flex items-center justify-between mb-3.5">
+                <div className="flex items-center gap-2">
+                  <span className="text-[12px] font-medium uppercase tracking-[0.2em] text-gray-900">
+                    Kích cỡ
+                  </span>
+                  {selectedSize && (
+                    <span className="text-[13px] text-gray-700 font-semibold tracking-wide">
+                      : <span className="text-black uppercase">{selectedSize}</span>
+                    </span>
+                  )}
+                </div>
+                <Link 
+                  href="/dich-vu#dat-lich-tu-van" 
+                  className="text-[11px] uppercase tracking-wider text-gray-500 hover:text-black underline underline-offset-4 transition-colors"
+                >
+                  Tư vấn kích cỡ
+                </Link>
+              </div>
 
-        {/* Size Selection Button */}
-        <button 
-          type="button"
-          onClick={() => setIsSizeDrawerOpen(true)}
-          className="w-full flex items-center justify-between py-7 group hover:opacity-80 transition-all text-left"
-        >
-          <div className="flex items-center gap-3">
-            <span className="text-[13px] font-medium uppercase tracking-[0.2em] text-gray-900">
-              {selectedSize ? `Kích cỡ: ${selectedSize}` : "Chọn kích cỡ"}
-            </span>
-            {selectedSize && (
-              <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-medium bg-black text-white rounded-none tracking-wider">
-                {selectedSize}
-              </span>
-            )}
-          </div>
-          <ChevronRightIcon className="w-6 h-6 text-gray-500 group-hover:text-gray-900 group-hover:translate-x-1 transition-all" />
-        </button>
+              <div className="flex flex-wrap gap-2.5">
+                {sizes.map((size) => {
+                  const isSelected = selectedSize === size;
+                  return (
+                    <button
+                      key={size}
+                      type="button"
+                      onClick={() => {
+                        setSelectedSize(size);
+                        setSizeError(false);
+                      }}
+                      className={cn(
+                        "min-w-[56px] h-12 px-4 border text-[13px] font-medium transition-all duration-150 flex items-center justify-center rounded-none cursor-pointer",
+                        isSelected
+                          ? "bg-black text-white border-black ring-1 ring-black shadow-sm"
+                          : sizeError
+                            ? "bg-white text-gray-900 border-red-300 hover:border-black hover:bg-gray-50"
+                            : "bg-white text-gray-900 border-gray-300 hover:border-black hover:bg-gray-50"
+                      )}
+                    >
+                      <span className="tracking-wider">{size}</span>
+                    </button>
+                  );
+                })}
+              </div>
 
-        <hr className="border-t border-gray-200 mb-8" />
+              {sizeError && (
+                <p className="text-[12px] text-red-600 mt-2.5 font-medium">
+                  * Vui lòng chọn kích cỡ trước khi thêm vào giỏ hàng
+                </p>
+              )}
+            </div>
+            <hr className="border-t border-gray-200 mb-8" />
+          </>
+        )}
 
         {/* Add to Cart */}
         <button 
@@ -192,18 +230,6 @@ export function ProductInfo({ product, title, price, description }: ProductInfoP
         </div>
 
       </div>
-
-      {/* Size Selection Drawer (Matching SearchBar sliding box) */}
-      <SizeDrawer 
-        isOpen={isSizeDrawerOpen}
-        onClose={() => setIsSizeDrawerOpen(false)}
-        product={product}
-        sizes={sizes}
-        selectedSize={selectedSize}
-        onSelectSize={(size) => {
-          setSelectedSize(size);
-        }}
-      />
     </div>
   );
 }
