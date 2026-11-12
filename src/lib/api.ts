@@ -378,8 +378,12 @@ export async function getHeaderMenu() {
   const data = await fetchGraphQL(GET_HEADER_MENU);
   const menus = data?.menus?.nodes || [];
   
-  // Try to find by location PRIMARY, or fallback to slug 'header-menu' or 'menu-chinh'
-  let headerMenu = menus.find((m: any) => m.locations?.includes('PRIMARY'));
+  // Try to find by location PRIMARY / HEADER_MENU, or fallback to slug 'header-menu' or 'menu-chinh'
+  let headerMenu = menus.find((m: any) => 
+    m.locations?.includes('PRIMARY') || 
+    m.locations?.includes('HEADER_MENU') ||
+    m.locations?.some((loc: string) => loc.toUpperCase().includes('HEADER'))
+  );
   if (!headerMenu) {
     headerMenu = menus.find((m: any) => m.slug === 'header-menu' || m.slug === 'menu-chinh');
   }
