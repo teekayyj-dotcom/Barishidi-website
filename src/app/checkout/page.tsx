@@ -21,7 +21,6 @@ export default function CheckoutPage() {
   const [formData, setFormData] = useState({
     fullName: "",
     phone: "",
-    email: "",
     address: "",
     district: "",
     city: "",
@@ -43,7 +42,6 @@ export default function CheckoutPage() {
           ...prev,
           fullName: parsed.fullName || prev.fullName,
           phone: parsed.phone || prev.phone,
-          email: parsed.email || prev.email,
           address: parsed.address || prev.address,
           district: parsed.district || prev.district,
           city: parsed.city || prev.city,
@@ -194,7 +192,6 @@ export default function CheckoutPage() {
         customer: {
           first_name: formData.fullName.trim(),
           phone: formData.phone.trim(),
-          email: formData.email.trim(),
           address: formData.address.trim(),
           district: formData.district.trim(),
           city: formData.city.trim(),
@@ -220,7 +217,6 @@ export default function CheckoutPage() {
           JSON.stringify({
             fullName: formData.fullName.trim(),
             phone: formData.phone.trim(),
-            email: formData.email.trim(),
             address: formData.address.trim(),
             district: formData.district.trim(),
             city: formData.city.trim(),
@@ -314,20 +310,6 @@ export default function CheckoutPage() {
                     className="w-full border border-gray-300 p-3 text-lg outline-none focus:border-gray-900 transition-colors" 
                   />
                 </div>
-              </div>
-              
-              <div>
-                <label className="block text-base uppercase tracking-wider font-medium text-gray-700 mb-2">Email *</label>
-                <input 
-                  type="email" 
-                  name="email"
-                  autoComplete="email"
-                  required 
-                  value={formData.email}
-                  onChange={handleInputChange}
-                  placeholder="example@gmail.com"
-                  className="w-full border border-gray-300 p-3 text-lg outline-none focus:border-gray-900 transition-colors" 
-                />
               </div>
               
               <div>

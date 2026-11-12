@@ -1556,7 +1556,7 @@ export interface OrderCustomerInfo {
   first_name: string;
   last_name?: string;
   phone: string;
-  email: string;
+  email?: string;
   address: string;
   city: string;
   district: string;
@@ -1583,12 +1583,20 @@ export async function createWooCommerceOrder(payload: CreateOrderPayload) {
   const baseUrl = WP_URL.replace(/\/graphql\/?$/, '');
   const endpoint = `${baseUrl}/wp-json/barishidi/v1/create-order`;
 
+  const cleanedPayload = {
+    ...payload,
+    customer: {
+      ...payload.customer,
+      email: payload.customer.email || `${payload.customer.phone.replace(/[^0-9]/g, "") || "khachhang"}@barishidi.com.vn`,
+    },
+  };
+
   const res = await fetch(endpoint, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
     },
-    body: JSON.stringify(payload),
+    body: JSON.stringify(cleanedPayload),
   });
 
   const data = await res.json();
