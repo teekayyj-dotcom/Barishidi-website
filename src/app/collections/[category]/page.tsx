@@ -33,9 +33,13 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   return {
     title: { absolute: fullTitle },
     description: catDesc,
+    alternates: {
+      canonical: `https://barishidi.com.vn/collections/${categorySlug}`,
+    },
     openGraph: {
       title: fullTitle,
       description: catDesc,
+      url: `https://barishidi.com.vn/collections/${categorySlug}`,
       images: currentCategory?.imageUrl ? [{ url: currentCategory.imageUrl }] : undefined,
     },
     twitter: {

@@ -9,9 +9,13 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: { absolute: fullTitle },
     description: catDesc,
+    alternates: {
+      canonical: "https://barishidi.com.vn/collections",
+    },
     openGraph: {
       title: fullTitle,
       description: catDesc,
+      url: "https://barishidi.com.vn/collections",
     },
     twitter: {
       title: fullTitle,

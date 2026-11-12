@@ -7,16 +7,29 @@
   RewriteCond %{REQUEST_URI} ^/graphql$ [NC]
   RewriteRule ^ - [L]
 
+  # Phục vụ trực tiếp robots.txt và sitemap.xml (không rewrite)
+  RewriteCond %{REQUEST_URI} ^/(robots\.txt|sitemap\.xml)$ [NC]
+  RewriteRule ^ - [L]
+
   # Bắt buộc thêm dấu gạch chéo (Trailing Slash) vào cuối URL nếu nó là thư mục
   # (Next.js tạo thư mục cho mỗi trang với cấu hình trailingSlash: true)
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteCond %{REQUEST_URI} !(/$)
   RewriteRule ^(.*)$ %{REQUEST_URI}/ [L,R=301]
 
-  # Fallback cho SPA (đối với các route không tồn tại, Next.js sẽ xử lý 404)
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule ^(.*)$ /index.html [L]
+  # Nếu file/thư mục HTML tĩnh tồn tại → phục vụ trực tiếp
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Kiểm tra xem có file index.html tương ứng trong thư mục không
+  # (Next.js static export tạo /path/index.html cho mỗi route)
+  RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI}/index.html -f
+  RewriteRule ^(.*)$ /$1/index.html [L]
+
+  # Không tìm thấy → trả về 404 chuẩn SEO (thay vì redirect về index.html)
+  # Điều này tránh lỗi "Soft 404" và "Duplicate page" trên Google Search Console
+  RewriteRule ^ /404/index.html [L,R=404]
 </IfModule>
 
 # Bật Gzip/Brotli (Tăng tốc web)

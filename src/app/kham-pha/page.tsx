@@ -14,10 +14,13 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: title,
     description: description,
+    alternates: {
+      canonical: "https://barishidi.com.vn/kham-pha",
+    },
     openGraph: {
       title: title,
       description: description,
-      url: "/kham-pha",
+      url: "https://barishidi.com.vn/kham-pha",
       type: "website",
       images: featuredArticle?.image ? [{ url: featuredArticle.image, width: 1200, height: 630, alt: title }] : undefined,
     },

@@ -1,0 +1,29 @@
+User-agent: *
+Allow: /
+
+# Chặn các trang chức năng nội bộ (không có giá trị SEO)
+Disallow: /cart/
+Disallow: /checkout/
+Disallow: /wishlist/
+
+# Chặn toàn bộ URL có query string (bộ lọc, tham số tìm kiếm, giỏ hàng cũ)
+Disallow: /*?*
+
+# Chặn di sản từ WordPress cũ
+Disallow: /wp-admin/
+Disallow: /wp-includes/
+Disallow: /wp-content/plugins/
+Disallow: /wp-login.php
+Disallow: /xmlrpc.php
+Disallow: /feed/
+Disallow: /comments/
+Disallow: /trackback/
+Disallow: /tag/
+Disallow: /author/
+Disallow: /danh-muc-san-pham/
+Disallow: /product-category/
+Disallow: /san-pham/
+Disallow: /attachment/
+
+# Sơ đồ trang web
+Sitemap: https://barishidi.com.vn/sitemap.xml

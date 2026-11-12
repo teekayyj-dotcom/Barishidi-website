@@ -30,10 +30,13 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   return {
     title: guide.title,
     description: description,
+    alternates: {
+      canonical: `https://barishidi.com.vn/kham-pha/cam-nang/${guide.slug}`,
+    },
     openGraph: {
       title: guide.title,
       description: description,
-      url: `/kham-pha/cam-nang/${guide.slug}`,
+      url: `https://barishidi.com.vn/kham-pha/cam-nang/${guide.slug}`,
       type: 'article',
       images: imageUrl ? [{ url: imageUrl, width: 1200, height: 630, alt: guide.title }] : undefined,
     },
