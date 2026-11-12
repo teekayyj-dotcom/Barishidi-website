@@ -118,7 +118,7 @@ Dự án tích hợp 2 font chữ chuẩn từ Google Fonts thông qua `next/fon
 - **Bố cục:** Banner giới thiệu chương trình ưu đãi đặc biệt với cơ chế hỗ trợ ảnh kép:
   - Ảnh Desktop ngang hiển thị trên máy tính.
   - Ảnh Mobile dọc hiển thị riêng trên điện thoại.
-- **Tích hợp CMS:** Lấy dữ liệu tự động từ WordPress Page có slug `sale-banner-home` và nhóm trường ACF `saleBannerFields`.
+- **Tích hợp CMS:** Lấy dữ liệu tự động từ WordPress Page có slug `sale-banner-home` và nhóm trường ACF `saleBannerFields` (hỗ trợ ảnh kép desktop/mobile, tùy biến button text và link điều hướng).
 
 #### 5. ProductCarousel (`src/components/home/ProductCarousel.tsx`)
 - **Chức năng:** Trình chiếu danh sách sản phẩm nổi bật (Featured Products) từ WooCommerce.

@@ -7,6 +7,8 @@ interface SaleBannerSectionProps {
     content: string;
     image: string | null;
     mobileImage?: string | null;
+    buttonText?: string | null;
+    buttonLink?: string | null;
   } | null;
 }
 
@@ -20,6 +22,8 @@ export function SaleBannerSection({ bannerInfo }: SaleBannerSectionProps) {
   const defaultSubtitle = "Cơ hội sở hữu những thiết kế đẳng cấp từ Barishidi Paris với mức giá ưu đãi đặc biệt.";
   const desktopImage = bannerInfo?.image || "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?q=80&w=1600&auto=format&fit=crop";
   const mobileImage = bannerInfo?.mobileImage || desktopImage;
+  const buttonText = bannerInfo?.buttonText || "Khám phá ngay";
+  const buttonLink = bannerInfo?.buttonLink || "/collections/sale";
 
   return (
     <section className="relative w-full h-[100vh] flex flex-col justify-center bg-[#171717] text-[#fffaf2] overflow-hidden">
@@ -58,10 +62,10 @@ export function SaleBannerSection({ bannerInfo }: SaleBannerSectionProps) {
           )}
           
           <Link 
-            href="/collections/sale" 
+            href={buttonLink} 
             className="berluti-link text-white font-serif text-[18px] md:text-[22px] border-b border-white/80 hover:border-white pb-1 no-underline transition-all duration-300 inline-block w-fit uppercase tracking-[0.1em]"
           >
-            Khám phá ngay
+            {buttonText}
           </Link>
         </div>
       </div>

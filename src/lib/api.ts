@@ -1733,8 +1733,31 @@ export async function getPromoPopupInfo() {
 }
 
 export async function getSaleBannerInfo() {
-  const query = `
-    query GetSaleBanner {
+  const queryWithButtons = `
+    query GetSaleBannerWithButtons {
+      page(id: "sale-banner-home", idType: URI) {
+        title
+        content
+        featuredImage {
+          node {
+            sourceUrl
+          }
+        }
+        saleBannerFields {
+          mobileImage {
+            node {
+              sourceUrl
+            }
+          }
+          buttonText
+          buttonLink
+        }
+      }
+    }
+  `;
+
+  const fallbackQuery = `
+    query GetSaleBannerFallback {
       page(id: "sale-banner-home", idType: URI) {
         title
         content
@@ -1753,14 +1776,59 @@ export async function getSaleBannerInfo() {
       }
     }
   `;
+
+  const minimalQuery = `
+    query GetSaleBannerMinimal {
+      page(id: "sale-banner-home", idType: URI) {
+        title
+        content
+        featuredImage {
+          node {
+            sourceUrl
+          }
+        }
+      }
+    }
+  `;
+
   try {
-    const data = await fetchGraphQL(query);
+    let data = await fetchGraphQL(queryWithButtons);
+    if (!data?.page) {
+      data = await fetchGraphQL(fallbackQuery);
+    }
+    if (!data?.page) {
+      data = await fetchGraphQL(minimalQuery);
+    }
     if (!data?.page) return null;
+
+    const fields = data.page.saleBannerFields;
+    let link = (fields?.buttonLink || fields?.button_link || "").trim();
+
+    // Chuẩn hóa link: nếu là URL cùng domain, chuyển thành đường dẫn tương đối
+    if (link) {
+      link = link.replace(/^https?:\/\/(www\.)?barishidi\.com\.vn/i, '');
+      if (!link.startsWith('/') && !link.startsWith('http') && !link.startsWith('#')) {
+        link = '/' + link;
+      }
+    }
+
+    // Nếu không có link trong ACF, thử tìm link trong thẻ <a> của content
+    if (!link && data.page.content) {
+      const match = data.page.content.match(/href=["']([^"']+)["']/i);
+      if (match && match[1]) {
+        link = match[1];
+      }
+    }
+
+    const buttonText = (fields?.buttonText || fields?.button_text || "").trim();
+
     return {
       title: data.page.title,
       content: data.page.content,
       image: data.page.featuredImage?.node?.sourceUrl || null,
-      mobileImage: data.page.saleBannerFields?.mobileImage?.node?.sourceUrl || null
+      mobileImage: fields?.mobileImage?.node?.sourceUrl || null,
+      buttonText: buttonText || "Khám phá ngay",
+      buttonLink: link || "/collections/sale"
     };
   } catch (error) {
     console.error("Failed to fetch sale banner info", error);
