@@ -37,8 +37,10 @@ jobs:
         run: npm ci
 
       - name: Build Export
-        # Sets the production API URL for the build process
-        run: npm run build
+        # Clear stale fetch-cache so CMS updates are always fetched, while keeping compiler cache
+        run: |
+          rm -rf .next/cache/fetch-cache
+          npm run build
         env:
           WORDPRESS_API_URL: https://cms.barishidi.com.vn/graphql
           NEXT_PUBLIC_WORDPRESS_API_URL: https://cms.barishidi.com.vn/graphql
