@@ -3,10 +3,9 @@ import { CollectionSlider } from "@/components/home/CollectionSlider";
 import { ProductCarousel } from "@/components/home/ProductCarousel";
 
 import { ServicesSection } from "@/components/home/ServicesSection";
-import { HomeVideo } from "@/components/home/HomeVideo";
 import { SaleBannerSection } from "@/components/home/SaleBannerSection";
 import { PromoPopup } from "@/components/home/PromoPopup";
-import { getFeaturedProducts, getAllCategories, getHeaderMenu, getHomeVideo, getExclusiveServices, getSaleBannerInfo, getLookbooks, getPromoPopupInfo } from "@/lib/api";
+import { getFeaturedProducts, getAllCategories, getHeaderMenu, getExclusiveServices, getSaleBannerInfo, getLookbooks, getPromoPopupInfo } from "@/lib/api";
 import type { Metadata } from "next";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -32,7 +31,6 @@ export default async function Home() {
   const products = await getFeaturedProducts();
   const categories = await getAllCategories();
   const headerMenu = await getHeaderMenu();
-  const homeVideoUrl = await getHomeVideo();
   const exclusiveServices = await getExclusiveServices();
   const saleBannerInfo = await getSaleBannerInfo();
   const promoPopupInfo = await getPromoPopupInfo();
@@ -76,7 +74,6 @@ export default async function Home() {
     <main className="relative w-full">
       <PromoPopup info={promoPopupInfo} />
       <HeroSection />
-      <HomeVideo videoUrl={homeVideoUrl} />
       
       <div className="relative z-10 bg-white">
         {sliderCollections.length > 0 && <CollectionSlider collections={sliderCollections} />}

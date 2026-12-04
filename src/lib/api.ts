@@ -1836,33 +1836,6 @@ export async function getSaleBannerInfo() {
   }
 }
 
-export async function getHomeVideo(): Promise<string | null> {
-  const query = `
-    query GetHomeVideo {
-      mediaItems(where: {search: "home-video"}) {
-        nodes {
-          mediaItemUrl
-          mimeType
-          title
-        }
-      }
-    }
-  `;
-  try {
-    const data = await fetchGraphQL(query);
-    const nodes = data?.mediaItems?.nodes || [];
-    // Tìm video có MIME type là video/mp4 hoặc tên là home-video
-    const video = nodes.find((node: any) => 
-      (node.mimeType && node.mimeType.includes('video')) || 
-      (node.title && node.title.toLowerCase().includes('home-video'))
-    );
-    return video?.mediaItemUrl || null;
-  } catch (error) {
-    console.error("Error fetching home video:", error);
-    return null;
-  }
-}
-
 export async function getAllPageSlugs(): Promise<string[]> {
   const query = `
     query GetAllPageSlugs {
