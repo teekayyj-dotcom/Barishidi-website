@@ -27,3 +27,4 @@ Disallow: /attachment/
 
 # Sơ đồ trang web
 Sitemap: https://barishidi.com.vn/sitemap.xml
+
