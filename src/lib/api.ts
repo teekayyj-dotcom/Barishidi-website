@@ -1836,6 +1836,35 @@ export async function getSaleBannerInfo() {
   }
 }
 
+export async function getHomeVideo(): Promise<string | null> {
+  const query = `
+    query GetHomeVideo {
+      mediaItems(where: {search: "home-video"}) {
+        nodes {
+          mediaItemUrl
+          mimeType
+          slug
+        }
+      }
+    }
+  `;
+  try {
+    const data = await fetchGraphQL(query);
+    const nodes = data?.mediaItems?.nodes || [];
+    // Chỉ nhận media có đúng slug "home-video" và MIME type là video/*
+    const video = nodes.find(
+      (node: { slug?: string; mimeType?: string; mediaItemUrl?: string }) =>
+        node.slug === "home-video" &&
+        Boolean(node.mimeType && node.mimeType.startsWith("video/")) &&
+        Boolean(node.mediaItemUrl)
+    );
+    return video?.mediaItemUrl || null;
+  } catch (error) {
+    console.error("Error fetching home video:", error);
+    return null;
+  }
+}
+
 export async function getAllPageSlugs(): Promise<string[]> {
   const query = `
     query GetAllPageSlugs {
